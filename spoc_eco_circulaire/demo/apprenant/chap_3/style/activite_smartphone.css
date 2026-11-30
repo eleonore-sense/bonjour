@@ -228,8 +228,8 @@ h3.consigne {
   display: flex;
   align-items: center;
   gap: 12px;
-  max-width: 330px;
-  padding: 10px 16px 10px 10px;
+  max-width: 350px;
+  padding: 11px 16px 13px 2px;
   background: var(--vert_bleu);
   border: 1px solid var(--trait);
   border-radius: var(--arrondi_boite);

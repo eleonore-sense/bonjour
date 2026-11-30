@@ -994,6 +994,7 @@ strong {
   border: 1px solid var(--trait);
   border-radius: var(--arrondi_boite);
   color: var(--couleur_texte);
+  overflow: visible;
 }
 
 .pop_mascotte[open] {
@@ -1024,9 +1025,10 @@ strong {
 
 
 .pop_mascotte_image {
-  width: 130px;
+  width: 220px;
   height: auto;
   flex-shrink: 0;
+  margin: -60px -35px -50px -45px
 }
 
 .pop_mascotte_texte {
@@ -1049,6 +1051,35 @@ strong {
   align-items: flex-start;
   gap: 16px;
 }
+
+.rappel_mascotte_image {
+  width: 160px;          /* taille de Berny dans l'encadré : à ajuster */
+  height: auto;
+  margin: -32px -19px -32px -13px;   /* réduit le vide autour, à ajuster */
+  pointer-events: none;
+}
+
+
+/* ---------- Berny (mascotte Rive) ---------- */
+/* Tous les <canvas class="mascotte_riv">.
+   Le dessin n'occupe qu'une partie de son plan de travail (500 × 500) :
+   les marges négatives « mangent » le vide autour, proportionnellement à sa taille. */
+.mascotte_riv {
+  --taille_berny: 150px;                 /* taille par défaut */
+  width: var(--taille_berny);
+  height: auto;
+  flex: none;                            /* une boîte en ligne ne peut pas l'écraser */
+  pointer-events: none;                  /* le vide transparent ne bloque pas les clics */
+  margin: calc(var(--taille_berny) * -0.18)    /* haut   */
+          calc(var(--taille_berny) * -0.12)    /* droite */
+          calc(var(--taille_berny) * -0.22)    /* bas    */
+          calc(var(--taille_berny) * -0.15);   /* gauche */
+}
+
+/* les trois tailles */
+.berny_petit { --taille_berny: 110px; }  /* encadrés en bas de page, bulles */
+.berny_moyen { --taille_berny: 170px; }  /* pop-up du porte-documents */
+.berny_grand { --taille_berny: 280px; }  /* pop-up d'ouverture de page */
 
 /* ---------- Pop-up de fin de partie ---------- */
 

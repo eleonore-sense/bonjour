@@ -348,7 +348,7 @@ $('#legende').text('')
 
 function ordinateur_geant(){
 $( ".ordinateur_geant" ).css('textShadow',effet_txt);
-$("#photo").css("background-image", "url(ordinateur_geant/img/3.jpg)");
+$("#photo").css("background-image", "url(ordinateur_geant/img/1.jpg)");
 $('#legende').text('installation d’un ordinateur géant interactif dans le cadre d’évenements festifs aux Ateliers Médicis avec le collectif collective_ 2026');
 $( "#gif_ordinateur_geant" ).css('display','block');
 
@@ -365,7 +365,7 @@ $( "#gif_ordinateur_geant" ).css('display','none');
 
 function nuit_blanche(){
 $( ".nuit_blanche" ).css('textShadow',effet_txt);
-$("#photo").css("background-image", "url(nuit_blanche/img/3.jpg)");
+$("#photo").css("background-image", "url(nuit_blanche/img/1.jpg)");
 $('#legende').text('installation de 6 dispositifs scénographiques pour la Nuit Blanche, avec le collectif collective aux Ateliers Médicis_ 2026');
 $( "#gif_nuit_blanche" ).css('display','block');
 
@@ -402,16 +402,16 @@ $( "#gif_hysterie_collective" ).css('display','none');
 
 
 function fabrique_a_film(){
-$( ".fabrique_a_roulette" ).css('textShadow',effet_txt);
-$("#photo").css("background-image", "url(fabrique_a_roulette/img/3.jpg)");
+$( ".fabrique_a_film" ).css('textShadow',effet_txt);
+montrer_visuel('fabrique_film/img/3.mp4')
 $('#legende').text('co-écriture, tournage et montage de deux courts-métrages de fiction absurde, imaginés avec les habitant·es autour de leur territoire avec le collectif collective au 9.9bis_ 2025-2026');
 
 
     };
 
 function quitter_fabrique_a_film(){
-$('.fabrique_a_roulette').css('textShadow','none');
-$("#photo").css("background-image", "none");
+$('.fabrique_a_film').css('textShadow','none');
+cacher_visuel();
 $('#legende').text('')
     };
 

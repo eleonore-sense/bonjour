@@ -20,11 +20,16 @@
 
 <dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
   <button type="button" class="fermer_modal" aria-label="fermer"></button>
-  <img class="pop_mascotte_image" src="../dessin/mascotte/mascotte.svg" alt="">
-  <p class="pop_mascotte_texte" id="pop_mascotte_texte">On parle beaucoup d’éco-conception… 
-    <br>Mais au fait, c’est quoi?</p>
-</dialog>
 
+  <canvas class="mascotte_riv pop_mascotte_image"
+          data-riv="../dessin/berny/double_cligno.riv"
+          data-machine="double_cligo"
+          width="500" height="500"
+          aria-hidden="true"></canvas>
+
+  <p class="pop_mascotte_texte" id="pop_mascotte_texte">On parle beaucoup d’éco-conception…
+    <br>Mais au fait, c’est quoi ?</p>
+</dialog>
 
 <div id="droite_contenu">
 <div id="contenu_chapitre">

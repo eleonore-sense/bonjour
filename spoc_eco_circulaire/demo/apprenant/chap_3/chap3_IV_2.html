@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="style/porte_documents.css">
 
   <script src="../cours.js" defer></script>
+  <script src="../rive/rive.js" defer></script>
   <script src="../script.js" defer></script>
   <script src="../memoire.js" defer></script>
   <script src="../dessins.js" defer></script>
@@ -191,9 +192,11 @@
 
             <!-- onglet de la mascotte : après 2 barres révélées, tant que les 4 ne l'ont pas été -->
             <div class="rappel_mascotte" id="rappel_bulles" hidden>
-              <!-- DESSIN DE LA MASCOTTE : remplacer ce <div> par
-                   <img class="rappel_mascotte_dessin" src="../dessin/chap_3/IV/…" alt=""> -->
-              <div class="rappel_mascotte_dessin emplacement_illustration" aria-hidden="true">mascotte</div>
+<canvas class="mascotte_riv rappel_mascotte_image"
+        data-riv="../dessin/berny/double_cligno.riv"
+        data-machine="double_cligo"
+        width="500" height="500"
+        aria-hidden="true"></canvas>
               <p>Passe ton curseur sur toutes les étapes du cycle avant de passer à la suite&#8239;!</p>
             </div>
 
@@ -482,10 +485,12 @@
       <!-- boîte de la mascotte, en bas à droite : elle proposera de passer
            après 3 réponses que le mentor n'a pas validées -->
       <div class="rappel_mascotte rappel_avec_bouton" id="rappel_passer" role="status" hidden>
-        <!-- DESSIN DE LA MASCOTTE : remplacer ce <div> par
-             <img class="rappel_mascotte_dessin" src="../dessin/chap_3/IV/…" alt=""> -->
-        <div class="rappel_mascotte_dessin emplacement_illustration" aria-hidden="true">mascotte</div>
-        <div class="rappel_mascotte_texte">
+ <canvas class="mascotte_riv rappel_mascotte_image"
+        data-riv="../dessin/berny/triste.riv"
+        data-machine="triste"
+        width="500" height="500"
+        aria-hidden="true"></canvas>
+          <div class="rappel_mascotte_texte">
           <p>Tes réponses ne sont pas encore celles attendues. Je te conseille de réfléchir encore avec Andréa, mais tu peux passer à l’étape suivante.</p>
           <button type="button" class="bouton_etape" id="passer_etape">continuer</button>
         </div>

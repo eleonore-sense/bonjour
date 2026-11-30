@@ -97,8 +97,11 @@
   annonce.hidden = true;
   annonce.innerHTML = `
     <button type="button" class="qcm_fermer pd_quitter" aria-label="fermer"></button>
-    <!-- DESSIN DE LA MASCOTTE : remplacer ce <div> par une <img class="rappel_mascotte_dessin" …> -->
-    <div class="rappel_mascotte_dessin emplacement_illustration" aria-hidden="true">mascotte</div>
+       <canvas class="mascotte_riv berny_grand"
+            data-riv="../dessin/berny/loupe.riv"
+            data-machine="loupe"
+            width="500" height="500"
+            aria-hidden="true"></canvas>
     <div class="pd_annonce_texte">
       <p></p>
       <div class="pd_annonce_dossier">${LOGO}</div>
@@ -129,12 +132,15 @@
   bulle.setAttribute('role', 'status');
   bulle.hidden = true;
   bulle.innerHTML = `
-    <!-- DESSIN DE LA MASCOTTE : remplacer ce <div> par une <img class="rappel_mascotte_dessin" …> -->
-    <div class="rappel_mascotte_dessin emplacement_illustration" aria-hidden="true">mascotte</div>
+    <canvas class="mascotte_riv rappel_mascotte_dessin"
+            data-riv="../dessin/berny/loupe.riv"
+            data-machine="loupe"
+            width="500" height="500"
+            aria-hidden="true"></canvas>
     <p></p>`;
 
   document.body.append(bouton, annonce, bulle, fenetre);
-
+  if (typeof initMascottesRive === 'function') initMascottesRive();
 
   // ---------- Contenu de la fenêtre ----------
 

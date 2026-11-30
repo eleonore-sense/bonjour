@@ -201,6 +201,7 @@ initBarreParties();
 initAnimationsRive();
 initDessins();
 initPopMascotte();
+initMascottesRive();
 initRappelFin();
 initGraphiques();
 initChoixVue();
@@ -720,6 +721,57 @@ function initDessins() {
 }
 
 
+// ---------- Mascotte Rive (Berny) ----------
+// <canvas class="mascotte_riv" data-riv="…" data-machine="…">
+// - dans un <dialog> : créée à l'ouverture, arrêtée à la fermeture (voir initPopMascotte)
+// - ailleurs (encadrés, rappels…) : créée quand elle devient visible, arrêtée quand elle disparaît
+
+// crée l'animation dans un canvas (repart de zéro si elle existait déjà)
+function demarrerMascotte(canvas) {
+  if (typeof rive === 'undefined') return null;
+  canvas.style.aspectRatio = `${canvas.getAttribute('width')} / ${canvas.getAttribute('height')}`;
+  canvas._rive?.cleanup();
+
+  const r = new rive.Rive({
+    src: canvas.dataset.riv,
+    canvas: canvas,
+    autoplay: true,
+    stateMachine: canvas.dataset.machine,
+    autoBind: true,
+    onLoad: () => {
+      r.resizeDrawingSurfaceToCanvas();
+      appliquerPaletteRive(r, canvas);
+    },
+    onLoadError: e => console.error('Rive (mascotte) :', canvas.dataset.riv, e),
+  });
+  canvas._rive = r;
+  return r;
+}
+
+function arreterMascotte(canvas) {
+  canvas._rive?.cleanup();
+  canvas._rive = null;
+}
+
+// pop-up : appelée à l'ouverture
+function lancerMascotteRive(dialog) {
+  const canvas = dialog.querySelector('canvas.mascotte_riv');
+  if (!canvas || !demarrerMascotte(canvas)) return;
+  dialog.addEventListener('close', () => arreterMascotte(canvas), { once: true });
+}
+
+// hors pop-up : démarre quand le canvas apparaît à l'écran, s'arrête quand il disparaît
+function initMascottesRive() {
+  const canvases = [...document.querySelectorAll('canvas.mascotte_riv')].filter(c => !c.closest('dialog'));
+  if (!canvases.length) return;
+
+  const obs = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting && !entry.target._rive) demarrerMascotte(entry.target);
+    else if (!entry.isIntersecting) arreterMascotte(entry.target);
+  }));
+  canvases.forEach(c => obs.observe(c));
+}
+
 // ---------- Pop-up mascotte ----------
 // Sans data-declencheur : s'ouvre 1 s après l'arrivée sur la page.
 // (data-declencheur : s'ouvre au premier scroll où l'élément est entièrement visible)
@@ -762,6 +814,7 @@ function initPopMascotte() {
     placer();
     placerVoile();
     pop.showModal();
+    lancerMascotteRive(pop);  
     voile.classList.add('visible');
   }
 

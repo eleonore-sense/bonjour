@@ -157,3 +157,14 @@ background-position-y: center;
 #tel{
 	display: none;
 }
+
+
+
+#vers_site{
+	position: absolute;
+	left: 50vw;
+	transform: translate(-50%, 0);
+	bottom: 5px;
+	font-family: Consolas;
+	font-size: 0.8em;
+}

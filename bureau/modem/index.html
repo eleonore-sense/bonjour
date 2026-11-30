@@ -7,7 +7,7 @@
   
   <title>↗↗↗↗↗↗↗ bonjour ↗↗↗↗↗↗</title>
   <link rel="icon" type="image/png" href="../../img_4.png" />
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.0/jquery.min.js"></script>
+     <script src="../../jquery/jquery-4.1.0.slim.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" media="screen and (min-width: 750px)"type="text/css" href="style.css"> 
@@ -102,13 +102,12 @@ doIt();
 </div>
 
 <div id="visuel">
-<div id="photo" style="background-image: url('../../projet/gxrls_need_modems/img/1.jpg');">
+<div id="photo" style="background-image: url('../../projet/gxrls_need_modems/img/13.gif');">
 
-  <div id="droite" onclick="next_img()">
-    <p id="suivant">→</p>
-  </div>
 </div>
 </div>
+
+<p id="vers_site"><span style="font-style: italic">/!\tout nouveau /!\</span> <a href="https://gxrls-need-modems.github.io/">jouer au jeu video en ligne!!</a></p>
 
 
 
@@ -136,52 +135,6 @@ doIt();
 
 
 <script>
-
-
-
-  $(function() {
- 
-  $('#droite').mousemove(function(e) {
-    var width = $("#droite").width();
-    var height = $("#droite").height();
-    var x = e.pageX-width+100;
-    var y = e.pageY-height;
-
-
-
-      $('#suivant').css('top', y+'px');
-$('#droite').css('cursor', 'none');
-    $('#suivant').css('left', x+'px');
-  
-
-});
-});
-
-
-
-
-
-  var image = ['1.jpg', '2.jpg', '3.gif', '4.jpg', '5.jpg', '6.jpg','7.gif', '8.jpg', '9.jpg'];
-
-  var x = 0;
-var long = image.length-1;
-
-   function next_img(){
-    if (x < long){
-  x=x+1;  
-  $('#photo').css({'background-image': 'url("../../projet/gxrls_need_modems/img/' + image[x] + '")'});
-
-}else{
-    x=0;  
-
-  $('#photo').css({'background-image': 'url("../../projet/gxrls_need_modems/img/' + image[x] + '")'});
-}
-};
-
-     ///////////////////////POSITION FLECHE//////////////////////////////////
-
-
-
 
 
 </script>
