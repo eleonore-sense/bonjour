@@ -3470,3 +3470,539 @@ svg.dessin {
     padding-bottom: 60px;
   }
 }
+
+
+
+/* =====================================================================
+   BERNY : écran d'entrée de chapitre
+   À ajouter à la fin de style.css (ou à charger à part).
+   Utilise la variable --fond du cours.
+   ===================================================================== */
+
+.berny_ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: var(--fond, #fff);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.berny_ecran_visible { opacity: 1; }
+.berny_ecran_sortie  { opacity: 0; pointer-events: none; }
+
+/* on bloque le défilement de la page pendant l'entrée */
+html.berny_ecran_ouvert { overflow: hidden; }
+
+.berny_ecran_titre {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.berny_ecran_canvas {
+  width: min(70vmin, 520px);
+  height: auto;
+  pointer-events: none;
+}
+
+.berny_ecran_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  min-height: 3rem;            /* évite que Berny saute quand le bouton change */
+}
+
+.berny_ecran_commencer {
+  font: inherit;
+  font-weight: 600;
+  padding: .7em 1.6em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  animation: berny_apparition .35s ease both;
+}
+.berny_ecran_commencer:hover,
+.berny_ecran_commencer:focus-visible {
+  color: var(--fond, #fff);
+  background: var(--texte, #222);
+  border-color: var(--texte, #222);
+}
+
+.berny_ecran_passer {
+  font: inherit;
+  font-size: .9rem;
+  padding: .4em .8em;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: .7;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.berny_ecran_passer:hover,
+.berny_ecran_passer:focus-visible { opacity: 1; }
+
+.berny_ecran button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@keyframes berny_apparition {
+  from { opacity: 0; transform: translateY(.4rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .berny_ecran, .berny_ecran_commencer { transition: none; animation: none; }
+}
+
+
+/* =====================================================================
+   BERNY : écran d'entrée de chapitre
+   À ajouter à la fin de style.css (ou à charger à part).
+   Utilise la variable --fond du cours.
+   ===================================================================== */
+
+.berny_ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: var(--fond, #fff);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.berny_ecran_visible { opacity: 1; }
+.berny_ecran_sortie  { opacity: 0; pointer-events: none; }
+
+/* on bloque le défilement de la page pendant l'entrée */
+html.berny_ecran_ouvert { overflow: hidden; }
+
+.berny_ecran_titre {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.berny_ecran_canvas {
+  width: min(70vmin, 520px);
+  height: auto;
+  pointer-events: none;
+}
+
+.berny_ecran_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  min-height: 3rem;            /* évite que Berny saute quand le bouton change */
+}
+
+.berny_ecran_commencer {
+  font: inherit;
+  font-weight: 600;
+  padding: .7em 1.6em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  animation: berny_apparition .35s ease both;
+}
+.berny_ecran_commencer:hover,
+.berny_ecran_commencer:focus-visible {
+  color: var(--fond, #fff);
+  background: var(--texte, #222);
+  border-color: var(--texte, #222);
+}
+
+.berny_ecran_passer {
+  font: inherit;
+  font-size: .9rem;
+  padding: .4em .8em;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: .7;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.berny_ecran_passer:hover,
+.berny_ecran_passer:focus-visible { opacity: 1; }
+
+.berny_ecran button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@keyframes berny_apparition {
+  from { opacity: 0; transform: translateY(.4rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .berny_ecran, .berny_ecran_commencer { transition: none; animation: none; }
+}
+/* =====================================================================
+   BERNY : écran d'entrée de chapitre
+   À ajouter à la fin de style.css (ou à charger à part).
+   Utilise la variable --fond du cours.
+   ===================================================================== */
+
+.berny_ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: var(--fond, #fff);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.berny_ecran_visible { opacity: 1; }
+.berny_ecran_sortie  { opacity: 0; pointer-events: none; }
+
+/* on bloque le défilement de la page pendant l'entrée */
+html.berny_ecran_ouvert { overflow: hidden; }
+
+.berny_ecran_titre {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.berny_ecran_canvas {
+  width: min(70vmin, 520px);
+  height: auto;
+  pointer-events: none;
+}
+
+.berny_ecran_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  min-height: 3rem;            /* évite que Berny saute quand le bouton change */
+}
+
+.berny_ecran_commencer {
+  font: inherit;
+  font-weight: 600;
+  padding: .7em 1.6em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  animation: berny_apparition .35s ease both;
+}
+.berny_ecran_commencer:hover,
+.berny_ecran_commencer:focus-visible {
+  color: var(--fond, #fff);
+  background: var(--texte, #222);
+  border-color: var(--texte, #222);
+}
+
+.berny_ecran_passer {
+  font: inherit;
+  font-size: .9rem;
+  padding: .4em .8em;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: .7;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.berny_ecran_passer:hover,
+.berny_ecran_passer:focus-visible { opacity: 1; }
+
+.berny_ecran button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@keyframes berny_apparition {
+  from { opacity: 0; transform: translateY(.4rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .berny_ecran, .berny_ecran_commencer { transition: none; animation: none; }
+}
+
+
+
+
+/* =====================================================================
+   BERNY : écran d'entrée de chapitre
+   À ajouter à la fin de style.css (ou à charger à part).
+   Utilise la variable --fond du cours.
+   ===================================================================== */
+
+.berny_ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: var(--fond, #fff);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.berny_ecran_visible { opacity: 1; }
+.berny_ecran_sortie  { opacity: 0; pointer-events: none; }
+
+/* on bloque le défilement de la page pendant l'entrée */
+html.berny_ecran_ouvert { overflow: hidden; }
+
+.berny_ecran_titre {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.berny_ecran_canvas {
+  width: min(70vmin, 520px);
+  height: auto;
+  pointer-events: none;
+}
+
+.berny_ecran_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  min-height: 3rem;            /* évite que Berny saute quand le bouton change */
+}
+
+.berny_ecran_commencer {
+  font: inherit;
+  font-weight: 600;
+  padding: .7em 1.6em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  animation: berny_apparition .35s ease both;
+}
+.berny_ecran_commencer:hover,
+.berny_ecran_commencer:focus-visible {
+  color: var(--fond, #fff);
+  background: var(--texte, #222);
+  border-color: var(--texte, #222);
+}
+
+.berny_ecran_passer {
+  font: inherit;
+  font-size: .9rem;
+  padding: .4em .8em;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: .7;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.berny_ecran_passer:hover,
+.berny_ecran_passer:focus-visible { opacity: 1; }
+
+.berny_ecran button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@keyframes berny_apparition {
+  from { opacity: 0; transform: translateY(.4rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .berny_ecran, .berny_ecran_commencer { transition: none; animation: none; }
+}
+
+/* =====================================================================
+   BERNY : intro de chapitre dans la pop-up mascotte (plein écran)
+   <dialog class="pop_mascotte"> + <canvas class="mascotte_riv" data-entree>
+   Les !important servent à passer devant les styles de la pop-up
+   « bulle » (placer(), styles écrits directement sur l'élément, #id…).
+   ===================================================================== */
+
+dialog.berny_intro {
+  --berny_intro_taille: min(280px, 72vw);   /* taille de Berny */
+  --berny_intro_marge: 1rem;
+  /* le dessin Rive a beaucoup de vide en haut et en bas : on le rogne */
+  --berny_intro_rogne_haut: .12;            /* part rognée en haut du canvas */
+  --berny_intro_rogne_bas: .2;              /* part rognée en bas du canvas */
+  --berny_intro_hauteur: calc(var(--berny_intro_taille) * (1 - var(--berny_intro_rogne_haut) - var(--berny_intro_rogne_bas)));
+  --berny_intro_large: min(640px, 94vw);    /* largeur une fois élargie */
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  margin: auto !important;               /* centrée dans l'écran */
+  transform: none !important;
+  translate: none !important;
+  box-sizing: border-box !important;
+  width: calc(var(--berny_intro_taille) + 2 * var(--berny_intro_marge)) !important;
+  height: calc(var(--berny_intro_hauteur) + 2 * var(--berny_intro_marge) + 2px) !important;   /* hauteur fixe (+2px de bordure) : pas de saut pendant l'élargissement */
+  max-width: none !important;
+  max-height: 92dvh !important;
+  padding: var(--berny_intro_marge) !important;
+  border: 1px solid var(--trait, #000) !important;
+  border-radius: var(--arrondi_boite, 14px) !important;
+  background: var(--fond, #fff) !important;
+  color: inherit;
+  overflow: hidden;
+  transition:
+    width .6s cubic-bezier(.65, 0, .35, 1),
+    opacity var(--duree_apparition, .3s) ease,
+    display var(--duree_apparition, .3s) allow-discrete,
+    overlay var(--duree_apparition, .3s) allow-discrete;
+}
+dialog.berny_intro[open] {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+}
+dialog.berny_intro.berny_intro_large {
+  width: var(--berny_intro_large) !important;
+}
+dialog.berny_intro.berny_intro_large[open] { gap: 1.25rem; }
+/* une fois le texte affiché, la pop-up peut grandir si le texte est long */
+dialog.berny_intro.berny_intro_fini {
+  height: fit-content !important;
+  min-height: calc(var(--berny_intro_hauteur) + 2 * var(--berny_intro_marge) + 2px) !important;
+}
+
+dialog.berny_intro::before,
+dialog.berny_intro::after { display: none !important; }   /* pas de pointe de bulle */
+dialog.berny_intro::backdrop { background: rgb(0 0 0 / .35); }
+
+/* Berny remplit la pop-up de départ, puis reste collé à gauche */
+dialog.berny_intro canvas.mascotte_riv {
+  position: static !important;
+  display: block !important;
+  width: var(--berny_intro_taille) !important;
+  height: auto !important;
+  max-width: none !important;
+  margin: calc(var(--berny_intro_taille) * var(--berny_intro_rogne_haut) * -1) 0
+          calc(var(--berny_intro_taille) * var(--berny_intro_rogne_bas) * -1) !important;
+  flex: none !important;
+}
+
+/* le bouton fermer n'apparaît qu'à la fin */
+dialog.berny_intro .fermer_modal {
+  position: absolute !important;
+  top: .75rem !important;
+  right: .75rem !important;
+  left: auto !important;
+  bottom: auto !important;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s ease, visibility 0s .4s;
+}
+dialog.berny_intro_fini .fermer_modal {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .4s ease;
+}
+
+/* le texte : absent tant que la pop-up est étroite, puis fondu */
+dialog.berny_intro .pop_mascotte_texte {
+  display: none;
+  position: static !important;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0 !important;
+  padding-right: 1.5rem;                 /* laisse la place au bouton fermer */
+  text-align: left;
+  font-size: clamp(.92rem, 1.7vw, 1.05rem);
+  opacity: 0;
+  transform: translateX(-.5rem);
+  transition: opacity .5s ease, transform .5s ease;
+}
+dialog.berny_intro_large .pop_mascotte_texte { display: block; }
+dialog.berny_intro_fini .pop_mascotte_texte {
+  opacity: 1;
+  transform: none;
+}
+
+/* petit écran : la pop-up ne s'élargit pas, le texte vient sous Berny */
+@media (max-width: 560px) {
+  dialog.berny_intro.berny_intro_large,
+  dialog.berny_intro.berny_intro_fini { height: fit-content !important; }
+  dialog.berny_intro.berny_intro_large {
+    width: calc(var(--berny_intro_taille) + 2 * var(--berny_intro_marge)) !important;
+  }
+  dialog.berny_intro.berny_intro_large[open] { flex-direction: column; gap: 1rem; }
+  dialog.berny_intro .pop_mascotte_texte { text-align: center; padding-right: 0; transform: translateY(.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.berny_intro,
+  dialog.berny_intro .pop_mascotte_texte,
+  dialog.berny_intro .fermer_modal { transition: none; transform: none; }
+}
+
+
+
+/* Berny animé dans les rappels de fin */
+.rappel_fin:not([hidden]):has(> canvas.mascotte_riv) {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: fit-content;
+  max-width: min(480px, 92vw);
+  padding-block: .75rem;
+}
+.rappel_fin > canvas.mascotte_riv {
+  --taille_berny: 150px;
+  /* rogne le vide du dessin : haut, droite, bas, gauche */
+  margin: calc(var(--taille_berny) * -.12) calc(var(--taille_berny) * -.15)
+          calc(var(--taille_berny) * -.22) calc(var(--taille_berny) * -.1);
+}
+.rappel_fin:has(> canvas.mascotte_riv) > p {
+  margin: 0;
+  max-width: 22ch;   /* texte moins large */
+}
+
+
+/* pop-ups déplaçables */
+[data-deplacable] {
+  cursor: grab;
+  touch-action: none;      /* sur tablette : le doigt déplace la pop-up, pas la page */
+  user-select: none;
+}
+[data-deplacable].deplacement_en_cours { cursor: grabbing; }
+[data-deplacable]:focus-visible { outline: 3px solid var(--trait, #000); outline-offset: 3px; }

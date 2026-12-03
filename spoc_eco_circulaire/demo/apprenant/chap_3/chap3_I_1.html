@@ -10,24 +10,20 @@
   <link rel="stylesheet" href="style/chap3.css">
   <script src="../rive/rive.js"></script>
   <script src="../cours.js" defer></script>
-  <script src="../script.js" defer></script>
+<script src="../berny.js" defer></script>    
+<script src="../script.js" defer></script>
   <script src="../dessins.js" defer></script>
 </head>
 
 <!-- Où est cette page dans le cours ? (le reste vient de cours.js) -->
 <body data-chapitre="3" data-partie="1" data-racine="../">
 
-
 <dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
   <button type="button" class="fermer_modal" aria-label="fermer"></button>
-
-  <canvas class="mascotte_riv pop_mascotte_image"
-          data-riv="../dessin/berny/double_cligno.riv"
-          data-machine="double_cligo"
-          width="500" height="500"
-          aria-hidden="true"></canvas>
-
-  <p class="pop_mascotte_texte" id="pop_mascotte_texte">On parle beaucoup d’éco-conception…
+  <canvas class="mascotte_riv" data-entree data-chapitre="4"
+          width="500" height="500" aria-hidden="true"></canvas>
+  <p class="pop_mascotte_texte" id="pop_mascotte_texte">Bienvenue dans ce tout nouveau chapitre! 
+    <br>On va ici parler d'éco-conception ! <br>C'est vrai que ce sont des mots qui reviennent souvent…
     <br>Mais au fait, c’est quoi ?</p>
 </dialog>
 

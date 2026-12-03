@@ -198,7 +198,7 @@ initPictos();
 initLiensSource();
 initNotions();
 initBarreParties();
-initAnimationsRive();
+if (window.Berny) Berny.apresIntro(initAnimationsRive); else initAnimationsRive();
 initDessins();
 initPopMascotte();
 initMascottesRive();
@@ -214,6 +214,7 @@ initCaptures();
 initPopFin();
 initApparitions();
 initAnimMilieu();
+initDeplacables();
 // Lance une action chaque fois qu'un élément passe la ligne des 60 % de l'écran
 function surPassage(element, action) {
   new IntersectionObserver(
@@ -721,6 +722,76 @@ function initDessins() {
 }
 
 
+
+// ---------- Pop-ups déplaçables (rappels, bulles d'aide…) ----------
+// Ajouter l'attribut data-deplacable sur l'élément à rendre déplaçable :
+//   <aside class="rappel_fin" data-deplacable …>
+// On l'attrape n'importe où (sauf sur un bouton, un lien ou un champ),
+// à la souris, au doigt ou au stylet. Au clavier : Tab jusqu'à lui,
+// puis les flèches (Maj + flèche pour aller plus vite).
+function initDeplacables(racine = document) {
+  racine.querySelectorAll('[data-deplacable]:not([data-deplacable-pret])').forEach(el => {
+    el.dataset.deplacablePret = 'oui';
+    if (!el.hasAttribute('tabindex')) el.tabIndex = 0;
+    if (!el.hasAttribute('aria-roledescription')) el.setAttribute('aria-roledescription', 'fenêtre déplaçable');
+
+    let dx = 0, dy = 0;            // décalage actuel
+    let depart = null;             // position du pointeur au début du geste
+
+    const appliquer = () => { el.style.translate = `${dx}px ${dy}px`; };
+
+    // garde au moins 40 px de la pop-up à l'écran
+    function borner() {
+      el.style.translate = '0px 0px';
+      const r = el.getBoundingClientRect();
+      const garde = 40;
+      dx = Math.min(Math.max(dx, garde - r.right), window.innerWidth - garde - r.left);
+      dy = Math.min(Math.max(dy, -r.top), window.innerHeight - garde - r.top);
+      appliquer();
+    }
+
+    el.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      if (e.target.closest('button, a, input, select, textarea, label, [contenteditable]')) return;
+      depart = { x: e.clientX - dx, y: e.clientY - dy };
+      el.setPointerCapture(e.pointerId);
+      el.classList.add('deplacement_en_cours');
+      e.preventDefault();
+    });
+
+    el.addEventListener('pointermove', e => {
+      if (!depart) return;
+      dx = e.clientX - depart.x;
+      dy = e.clientY - depart.y;
+      appliquer();
+    });
+
+    const lacher = e => {
+      if (!depart) return;
+      depart = null;
+      el.classList.remove('deplacement_en_cours');
+      if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+      borner();
+    };
+    el.addEventListener('pointerup', lacher);
+    el.addEventListener('pointercancel', lacher);
+
+    el.addEventListener('keydown', e => {
+      if (e.target !== el) return;
+      const pas = e.shiftKey ? 40 : 10;
+      const fleches = { ArrowLeft: [-pas, 0], ArrowRight: [pas, 0], ArrowUp: [0, -pas], ArrowDown: [0, pas] };
+      if (!fleches[e.key]) return;
+      e.preventDefault();
+      dx += fleches[e.key][0];
+      dy += fleches[e.key][1];
+      borner();
+    });
+
+    window.addEventListener('resize', () => { if (dx || dy) borner(); });
+  });
+}
+
+
 // ---------- Mascotte Rive (Berny) ----------
 // <canvas class="mascotte_riv" data-riv="…" data-machine="…">
 // - dans un <dialog> : créée à l'ouverture, arrêtée à la fermeture (voir initPopMascotte)
@@ -728,6 +799,7 @@ function initDessins() {
 
 // crée l'animation dans un canvas (repart de zéro si elle existait déjà)
 function demarrerMascotte(canvas) {
+    if (window.Berny && (canvas.dataset.moment || canvas.hasAttribute('data-entree'))) return Berny.demarrer(canvas);
   if (typeof rive === 'undefined') return null;
   canvas.style.aspectRatio = `${canvas.getAttribute('width')} / ${canvas.getAttribute('height')}`;
   canvas._rive?.cleanup();
@@ -749,6 +821,7 @@ function demarrerMascotte(canvas) {
 }
 
 function arreterMascotte(canvas) {
+    if (window.Berny) { Berny.arreter(canvas); return; }
   canvas._rive?.cleanup();
   canvas._rive = null;
 }
@@ -762,7 +835,7 @@ function lancerMascotteRive(dialog) {
 
 // hors pop-up : démarre quand le canvas apparaît à l'écran, s'arrête quand il disparaît
 function initMascottesRive() {
-  const canvases = [...document.querySelectorAll('canvas.mascotte_riv')].filter(c => !c.closest('dialog'));
+  const canvases = [...document.querySelectorAll('canvas.mascotte_riv')].filter(c => !c.closest('dialog') && !c.dataset.surveille && !c.dataset.moment);
   if (!canvases.length) return;
 
   const obs = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -814,7 +887,9 @@ function initPopMascotte() {
     placer();
     placerVoile();
     pop.showModal();
-    lancerMascotteRive(pop);  
+    Berny.dansDialog(pop);
+if (window.Berny) Berny.dansDialog(pop);
+else if (pop.querySelector('canvas[data-riv]')) lancerMascotteRive(pop);
     voile.classList.add('visible');
   }
 
@@ -1876,6 +1951,7 @@ function initPopFin() {
       const r = (zoneScroll || document.body).getBoundingClientRect();
       Object.assign(voile.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
       pop.showModal();
+if (window.Berny) Berny.dansDialog(pop);
       voile.classList.add('visible');
     }
     pop.addEventListener('close', () => voile.classList.remove('visible'));

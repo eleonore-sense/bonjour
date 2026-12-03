@@ -1,0 +1,187 @@
+	@font-face {
+	    font-family: 'Wingdings';
+	    src: url('../../TYPO/wingding.ttf') format('truetype'),
+	         url('wingding.svg') format('svg');
+	    font-weight: normal;
+	    font-style: normal;
+
+	}
+
+
+
+html, body{
+margin: 0px;
+padding: 0px;
+ font-family: Consolas;
+color: rgb(0,0,0);
+overflow: hidden;
+  background: rgb(232,140,255) ;
+  width: 100vw;
+  font-size: 0.9em;
+    -ms-user-select : none; 
+  -moz-user-select  : none; 
+  -webkit-user-select : none; 
+  user-select : none;
+}
+
+
+.emoji{
+	font-family: Wingdings;
+	font-size: 1.3em;
+}
+
+
+#entete{
+	color: black;
+	z-index: 8;
+position: absolute;
+display: flex;
+padding-left: 20px;
+padding-right: 20px;
+  justify-content: space-between;
+line-height: 0.3em;
+}
+
+#entete a{
+	text-decoration: none;
+	color: black;
+}
+
+#entete a:hover {
+	color: blue;
+	text-decoration: underline;
+}
+
+#fond{
+	margin-top: 0px;
+	z-index: 1;
+	width: 1032px; 
+	height: 700px; 
+position: absolute;
+left: 50vw;
+top: 50vh;
+transform: translate(-50%, -50%);
+	background-repeat: no-repeat;
+background-size: contain; 
+	background-image: url('porte.jpg');
+}
+
+
+.img{
+z-index: 3;
+position: absolute;
+left: 50vw;
+top: 50vh;
+transform: translate(-50%, -50%);
+	background-repeat: no-repeat;
+background-size: cover; 
+}
+
+
+.video_fond{
+	z-index: 2;
+	position: absolute;
+	left: 50vw;
+	top: 50vh;
+	transform: translate(-50%, -50%);
+	width: 1032px;
+	height: 700px;
+	object-fit: contain;
+	object-position: left top;
+	opacity: 0;
+	transition: opacity 0.3s;
+}
+
+.video_fond.visible{
+	opacity: 1;
+}
+
+.selecteur{
+	z-index: 20;
+	position: absolute;
+	left: 50vw;
+	top: 50vh;
+	transform: translate(-50%, -50%);
+	cursor: pointer;
+}
+
+
+#selecteur_poignee{
+	width: 151px;
+	height: 307px;
+	margin-left: -104px;
+	margin-top: 136px;
+}
+
+
+#selecteur_cle1{
+	width: 93px;
+	height: 184px;
+margin-left: 100px;
+margin-top: -135px;
+}
+
+
+#png_cle1{
+	z-index: 15;
+	position: absolute;
+	left: 50vw;
+	top: 50vh;
+	transform: translate(-50%, -50%);
+	width: 1032px;
+	height: 700px;
+	object-fit: contain;
+	object-position: left top;
+	pointer-events: none;
+	display: none;
+}
+
+#png_cle1.visible{
+	display: block;
+}
+
+
+#photo{
+	z-index: 9;
+	position: absolute;
+left: 50vw;
+top: 50vh;
+transform: translate(-50%, -50%);	
+	width:65vw;
+	height: 65vh;
+	background-size: contain;
+background-repeat: no-repeat;
+
+background-position-x: center;
+background-position-y: center;
+}
+
+
+#la_phrase{
+	z-index: 30;
+	position: fixed;
+	display: none;
+	pointer-events: none;
+	padding: 4px 8px;
+	background: rgb(255,255,255);
+	border: 1px solid rgb(200,200,200);
+	border-radius: 4px;
+	box-shadow: 1px 2px 4px rgba(0,0,0,0.15);
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+#la_phrase.visible{
+	display: block;
+}
+
+
+
+
+
+
+
+
+
+
+#tel{display: none}

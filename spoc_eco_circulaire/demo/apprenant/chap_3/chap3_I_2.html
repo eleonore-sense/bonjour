@@ -11,6 +11,7 @@
   <script src="../rive/rive.js"></script>
   <script src="../cours.js" defer></script>
   <script src="../script.js" defer></script>
+<script src="../berny.js" defer></script>
   <script src="../dessins.js" defer></script>
 </head>
 
@@ -20,11 +21,8 @@
 <dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
   <button type="button" class="fermer_modal" aria-label="fermer"></button>
 
-  <canvas class="mascotte_riv pop_mascotte_image"
-          data-riv="../dessin/berny/gauche_droite.riv"
-          data-machine="gauche_droite"
-          width="500" height="500"
-          aria-hidden="true"></canvas>
+<canvas class="mascotte_riv" data-moment="attente" data-chapitre="4"
+        width="500" height="500" aria-hidden="true"></canvas>
 
   <p class="pop_mascotte_texte" id="pop_mascotte_texte">L'éco-conception c'est une bonne idée...
     <br>Mais est ce que c'est obligatoire?</p>
@@ -138,11 +136,8 @@
 </div>
 
   <aside class="rappel_fin" id="rappel_fin" aria-label="Pour aller plus loin" hidden>
-    <canvas class="mascotte_riv rappel_mascotte_image"
-            data-riv="../dessin/berny/loupe.riv"
-            data-machine="loupe"
-            width="500" height="500"
-            aria-hidden="true"></canvas>
+<canvas class="mascotte_riv" data-moment="plus_loin" data-chapitre="4"
+        width="500" height="500" aria-hidden="true"></canvas>
     <div>
       <p>Pour aller plus loin, tu peux consulter&#8239;:</p>
       <ul>

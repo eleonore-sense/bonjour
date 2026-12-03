@@ -10,8 +10,9 @@
 <link rel="stylesheet" href="../mobile.css" media="(max-width: 1100px)">
   <link rel="stylesheet" href="style/scene_velo.css">
 
-<script src="../rive/rive.js"></script>
+  <script src="../rive/rive.js"></script>
   <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
   <script src="../script.js" defer></script>
   <script src="../dessins.js" defer></script>
   <script src="activite/scene_velo.js" defer></script>
@@ -295,9 +296,7 @@
   <div class="pile_scene" id="pile_scene" hidden>
 
     <div class="rappel_scene" id="rappel_scene" role="status" hidden>
-      <!-- DESSIN DE LA MASCOTTE : remplacer ce <div> par
-           <img class="rappel_scene_dessin" src="../dessin/…svg" alt=""> -->
-      <div class="rappel_scene_dessin emplacement_illustration" aria-hidden="true">mascotte</div>
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
       <p>Tu n’as pas encore tout découvert&#8239;!</p>
     </div>
 
@@ -323,9 +322,7 @@
 
 <dialog class="fenetre_document fenetre_mascotte" id="pop_mascotte" aria-labelledby="texte_mascotte">
   <button type="button" class="qcm_fermer" aria-label="fermer"></button>
-  <!-- DESSIN DE LA MASCOTTE : remplacer ce <div> par
-       <img class="fenetre_mascotte_dessin" src="../dessin/…svg" alt=""> -->
-  <div class="fenetre_mascotte_dessin emplacement_illustration" aria-hidden="true">mascotte</div>
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
   <div class="fenetre_mascotte_texte">
     <p id="texte_mascotte">Clique sur les différents éléments du dessin pour découvrir des proposition de choix de conception qui peuvent contribuer à réduire les impacts environnementaux&#8239;!</p>
     <button type="button" class="bouton_depart" data-fermer>c’est compris</button>
@@ -375,9 +372,7 @@
   <p>L’éco-conception consiste à comparer les matériaux en tenant compte de leurs propriétés, de leur masse, de leur origine et de leur transformation, mais aussi des performances attendues du vélo.</p>
 
   <div class="bulle_mascotte">
-    <button type="button" class="qcm_fermer" aria-label="fermer la bulle"></button>
-    <!-- DESSIN DE LA MASCOTTE : remplacer le chemin -->
-    <img class="bulle_mascotte_dessin" src="../dessin/mascotte/mascotte.svg" alt="">
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
     <p>On parle beaucoup de CO₂ ici… mais n’oublie pas&#8239;: l’éco-conception, c’est aussi l’eau, la toxicité, l’utilisation des ressources minérales et fossiles… Ne mets pas tous tes œufs dans le même panier carbone&#8239;!</p>
   </div>
 
@@ -471,8 +466,7 @@
   <!-- data-apres-bouton : la bulle apparaît 3 s après le clic sur le bouton, pas à l'ouverture -->
   <div class="bulle_mascotte" data-apres-bouton>
     <button type="button" class="qcm_fermer" aria-label="fermer la bulle"></button>
-    <!-- DESSIN DE LA MASCOTTE : remplacer le chemin -->
-    <img class="bulle_mascotte_dessin" src="../dessin/mascotte/mascotte.svg" alt="">
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
     <p>Regarde la France&#8239;: très peu de CO₂, mais plus de rayonnements ionisants, à cause du nucléaire. C’est l’intérêt d’une approche multicritère&#8239;!</p>
   </div>
 
@@ -524,8 +518,7 @@
 
   <div class="bulle_mascotte">
     <button type="button" class="qcm_fermer" aria-label="fermer la bulle"></button>
-    <!-- DESSIN DE LA MASCOTTE : remplacer le chemin -->
-    <img class="bulle_mascotte_dessin" src="../dessin/mascotte/mascotte.svg" alt="">
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
     <p>Le train et le fluvial sont moins carbonés, mais pas toujours possibles partout&#8239;!</p>
   </div>
 
@@ -654,8 +647,7 @@
 
   <div class="bulle_mascotte">
     <button type="button" class="qcm_fermer" aria-label="fermer la bulle"></button>
-    <!-- DESSIN DE LA MASCOTTE : remplacer le chemin -->
-    <img class="bulle_mascotte_dessin" src="../dessin/mascotte/mascotte.svg" alt="">
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
     <p>Tous les plastiques n’ont pas de filière de recyclage. En France, seuls les thermoplastiques comme le PE, le PP et le PET sont concernés.</p>
   </div>
   <!-- se déroule avec le bouton -->
