@@ -1,0 +1,174 @@
+/* =========================================
+   POLICE
+   ========================================= */
+
+@font-face {
+	font-family: 'Wingdings';
+	src: url('../../TYPO/wingding.ttf') format('truetype'),
+	     url('wingding.svg') format('svg');
+	font-weight: normal;
+	font-style: normal;
+}
+
+
+/* =========================================
+   PAGE
+   ========================================= */
+
+html, body {
+	margin: 0px;
+	padding: 0px;
+	font-family: Consolas;
+	color: rgb(0,0,0);
+	overflow: hidden;
+	background: rgb(245,245,245);
+	width: 100vw;
+	height: 100vh;
+	font-size: 0.9em;
+	-ms-user-select: none;
+	-moz-user-select: none;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.emoji {
+	font-family: Wingdings;
+	font-size: 1.3em;
+}
+
+
+/* =========================================
+   EN-TÊTE (revenir au bureau)
+   ========================================= */
+
+#entete {
+	color: black;
+	z-index: 8;
+	position: absolute;
+	display: flex;
+	padding-left: 20px;
+	padding-right: 20px;
+	justify-content: space-between;
+	line-height: 0.3em;
+}
+
+#entete a {
+	text-decoration: none;
+	color: black;
+}
+
+#entete a:hover {
+	color: blue;
+	text-decoration: underline;
+}
+
+
+/* =========================================
+   BOITE DU PROJET
+   ========================================= */
+
+#texte_en_bas {
+	z-index: 8;
+	position: absolute;
+	right: 3vw;
+	bottom: 10vw;
+	padding: 20px 25px;
+	border: 1px solid black;
+	background-color: white;   /* même violet que la page, pour cacher ce qui passe dessous */
+	cursor: grab;
+	width: 260px;
+	touch-action: none;
+}
+
+#texte_en_bas:active {
+	cursor: grabbing;
+}
+
+#texte_en_bas p {
+	margin: 0;
+}
+
+#texte_en_bas:active {
+	cursor: grabbing;
+
+
+}
+
+
+/* =========================================
+   MASCOTTE : images en vrac qu'on attrape
+   ========================================= */
+
+.truc {
+	position: absolute;
+	z-index: 5;
+	cursor: grab;
+	touch-action: none;
+}
+
+.truc:active {
+	cursor: grabbing;
+}
+
+
+/* --- respiration en continu --- */
+.truc {
+	scale: var(--s, 1);   /* la taille du gonflage (réglée par mascotte.js) */
+	transition: scale 0.5s cubic-bezier(.34, 2.5, .64, 1);   /* dégonflage avec rebond */
+	animation: respire 5s ease-in-out infinite;
+}
+
+@keyframes respire {
+	0%, 100% { transform: scale(1, 1); }
+	50%      { transform: scale(1.04, 1.02); }
+}
+
+/* --- pendant qu'on garde le clic : ça gonfle --- */
+.truc.gonfle {
+	transition: none;
+}
+
+/* --- POP : ça éclate puis revient --- */
+.truc.pop {
+	transition: none;
+	animation: pop 0.9s ease-in-out;
+}
+
+@keyframes pop {
+	0%   { scale: var(--s); }
+	15%  { scale: calc(var(--s) * 1.15); }
+	30%  { scale: 0.3; rotate: 40deg; }
+	45%  { scale: 0.35; rotate: -10deg; }
+	60%  { scale: 0.3; rotate: 10deg; }
+	100% { scale: 1; }
+}
+
+
+.truc img,
+.truc video {
+	display: block;
+	width: 100%;
+	pointer-events: none;  
+	-webkit-user-drag: none;
+}
+
+.grand { width: 34vw; }
+.moyen { width: 28vw; }
+
+
+
+.bombe-canvas {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	display: none;
+	pointer-events: none;
+}
+
+/* =========================================
+   TÉLÉPHONE (caché sur ordinateur)
+   ========================================= */
+
+#tel { display: none; }

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device_width, initial-scale=1.0">
+
+
+  <title>↗↗↗↗↗↗↗ bonjour ↗↗↗↗↗↗</title>
+  <link rel="icon" type="image/png" href="../../img_4.png" />
+
+  <link rel="stylesheet" media="screen and (min-width: 750px)" type="text/css" href="style.css">
+  <link rel="stylesheet" media="screen and (max-width: 750px)" href="../../style_tel.css">
+
+  <script src="script.js"></script>
+  <script src="bombe-video.js"></script>
+</head>
+
+<body id="body">
+
+<!-- filtre "bombé au centre" (invisible, appelé par le CSS avec url(#bombe))
+     force : scale="-0.25"  → -0.1 léger, -0.4 très bombé, positif = aspiré -->
+<svg width="0" height="0" style="position:absolute">
+  <filter id="bombe" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="0" y="0" width="1" height="1">
+    <feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="carte"
+      href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cdefs%3E%3ClinearGradient id='r'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='1' stop-color='%23f00'/%3E%3C/linearGradient%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='1' stop-color='%230f0'/%3E%3C/linearGradient%3E%3CradialGradient id='m'%3E%3Cstop offset='0' stop-color='%23808080' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23808080'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23r)'/%3E%3Crect width='100' height='100' fill='url(%23g)' style='mix-blend-mode:screen'/%3E%3Crect width='100' height='100' fill='url(%23m)'/%3E%3C/svg%3E"/>
+    <feDisplacementMap in="SourceGraphic" in2="carte" scale="-0.7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+ <script language="JavaScript">
+
+var message = new Array();
+message[0] = ""
+var reps = 2;
+var speed = 2000;
+var p = message.length;
+var T = "";
+var C = 0;
+var mC = 0;
+var s = 0;
+var sT = null;
+if (reps < 1) reps = 1;
+function doIt() {
+T = message[mC];
+A();
+}
+function A() {
+s++;
+if (s > 8) { s = 1;}
+if (s == 1) { document.title = '↗↗↗↗↗↗↗ bonjour ↗↗↗↗↗↗'; }
+if (s == 2) { document.title = '⇢⇢⇢⇢⇢⇢⇢⇢⇢⇢⇢⇢⇢⇢⇢⇢⇢'; }
+if (s == 3) { document.title = '↝↝↝↝↝ bienvenue ↝↝↝↝↝'; }
+if (s == 4) { document.title = '⇝⇝⇝⇝⇝⇝⇝⇝⇝⇝⇝⇝⇝⇝⇝⇝⇝'; }
+if (s == 5) { document.title = '↠↠↠ sur le site web ↠↠↠'; }
+if (s == 6) { document.title = '↯↯↯↯↯↯↯↯↯↯↯↯↯↯↯↯↯↯↯↯↯↯'; }
+if (s == 7) { document.title = '↬ de Eléonore Sense ↫'; }
+
+if (s == 8) { document.title = '☺⇼☻⇼☺⇼☻⇼☺⇼☻⇼☺⇼☻⇼☺⇼☻⇼☺'; }if (C < (8 * reps)) {
+sT = setTimeout("A()", speed);
+C++;
+}
+else {
+C = 0;
+s = 0;
+mC++;
+if(mC > p - 1) mC = 0;
+sT = null;
+doIt();
+   }
+}
+doIt();
+</script>
+
+
+<div id="entete">
+  <div id="accueil">
+    <p><span class="emoji"></span>
+      <a href="../../index.html" class="lien"> revenir au bureau</a>
+    </p>
+  </div>
+
+</div>
+
+
+<!-- ====== la mascotte en vrac ======
+     left / top = position de départ (on peut ensuite les attraper)
+     grand / moyen = taille, réglée dans mascotte.css -->
+
+
+
+<div class="truc moyen bombe" style="left: 58vw; top: 16vh; rotate: -3deg;">
+  <img src="img/1.jpg" alt="">
+</div>
+
+<div class="truc grand bombe" style="left: 30vw; top: 8vh;  rotate: 4deg;">
+  <video src="img/1.mp4" autoplay muted loop playsinline></video>
+</div>
+
+<div class="truc moyen bombe" style="left: 21vw; top: 47vh; rotate: 7deg;">
+  <img src="img/2.jpg" alt="">
+</div>
+
+<div class="truc grand bombe" style="left: 45vw; top: 55vh; rotate: -5deg;">
+  <video src="img/2.mp4" autoplay muted loop playsinline></video>
+</div>
+<div class="truc moyen bombe" style="left: 4vw;  top: 5vh; rotate: -6deg;">
+  <img src="img/1.png" alt="mascotte gonflable">
+</div>
+
+<div id="texte_en_bas">
+    <p>Grougrou est la mascotte créée pour le lancement du label de musique <a href="https://www.instagram.com/grougrou.records/" class="lien_projet" target="_blank">Grougrou Records</a>. 
+      <br>La créature gonflable st lumineuse a été apperçue pour la première fois en octobre 2024 lors d'une soirée sur <a href="https://www.penichecinema.com/" class="lien_projet" target="_blank">la Péniche Cinéma</a> à Paris...
+</div>
+
+
+
+
+<div id="tel">
+<div id="gif_ordi1" class="gif_tel" style="background-image: url('../../projet/programm/img/0_gif.gif'); right:10vw; top: 13vh; width:84px; height:80px;"></div>
+
+  <div id="txt_tel">
+    bonjour!
+    <br>ce site se regarde sur un ordinateur,
+    <br><br>merci et à bientôt!
+  </div>
+<div id="gif_ordi2" class="gif_tel" style="background-image: url('../../projet/messagerie_cryptee/img/0_gifbis.gif'); left:20vw; bottom: 25vh; width:110px; height:100px;"></div>
+</div>
+
+
+</body>
+</html>

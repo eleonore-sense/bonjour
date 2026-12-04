@@ -90,11 +90,18 @@ background-size: cover;
 	object-position: left top;
 	opacity: 0;
 	transition: opacity 0.3s;
+	pointer-events: none;
 }
 
 .video_fond.visible{
 	opacity: 1;
 }
+
+#video_porte{
+	z-index: 25;
+}
+
+
 
 .selecteur{
 	z-index: 20;
