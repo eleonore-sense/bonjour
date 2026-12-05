@@ -61,19 +61,85 @@ position: absolute;
 background-color: antiquewhite;
 	background-repeat: no-repeat;
 background-size: cover; 
-	background-image: url('fond_aquarium_3.gif');
+	background-image: url('fond.webp');
 }
 
 
-#message_chantier{
-	background-color: white;
-	width: 100%;
-	height: 45px;
-	top: 48vh;
-	text-align: center;
-	position: fixed;
-	z-index: 8;
+#fond2{
+		margin-top: -20px;
+	z-index: 2;
+	width: 103vw; 
+	height: 103vh; 
+position: absolute;
+background-color: black;
+opacity: 0.92;
+display: none;
 }
-
 
 #style_tel{display: none}
+
+
+#video_vimeo {
+	position: absolute;
+	left: 50vw;
+	top: 50vh;
+	transform: translate(-50%, -50%);
+	width: 70vw;
+	aspect-ratio: 16 / 9;   /* mets 9 / 16 si ta vidéo est verticale */
+	z-index: 3;
+}
+
+#video_vimeo iframe {
+	width: 100%;
+	height: 100%;
+	pointer-events: none; 
+}
+
+#boutons {
+	position: absolute;
+	right: 20px;
+	bottom: 20px;
+	z-index: 10;   
+	gap: 10px;      
+	display: flex;
+	flex-direction: column;
+}
+
+#boutons button {
+	font-family: Consolas;
+	font-size: 0.9em;
+	padding: 5px 10px;
+	background: #cefff9;
+	border: 1px solid black;
+	border-radius: 3px;
+	cursor: pointer;
+	width: 135px;
+}
+
+#boutons button:hover {
+	color: white;
+	background-color: black;
+}
+
+
+.nuit #fond2 {
+	display: block;
+}
+
+.nuit button,
+.nuit #boutons button {
+	background: black;
+	color: #cefff9;
+	border-color: #cefff9;
+}
+
+.nuit button:hover,
+.nuit #boutons button:hover {
+	background: black;
+	color: white;
+}
+
+.nuit #entete .lien {
+	color: #cefff9;
+}
+
