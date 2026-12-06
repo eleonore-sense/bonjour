@@ -43,7 +43,7 @@
 </div>
 
 <div id="credit">
-(<span class="emoji"></span> photos réalisées par le designer <a href="https://www.instagram.com/rafael_tetedoie/" class="lien_pote">Rafaël Têtedoie</a> et l'artiste et membre de la Labomédia  <a href="https://philippecoudert.com/" class="lien_pote">Phillipe Coudert</a>)
+(<span class="emoji"></span> photos et vidéos réalisées par le photograph <a href="https://lorensol.com/index-fr" class="lien_pote" target="_blank" >Lor en Sol</a> et l'artiste de la Labomédia  <a href="https://philippecoudert.com/" class="lien_pote"target="_blank">Phillipe Coudert</a>)
 </div>
 
 
@@ -52,17 +52,14 @@
 <div id="txt_pres">
     <div class="bloc_titre">
       <p id="titre">>_ et les êtres-machines ont regardé ce que les humain·es savaient plus voir</p>
-      <p id="sous_titre"> installation mettant en lumière l’émission d’ondes électromagnétiques par les outils et infrastructures numériques dans le cadre d’une résidence à <a href="https://www.lalabomedia.org" target="_blanck"class="lien_pote">la Labomédia</a>, Orléans_ 2024</p>
+      <p id="sous_titre"> installation interactive qui réagit aux champs électromagnétiques des téléphone initiée lors d'une résidence à <a href="https://www.lalabomedia.org" target="_blank"class="lien_pote">la Labomédia</a>, Orléans et poursuivit avec le collectif <a href="https://collectifornormes.fr/collectifornormes/" target="_blank"class="lien_pote">Or Normes</a> à Bellac_ 2024-2026</p>
     </div>
     <div id="txt">
-<p style="font-style: italic; font-size:0.9em;" >La terre émet une force qui protège celles et ceux qui l’occupent.<br>
-L’une des espèce qui l'habite a tenté de maîtriser cette force naturelle.
-En l’étudiant, en comprenant ses mouvements, ses caractéristiques, iels ont créer une force artificielle. Iels ont alors construit des infrastructures leur permettant de communiquer par elle, transmettre des sons, des images. Plus iels la comprenaient et la maîtrisaient, plus iels en créaient. Bientôt, des territoires furent recouverts de cette force artificielle et ces êtres ne savaient plus vivre sans elle.
-<br>
-Mais en construisant, en agrandissant, en multipliant leur source de force artificielle, iels ont oublié de regarder leur environnement et les espèces voisines qui les entouraient. Iels n’ont pas vu qu’iels perturbaient, attaquaient et polluaient.
-Des débris de la terre et de ces infrastructures, des êtres-machines ont émergé, hybridation entre vivant et artificiel, dépendante de la force naturelle, invisible aux humain·es.</p>
-<br>Ce projet est une installation mettant en scène des être-machines lors de leur migration. Ils se déplacent en mouvement lent et continu et s'agitent à l'approche des téléphones portables des sPectateur·ices.
-<br>Accompagnée d'une narration racontée et d'une broderie retraçant l'histoire de la naissance des êtres-machines, le projet cherche à rendre visible, sensible aux humain·es, les ondes électromagnétiques émises par nos activités digitales et prend suite à la recherche <a href="../requin_internet/index.html" class="lien">Les requins attaquent internet</a>.
+<p>Installation interactive mettant en scène des être-machines lors de leur migration. Ils se déplacent en mouvement lent et continu et s'agitent à l'approche des téléphones portables des spectateur·ices.
+<br>Ces êtres hybride, fait d'élements electronique rudimentaires ont des antennes qui réagissent aux champs électromagnétique émis par les appareils numériques.
+Ils sont accompagnée d'une narration racontée et d'une broderie retraçant l'histoire de la naissance des êtres-machines.
+<br><br>Le projet cherche à rendre visible, sensible aux humain·es, les ondes électromagnétiques émises par nos activités digitales et prend suite à la recherche <a href="../requin_internet/index.html" class="lien">Les requins attaquent internet</a>.
+<br>Il a été initié lors d'une residence de recherche avec la chouette équipe de <a href="https://www.lalabomedia.org" target="_blank"class="lien_pote">la Labomédia</a> d'Orléans et a poursuivi son évolution dans le cadre d'une résidence courte avec le collectif <a href="https://collectifornormes.fr/collectifornormes/" target="_blank"class="lien_pote">Or Normes</a> de Poitiers. L'installation a été présenté dans le cadre du Festival <a href="https://vimeo.com/1215586659" class="lien_pote"target="_blank">Les In-disciplinés</a> à Bellac en juillet 2026.
     </div>
 </div>
 
@@ -71,7 +68,11 @@ Des débris de la terre et de ces infrastructures, des êtres-machines ont émer
 
 
 <div id="visuel">
-<div id="photo" style="background-image: url('img/1.jpg');">
+<div id="photo">
+  <div id="cadre">
+    <img id="image_projet" alt="">
+    <video id="video" muted loop playsinline></video>
+  </div>
   <div id="gauche" onclick="prev_img()">
     <p id="precedent">←</p>
   </div>
@@ -95,34 +96,8 @@ Des débris de la terre et de ces infrastructures, des êtres-machines ont émer
 
 
 <script>
-  var image = ['1.jpg', '2.webp', '3.webp', '4.jpg', '5.jpg', '6.webp','7.jpg', '8.jpg', '10.webp', '11.jpg', '12.jpg', '13.jpg', '14.jpg','15.jpg', '16.jpg', '17.jpg', '18.jpg', '19.jpg'];
+  var image = ['1.mp4', '2.jpg', '3.jpg', '4.jpg', '5.mp4', '6.jpg','11.jpg', '12.jpg', '13.jpg', '14.jpg', '15.mp4'];
+    var sans_cadre = image;
 
-  var x = 0;
-var long = image.length-1;
-
-   function next_img(){
-    if (x < long){
-  x=x+1;  
-  $('#photo').css({'background-image': 'url("img/' + image[x] + '")'});
-
-}else{
-    x=0;  
-
-  $('#photo').css({'background-image': 'url("img/' + image[x] + '")'});
-}
-};
-
-
-
-   function prev_img(){
-  if (x >= 1){
-  x=x-1;
-  $('#photo').css({'background-image': 'url("img/' + image[x] + '")'});
-}else{
-x=18;
-  $('#photo').css({'background-image': 'url("img/' + image[x] + '")'});
-    console.log(x);
-}
-};
 </script>
 	</html>
