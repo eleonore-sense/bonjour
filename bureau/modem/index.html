@@ -94,20 +94,27 @@ doIt();
 
 
 <div id="fond">
-                                         
 
-        <pre id="titre"><script>document.include('titre.txt');</script>
-        </pre>
+  <pre id="titre"><script>document.include('titre.txt');</script></pre>
 
-</div>
+  <pre id="anim_portail" class="bloc"></pre>
+    <pre class="bloc"><script>document.include('manifeste_cyborg.txt');</script></pre>
+    <pre class="bloc"><script>document.include('big_carto_ile.txt');</script></pre>
 
-<div id="visuel">
-<div id="photo" style="background-image: url('../../projet/gxrls_need_modems/img/13.gif');">
+  <pre class="bloc"><script>document.include('geekgirl.txt');</script></pre>
 
-</div>
-</div>
+
+  <pre class="bloc"><script>document.include('gender_changer.txt');</script></pre>
+  <pre class="bloc"><script>document.include('fond_telescope.txt');</script></pre>
+
+
+  <pre class="bloc"><script>document.include('adibou.txt');</script></pre>
+
+
+
 
 <p id="vers_site"><span style="font-style: italic">/!\tout nouveau /!\</span> <a href="https://gxrls-need-modems.github.io/" target="_blank">jouer au jeu video en ligne!!</a></p>
+</div>
 
 
 
@@ -135,7 +142,38 @@ doIt();
 
 
 <script>
+function suite(debutNom, premier, dernier) {
+  var liste = [];
+  for (var i = premier; i <= dernier; i++) liste.push(debutNom + i + '.txt');
+  return liste;
+}
 
+function animerPre(id, fichiers, vitesse) {
+  var pre = document.getElementById(id);
 
+  var chargements = fichiers.map(function (nom) {
+    return fetch(nom)
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .catch(function () { return null; });
+  });
+
+  Promise.all(chargements).then(function (textes) {
+    textes = textes.filter(function (t) { return t !== null; }); 
+    var n = 0;
+    setInterval(function () {
+      pre.textContent = textes[n];
+      n = (n + 1) % textes.length;  
+    }, vitesse);
+  });
+}
+
+var sequence = [].concat(
+  suite('portail ', 1, 34),   
+  suite('portail ', 23, 34),
+  suite('portail ', 23, 34),    
+  suite('portail ', 23, 34)        
+);
+
+animerPre('anim_portail', sequence, 50);
 </script>
   </html>

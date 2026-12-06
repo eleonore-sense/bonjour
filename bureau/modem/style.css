@@ -19,7 +19,8 @@ margin: 0px;
 padding: 0px;
  font-family: Consolas;
 color: rgb(0,0,0);
-overflow: hidden;
+overflow-x: hidden;
+overflow-y: auto;
   background: rgb(245,245,245) ;
   width: 100vw;
   font-size: 0.9em;
@@ -61,13 +62,17 @@ padding-right: 15px;
 
 
 
-#fond{
-	width: 100vw; 
-	height: 40vh; 
-position: absolute;
-display: flex;
-justify-content: center;
-margin-top: 50px;}
+#fond {
+	width: fit-content;
+	margin: 0 auto;
+	padding-top: 80px;
+	padding-bottom: 80px;
+	display: flex;
+	flex-direction: column;   /* les éléments restent les uns sous les autres */
+	align-items: center;      /* chacun est centré */
+font-size: 0.85em;
+gap: 40px;
+}
 
 
 
@@ -93,7 +98,9 @@ background-position-y: center;
 
 
 
-
+.bloc {
+	margin-top: 40px;        /* l'écart entre chaque pre */
+}
 
 #droite{
 	z-index: 20;
@@ -161,10 +168,7 @@ background-position-y: center;
 
 
 #vers_site{
-	position: absolute;
-	left: 50vw;
-	transform: translate(-50%, 0);
+	position: relative;
 	bottom: 5px;
 	font-family: Consolas;
-	font-size: 0.8em;
 }
