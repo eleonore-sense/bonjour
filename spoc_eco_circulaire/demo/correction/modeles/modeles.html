@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modèles de blocs du SPOC</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body { display: block; max-width: 1000px; margin: 0 auto; padding: 30px 24px 80px; }
+    h1 { font-family: var(--titre); }
+    h2 { font-family: var(--titre); margin-top: 0; }
+    nav.sommaire { columns: 2; padding: 16px 20px; border: 1px solid var(--trait); border-radius: var(--arrondi_boite); background: var(--fond_carte); }
+    nav.sommaire a { color: inherit; display: block; padding: 2px 0; }
+    nav.sommaire h3 { margin: 6px 0; font-family: var(--titre); font-size: 1rem; }
+    .modele { margin: 50px 0; padding-top: 30px; border-top: 1px solid var(--trait_doux); }
+    .modele > p, .modele li { max-width: 75ch; }
+    .apercu { margin: 16px 0; padding: 24px; border: 1px dashed var(--trait_doux); border-radius: var(--arrondi_boite); background: var(--fond); }
+    .code { position: relative; }
+    .code pre { margin: 0; padding: 16px; max-height: 420px; overflow: auto; font-size: .8rem; line-height: 1.45;
+                background: #1f1f1f; color: #f2f2f2; border-radius: var(--arrondi_boite); white-space: pre; }
+    .code button { position: absolute; top: 8px; right: 8px; }
+    table.options { border-collapse: collapse; margin: 12px 0; font-size: .9rem; }
+    table.options th, table.options td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid var(--trait_doux); }
+    table.options code, p code, li code { background: var(--fond_carte); padding: 1px 4px; border-radius: 4px; }
+    .note { padding: 10px 14px; border-left: 4px solid var(--rose); background: var(--fond_carte); }
+  </style>
+</head>
+<body>
+
+<h1>Modèles de blocs du SPOC</h1>
+<p>Chaque bloc ci-dessous fonctionne tout seul : copie son HTML dans une page, change les textes et les dessins, c’est tout. Les scripts communs (<code>script.js</code>, <code>berny.js</code>, <code>dessins.js</code>) repèrent les blocs grâce à leurs classes et à leurs attributs <code>data-…</code>.</p>
+<p class="note">Rien à écrire en JavaScript pour un nouveau chapitre : seulement <code>cours.js</code> (le plan) et le HTML des pages. Les styles propres à un chapitre vont dans <code>chap_N/style/</code>, les scripts propres dans <code>chap_N/activite/</code>.</p>
+
+<nav class="sommaire" aria-label="Sommaire">
+  <h3>Mettre en place</h3>
+  <a href="#nouveau_chapitre">Nouveau chapitre (cours.js)</a>
+  <a href="#page">Page vierge</a>
+  <a href="#avancement">Avancement (barres, étoiles)</a>
+  <h3>Textes</h3>
+  <a href="#titres">Titres et paragraphes</a>
+  <a href="#encadres">Encadrés (définition, chapeau, consigne)</a>
+  <a href="#notion">Mot avec définition</a>
+  <a href="#conclusion">Conclusion</a>
+  <a href="#source">Source</a>
+  <h3>Exemples et dessins</h3>
+  <a href="#exemple">Exemple avec dessin</a>
+  <a href="#anim_rive">Animation Rive dans un exemple</a>
+  <a href="#galerie">Galerie de dessins</a>
+  <a href="#graphique">Graphique A / B</a>
+  <a href="#capture">Capture d’écran en pop-up</a>
+  <h3>Berny</h3>
+  <a href="#berny">Humeurs de Berny</a>
+  <a href="#pop_mascotte">Pop-up d’arrivée (et intro de chapitre)</a>
+  <a href="#rappel_fin">Encadré « pour aller plus loin »</a>
+  <a href="#pop_fin">Pop-up de fin + fiche synthèse</a>
+  <h3>Activités</h3>
+  <a href="#activite">Structure d’une activité</a>
+  <a href="#qcm">QCM avec corrections</a>
+  <a href="#classement">Classement glisser-déposer</a>
+  <a href="#outils">Petits outils (data-…)</a>
+  <a href="#accessibilite">Accessibilité : les règles</a>
+</nav>
+
+
+<!-- ================= NOUVEAU CHAPITRE ================= -->
+<section class="modele" id="nouveau_chapitre">
+  <h2>Nouveau chapitre (cours.js)</h2>
+  <p>Dans <code>cours.js</code>, les chapitres sont dans l’ordre de la liste : on peut les déplacer librement, leur numéro et la carapace de Berny suivent leur place (1er chapitre = chewing-gum, 2e = noix de coco… 10e = coquille verte). Remplis le chapitre : une ligne par partie, dans l’ordre. Le menu, les onglets, la barre des parties, les titres en haut de page et le bouton « passer à la suite » se construisent tout seuls.</p>
+  <table class="options">
+    <tr><th>titre</th><td>titre de l’onglet (<code>&lt;br&gt;</code> permis)</td></tr>
+    <tr><th>carapace</th><td>facultatif, pour forcer une carapace : son nom dans <code>COURS.carapaces</code> (ex. <code>'tasse'</code>)</td></tr>
+    <tr><th>section</th><td>grand titre affiché en haut de la page</td></tr>
+    <tr><th>nom</th><td>nom de la partie (titre de l’onglet du navigateur, survol de la barre)</td></tr>
+    <tr><th>duree</th><td>« 10 min », ou <code>''</code></td></tr>
+    <tr><th>lien / pages</th><td>une page : <code>lien</code> ; plusieurs pages : <code>pages: [...]</code></td></tr>
+    <tr><th>etoile</th><td><code>true</code> si c’est une activité (étoile dans la barre)</td></tr>
+  </table>
+  <template data-code>
+{
+  titre: 'titre du chapitre<br>sur deux lignes',
+  fiches: '#',
+  parties: [
+    { section: "Grande section", nom: "Première partie", duree: '10 min', lien: 'chap_4/chap4_I_1.html' },
+    { section: "Grande section", nom: "Activité : …", duree: '15 min', lien: 'chap_4/chap4_I_2.html', etoile: true },
+    { section: "Autre section", nom: "Partie sur plusieurs pages", duree: '20 min',
+      pages: ['chap_4/chap4_II_1.html', 'chap_4/chap4_II_2.html'] },
+  ],
+},
+  </template>
+</section>
+
+
+<!-- ================= PAGE VIERGE ================= -->
+<section class="modele" id="page">
+  <h2>Page vierge</h2>
+  <p>Copie <code>modeles/page_vierge.html</code> dans <code>chap_N/</code>. L’ordre des fichiers dans <code>&lt;head&gt;</code> compte : couleurs → style → CSS du chapitre → <strong>mobile.css en dernier</strong> ; rive → cours → berny → script → memoire → dessins → scripts du chapitre.</p>
+  <table class="options">
+    <tr><th>&lt;body data-racine="../"&gt;</th><td>chemin vers le dossier du cours (pages rangées dans <code>chap_N/</code>)</td></tr>
+    <tr><th>data-suite="cache"</th><td>le bouton « passer à la suite » apparaît seulement quand l’activité le montre</td></tr>
+    <tr><th>data-suite="non"</th><td>pas de bouton automatique (l’activité a le sien)</td></tr>
+    <tr><th>data-progression="manuelle"</th><td>la barre rose du haut avance avec l’activité, pas avec le défilement</td></tr>
+  </table>
+</section>
+
+
+<!-- ================= AVANCEMENT ================= -->
+<section class="modele" id="avancement">
+  <h2>Avancement</h2>
+  <ul>
+    <li><strong>Barre rose du haut</strong> : avancement dans la page (défilement), ou dans l’activité avec les attributs <code>data-progression-…</code> du QCM et du classement, ou en JS : <code>reglerProgression(fait, total)</code>.</li>
+    <li><strong>Barre verticale des parties</strong> : construite depuis <code>cours.js</code>. Une partie est « faite » quand on clique sur « passer à la suite » de sa dernière page, ou à la fin d’une activité (<code>terminerActivite()</code>, <code>[data-fin-activite]</code>). Les parties faites sont gardées dans la mémoire (navigateur, et Moodle par le SCORM) : étoiles pleines et trait épais, on peut y revenir d’un clic ou au clavier.</li>
+    <li><strong>En JS</strong> : <code>marquerPartieFaite(numero)</code>.</li>
+  </ul>
+</section>
+
+
+<!-- ================= TITRES ================= -->
+<section class="modele" id="titres">
+  <h2>Titres et paragraphes</h2>
+  <template data-apercu>
+<div class="petit_titre">1. Titre de la partie</div>
+<div class="txt_labeur">Un paragraphe de texte. <strong>Du gras</strong> pour les mots importants.</div>
+<div class="txt_labeur"><span class="etoile descendre_etoile"></span> <strong>Un principe&nbsp;:</strong> son explication.</div>
+<p class="ligne_etoile"><span class="etoile"></span> <strong>une ligne avec étoile&#8239;!</strong> et son texte.</p>
+<span class="pastille_titre pastille_fond">Titre en pastille</span>
+  </template>
+  <p class="note">Typographie : espace fine insécable avant <code>; ! ?</code> (<code>&amp;#8239;</code>) et insécable avant <code>:</code> (<code>&amp;nbsp;</code>). Écriture : tutoiement, formes neutres (« la clientèle », « la personne qui… », « l’équipe de conception »).</p>
+</section>
+
+
+<!-- ================= ENCADRÉS ================= -->
+<section class="modele" id="encadres">
+  <h2>Encadrés</h2>
+  <template data-apercu>
+<div class="contenu_gras definition">L’éco-conception consiste à <strong>prendre en compte les impacts</strong>… (encadré rose : définition)</div>
+<div class="contenu_gras">Encadré vert : chiffre ou citation clé.
+  <span class="span_source"><span class="souligne_fin">source:</span> <a class="source" href="https://exemple.fr">exemple.fr</a></span>
+</div>
+<div class="chapeau">Chapeau : la phrase d’introduction d’une activité.</div>
+  </template>
+</section>
+
+
+<!-- ================= NOTION ================= -->
+<section class="modele" id="notion">
+  <h2>Mot avec définition</h2>
+  <p>Le mot ouvre sa boîte de définition (colonne de droite) au survol, au clic ou au clavier. La boîte se déplace et se ferme avec son rond rouge ou Échap.</p>
+  <template data-code>
+<!-- dans le texte -->
+<span class="mot_notion" data-cible="effet_rebond">effet rebond</span>
+
+<!-- dans <div id="notion_droite"> -->
+<div class="boite_notion" id="effet_rebond">
+  <strong>L’effet rebond</strong>
+  est une situation où une amélioration environnementale est en partie annulée…
+</div>
+  </template>
+</section>
+
+
+<!-- ================= CONCLUSION ================= -->
+<section class="modele" id="conclusion">
+  <h2>Conclusion</h2>
+  <p>Toujours la même forme : pastille rose « conclusion », puis le texte en gras. Dans une activité, ajouter <code>conclusion_activite</code> et la bulle de Berny.</p>
+  <template data-apercu>
+<div class="conclusion ecart_avant_tres_grand">
+  <span class="pastille_conclusion">conclusion</span>
+  <p>L’objectif n’est pas encore de trouver la solution&nbsp;: il s’agit d’identifier où agir.</p>
+</div>
+  </template>
+  <template data-code>
+<!-- fin d'activité : apparaît après la dernière correction (data-suite-cible="#a_retenir") -->
+<div class="partie_activite cache" id="a_retenir">
+  <div class="conclusion conclusion_activite">
+    <span class="pastille_conclusion">conclusion</span>
+    <p>Le message à retenir de l’activité.</p>
+    <div class="a_retenir_mascotte">
+      <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
+      <p class="pop_mascotte_texte">Berny annonce la suite&#8239;!</p>
+    </div>
+  </div>
+  <div class="conteneur_suite">
+    <button type="button" class="bouton_suite" data-fin-activite>passer à la suite</button>
+  </div>
+</div>
+  </template>
+</section>
+
+
+<!-- ================= SOURCE ================= -->
+<section class="modele" id="source">
+  <h2>Source</h2>
+  <p>Tout lien <code>a.source</code> s’ouvre dans un nouvel onglet.</p>
+  <template data-apercu>
+<span class="span_source"><span class="souligne_fin">source :</span> <a class="source" href="https://librairie.ademe.fr">ADEME, librairie.ademe.fr</a></span>
+  </template>
+</section>
+
+
+<!-- ================= EXEMPLE ================= -->
+<section class="modele" id="exemple">
+  <h2>Exemple avec dessin</h2>
+  <p>Le dessin SVG est inséré dans la page par <code>dessins.js</code> : ses couleurs suivent <code>couleurs.css</code>. <code>ligne_inverse</code> met le dessin à gauche. <code>anim_pousse</code> : la plante grandit à chaque passage. <code>data-anim-milieu</code> sur <code>.media_exemple</code> : les animations CSS du SVG démarrent au milieu de l’écran.</p>
+  <template data-code>
+<div class="bloc_exemple">
+  <span class="intro_exemple">exemple</span>
+  <div class="ligne_exemple">
+    <div class="exemple">
+      <p>Le texte de l’exemple, avec <strong>les mots clés</strong>.</p>
+    </div>
+    <div class="media_exemple">
+      <img src="../dessin/chap_N/…/dessin.svg" alt="">
+    </div>
+  </div>
+</div>
+  </template>
+</section>
+
+
+<!-- ================= ANIM RIVE ================= -->
+<section class="modele" id="anim_rive">
+  <h2>Animation Rive dans un exemple</h2>
+  <p>La 1re animation de la page joue au chargement (et au retour en haut), les suivantes au passage de la ligne des 60&nbsp;%. Pendant l’intro de Berny, elles restent visibles mais figées. Les couleurs du View Model qui portent le nom d’une couleur de la palette (<code>bleu</code>, <code>rose</code>…) prennent la couleur de <code>couleurs.css</code> ; <code>epaisseur</code>, <code>epaisseur_fine</code>, <code>epaisseur_forte</code> prennent les épaisseurs de trait.</p>
+  <table class="options">
+    <tr><th>data-riv</th><td>le fichier .riv</td></tr>
+    <tr><th>data-machine / data-anim</th><td>State Machine, ou animation simple</td></tr>
+    <tr><th>data-milieu</th><td>joue quand le dessin passe le milieu de l’écran</td></tr>
+    <tr><th>data-depart="1.2"</th><td>commence à 1,2 s ; fait un tour et s’arrête au point de départ</td></tr>
+    <tr><th>data-decalage="400"</th><td>départ retardé (ms)</td></tr>
+    <tr><th>data-echelle-trait="2"</th><td>multiplie l’épaisseur des traits</td></tr>
+  </table>
+  <template data-code>
+<div class="media_exemple">
+  <canvas class="anim_riv" data-riv="../dessin/chap_N/…/anim.riv" data-anim="Timeline 1"
+          width="400" height="300" aria-hidden="true"></canvas>
+</div>
+  </template>
+</section>
+
+
+<!-- ================= GALERIE ================= -->
+<section class="modele" id="galerie">
+  <h2>Galerie de dessins</h2>
+  <p>Infobulle au survol, grande pop-up au clic ou avec Entrée (Échap pour fermer). <code>data-image-modal</code> : un autre dessin dans la pop-up (fiche « acteur »).</p>
+  <template data-code>
+<div class="galerie_dessins">
+  <div class="item_dessin" data-nom="Le changement climatique" data-def="Augmentation de la température moyenne…">
+    <img src="../dessin/…/changement_climatique.svg" alt="">
+    <span class="nom_dessin">changement climatique</span>
+  </div>
+  <!-- un item par dessin -->
+</div>
+  </template>
+</section>
+
+
+<!-- ================= GRAPHIQUE ================= -->
+<section class="modele" id="graphique">
+  <h2>Graphique en barres, produit A / B</h2>
+  <p>Les barres montent au passage de l’écran. Les boutons <code>choix_produit</code> changent les valeurs ; <code>choix_vue</code> passe d’un graphique à l’autre.</p>
+  <template data-code>
+<div class="graphiques_vues">
+  <div class="graphique" id="graph_impacts" data-max="12">
+    <div class="graph_donnee" data-nom="changement climatique" data-a="10" data-b="6"></div>
+    <div class="graph_donnee" data-nom="consommation d'eau"    data-a="3"  data-b="8"></div>
+  </div>
+  <div class="graphique vue_cachee noms_caches" id="graph_etapes" data-max="12">
+    <div class="graph_donnee" data-nom="production" data-a="7" data-b="7"></div>
+  </div>
+</div>
+
+<div class="choix_produit" data-graph="graph_impacts graph_etapes">
+  <button type="button" class="bouton_produit actif" data-produit="a">produit A</button>
+  <button type="button" class="bouton_produit" data-produit="b">produit B</button>
+</div>
+
+<div class="choix_produit choix_vue">
+  <button type="button" class="bouton_produit bouton_vue actif" data-vue="graph_impacts" aria-pressed="true">par impact</button>
+  <button type="button" class="bouton_produit bouton_vue" data-vue="graph_etapes" aria-pressed="false">par étape</button>
+</div>
+  </template>
+</section>
+
+
+<!-- ================= CAPTURE ================= -->
+<section class="modele" id="capture">
+  <h2>Capture d’écran en pop-up</h2>
+  <template data-code>
+<button type="button" class="bouton_capture" data-capture="#capture_rgesn" aria-label="capture d’écran du RGESN">
+  <img src="../dessin/…/miniature.svg" alt="">
+</button>
+
+<dialog class="fenetre_capture" id="capture_rgesn" aria-label="capture d’écran du RGESN">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <img src="documents/rgesn.webp" alt="Description de la capture">
+</dialog>
+  </template>
+</section>
+
+
+<!-- ================= BERNY ================= -->
+<section class="modele" id="berny">
+  <h2>Humeurs de Berny</h2>
+  <p>Berny vit dans <code>dessin/berny/berny.riv</code>. Il démarre quand il devient visible et s’arrête quand il disparaît. Sa carapace suit la place du chapitre dans <code>cours.js</code> (liste <code>carapaces</code>).</p>
+  <table class="options">
+    <tr><th>data-moment="attente"</th><td>accueil de page, consigne, transition</td></tr>
+    <tr><th>data-moment="aide"</th><td>rappels et conseils (« ouvre toutes les fiches », « regarde les corrections »…)</td></tr>
+    <tr><th>data-moment="plus_loin"</th><td>encadré « pour aller plus loin »</td></tr>
+    <tr><th>data-moment="bravo"</th><td>fin de partie, mission réussie</td></tr>
+    <tr><th>data-moment="triste"</th><td>réponses pas encore attendues</td></tr>
+  </table>
+  <p class="note">Une humeur pas encore dessinée dans <code>berny.riv</code> joue « attente » (message dans la console). Côté Rive : une State Machine par humeur, nommée comme l’humeur (ou <code>bravo_1</code>, <code>bravo_2</code>… : une variante tirée au hasard) ; les intros s’appellent <code>entree_c01</code> à <code>entree_c10</code> (le numéro de la carapace) avec un événement « fin » ; une intro pas encore dessinée est passée et Berny attend ; l’input Number <code>coquille</code> règle la carapace (1 à 10, dans l’ordre de la liste) ; dans <code>attente</code>, un Trigger <code>action</code> et un état <code>repos</code>.</p>
+  <template data-code>
+<canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+  </template>
+</section>
+
+
+<!-- ================= POP MASCOTTE ================= -->
+<section class="modele" id="pop_mascotte">
+  <h2>Pop-up d’arrivée (et intro de chapitre)</h2>
+  <p>S’ouvre 1 s après l’arrivée. Avec <code>data-entree</code> sur le canvas, c’est l’intro du chapitre : jouée une seule fois par chapitre (gardé dans Moodle), les autres animations attendent sa fermeture.</p>
+  <table class="options">
+    <tr><th>data-declencheur="#id"</th><td>s’ouvre quand cet élément est entièrement visible</td></tr>
+    <tr><th>data-scroll="20"</th><td>s’ouvre après 20 px de défilement</td></tr>
+    <tr><th>data-ouverture="bouton"</th><td>s’ouvre au clic sur un bouton <code>[data-ouvrir-mascotte]</code></td></tr>
+    <tr><th>data-afficher-apres="#partie_1"</th><td>à la fermeture, cette partie apparaît</td></tr>
+    <tr><th>[data-fermer-pop]</th><td>bouton qui ferme la pop-up</td></tr>
+  </table>
+  <template data-code>
+<dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
+  <p class="pop_mascotte_texte" id="pop_mascotte_texte">Le texte de Berny&#8239;!</p>
+</dialog>
+
+<!-- intro de chapitre (1re page du chapitre) : data-entree au lieu de data-moment -->
+<canvas class="mascotte_riv" data-entree width="500" height="500" aria-hidden="true"></canvas>
+  </template>
+</section>
+
+
+<!-- ================= RAPPEL FIN ================= -->
+<section class="modele" id="rappel_fin">
+  <h2>Encadré « pour aller plus loin »</h2>
+  <p>Apparaît quand le bouton « passer à la suite » arrive à l’écran. <code>data-des="#a" data-jusqua="#b"</code> : visible entre ces deux éléments. <code>data-deplacable</code> : se déplace à la souris, au doigt ou aux flèches du clavier.</p>
+  <template data-code>
+<aside class="rappel_fin" id="rappel_fin" aria-label="Pour aller plus loin" data-deplacable hidden>
+  <canvas class="mascotte_riv" data-moment="plus_loin" width="500" height="500" aria-hidden="true"></canvas>
+  <div>
+    <p>Pour aller plus loin, tu peux consulter&#8239;:</p>
+    <ul>
+      <li>le guide&#8239;: <a class="source" href="https://…">site.fr</a></li>
+    </ul>
+  </div>
+</aside>
+  </template>
+</section>
+
+
+<!-- ================= POP FIN ================= -->
+<section class="modele" id="pop_fin">
+  <h2>Pop-up de fin + fiche synthèse</h2>
+  <p><code>data-apres="fin"</code> : s’ouvre quand le bas de la page arrive (pages de cours) ; <code>data-apres="#a_retenir"</code> : après l’apparition de la conclusion (activités). <code>data-delai</code> en ms. Le logo de la fiche vole jusqu’au bouton du menu, puis page suivante. Modèle complet de fiche : <code>chap_3/chap3_I_2.html</code>.</p>
+  <template data-code>
+<dialog class="pop_mascotte pop_fin" id="pop_fin" aria-labelledby="pop_fin_texte" data-apres="fin" data-delai="5000">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <canvas class="mascotte_riv" data-moment="bravo" width="500" height="500" aria-hidden="true"></canvas>
+  <img class="logo_fiche" alt="">
+  <div class="pop_mascotte_contenu">
+    <p class="pop_mascotte_texte" id="pop_fin_texte">Bravo, tu as terminé cette partie du chapitre&#8239;!</p>
+    <div class="pop_fin_boutons">
+      <button type="button" class="bouton_suite" data-ouvrir-fiche="#fiche_synthese">voir la fiche synthèse</button>
+      <button type="button" class="bouton_suite" data-suite-logo>passer à la suite</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="fiche_synthese" id="fiche_synthese" aria-labelledby="fiche_titre">
+  <button type="button" class="bouton_imprimer" aria-label="imprimer la fiche">
+    <img src="../dessin/picto/imprimante.svg" alt="">
+  </button>
+  <button type="button" class="qcm_fermer" aria-label="fermer la fiche"></button>
+  <div class="fiche_synthese_feuille">
+    <p class="fiche_numero">fiche synthèse N</p>
+    <h2 id="fiche_titre">Titre de la fiche</h2>
+    <!-- sections .fiche_section -->
+  </div>
+</dialog>
+  </template>
+</section>
+
+
+<!-- ================= ACTIVITÉ ================= -->
+<section class="modele" id="activite">
+  <h2>Structure d’une activité</h2>
+  <p>Un bouton de départ, puis des parties cachées (<code>partie_activite cache</code>) qui apparaissent l’une après l’autre ; la consigne de chaque partie se cale en haut de l’écran. Mettre <code>data-suite="non"</code> sur <code>&lt;body&gt;</code>.</p>
+  <template data-code>
+<div class="conteneur_depart" id="depart">
+  <button type="button" class="bouton_suite" data-afficher="#partie_1">c’est parti&#8239;!</button>
+</div>
+
+<div class="partie_activite cache" id="partie_1">
+  <div class="consigne" id="consigne_partie_1">
+    <span class="souligne">Première partie&#8239;:</span> la consigne.
+  </div>
+  <!-- QCM -->
+</div>
+
+<div class="partie_activite cache" id="partie_2">
+  <div class="consigne" id="consigne_partie_2">
+    <span class="souligne">Deuxième partie&#8239;:</span> la consigne.
+  </div>
+  <!-- classement -->
+</div>
+
+<!-- conclusion : voir « Conclusion » -->
+  </template>
+</section>
+
+
+<!-- ================= QCM ================= -->
+<section class="modele" id="qcm">
+  <h2>QCM avec corrections</h2>
+  <p>Cases cochées → « correction » : vert = bonne réponse cochée, rouge = erreur, rose = oubliée, hachuré = ni vraie ni fausse. Seules les corrections des <strong>questions à revoir</strong> doivent être ouvertes pour continuer. La bonne réponse s’écrit toute seule en tête de la correction.</p>
+  <table class="options">
+    <tr><th>data-tirage="4"</th><td>4 questions au hasard, au moins une par <code>data-niveau</code></td></tr>
+    <tr><th>data-suite-cible / data-partie-actuelle</th><td>la partie qui remplace celle-ci à la fin</td></tr>
+    <tr><th>data-progression-debut / -reponses / -fin</th><td>la barre rose pendant les réponses, puis pendant la lecture des corrections</td></tr>
+    <tr><th>data-rappel="#id" + data-rappel-apres</th><td>encadré Berny « regarde les corrections »</td></tr>
+    <tr><th>data-aide="#id" + data-aide-delai</th><td>bulle Berny si aucune correction n’est ouverte à temps</td></tr>
+    <tr><th>data-notion + data-notion-cible</th><td>ce texte devient un mot avec définition</td></tr>
+    <tr><th>data-recentrer + data-premiere-etape</th><td>chaque geste de défilement amène la ligne de questions suivante</td></tr>
+    <tr><th>data-texte-correction / data-texte-suite / data-texte-bouton-correction</th><td>les textes des boutons</td></tr>
+    <tr><th>input data-juste / data-neutre</th><td>bonne réponse / ni vraie ni fausse</td></tr>
+  </table>
+  <template data-code>
+<div class="qcm" data-recentrer data-premiere-etape="#consigne_partie_1"
+     data-texte-correction="correction" data-texte-suite="passer à la suite"
+     data-suite-cible="#partie_2" data-partie-actuelle="#partie_1"
+     data-rappel="#rappel_corrections" data-aide="#aide_correction"
+     data-progression-reponses="20" data-progression-fin="50">
+
+  <!-- Question 1 : lessive -->
+  <div class="qcm_bloc" data-niveau="2" data-scenario="lessive">
+    <div class="qcm_scenario">
+      <img src="../dessin/…/lessive.svg" alt="">
+      <p>La question&#8239;:</p>
+    </div>
+    <div class="qcm_options">
+      <label class="qcm_option"><input type="checkbox" data-juste> <span>une bonne réponse</span></label>
+      <label class="qcm_option"><input type="checkbox"> <span>une mauvaise réponse</span></label>
+      <label class="qcm_option"><input type="checkbox" data-neutre> <span>ni vraie ni fausse</span></label>
+    </div>
+    <div class="qcm_correction"><p>L’explication.</p></div>
+  </div>
+</div>
+
+<aside class="rappel_fin rappel_corrections" id="rappel_corrections" data-deplacable hidden>
+  <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+  <p>Clique sur «&#8239;voir la correction&#8239;» sous les questions à revoir&#8239;!</p>
+</aside>
+
+<div class="bulle_aide" id="aide_correction" role="status" data-deplacable hidden>
+  <button type="button" class="qcm_fermer" aria-label="fermer la bulle"></button>
+  <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+  <p>Clique sur «&#8239;voir la correction&#8239;» sous chaque question&#8239;!</p>
+</div>
+  </template>
+</section>
+
+
+<!-- ================= CLASSEMENT ================= -->
+<section class="modele" id="classement">
+  <h2>Classement glisser-déposer</h2>
+  <p>À la souris ou au doigt : on attrape la carte. Au clavier : Tab jusqu’à la carte, Entrée, Tab jusqu’à la zone, Entrée (chaque geste est annoncé aux lecteurs d’écran). Exemples complets : escalier (<code>chap3_I_3.html</code>), roue de Brezet (<code>chap3_II_2.html</code>).</p>
+  <table class="options">
+    <tr><th>carte data-niveau="usage fin_de_vie"</th><td>la ou les bonnes zones (la 1re = celle de la correction)</td></tr>
+    <tr><th>carte data-scenario</th><td>gardée seulement si le QCM a tiré la même question</td></tr>
+    <tr><th>data-cartes-par-scenario="2"</th><td>2 cartes au hasard par question</td></tr>
+    <tr><th>data-correction="deplacer"</th><td>à la correction, les cartes mal placées glissent à leur place</td></tr>
+    <tr><th>data-centrer=".schema_cycle"</th><td>au 1er glisser, ce schéma se centre</td></tr>
+    <tr><th>depot data-nom</th><td>nom de la zone (correction, lecteurs d’écran)</td></tr>
+    <tr><th>data-progression-debut / -placement</th><td>la barre rose pendant le placement</td></tr>
+  </table>
+  <template data-code>
+<div class="classement" data-texte-correction="correction" data-texte-suite="c’est compris"
+     data-suite-cible="#a_retenir" data-progression-debut="50" data-progression-placement="90">
+
+  <div class="depot reserve">
+    <div class="carte" data-niveau="1" data-scenario="textile">
+      <img src="../dessin/…/chemise.svg" alt="">
+      <span>nouvelle machine de filature</span>
+    </div>
+    <div class="carte" data-niveau="2">
+      <img src="../dessin/…/lessive.svg" alt="">
+      <span>lessive 2&nbsp;fois plus concentrée</span>
+    </div>
+  </div>
+
+  <div class="escalier">
+    <div class="niveau n2">
+      <div class="depot" data-niveau="2"></div>
+      <div class="niveau_colonne">
+        <div class="niveau_titre">niveau 2<br>repenser la conception</div>
+        <p>On modifie la composition, la structure ou certains éléments du produit.</p>
+      </div>
+    </div>
+    <div class="niveau n1">
+      <div class="depot" data-niveau="1"></div>
+      <div class="niveau_colonne">
+        <div class="niveau_titre">niveau 1<br>optimiser</div>
+        <p>On améliore l’existant sans en modifier profondément la conception.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="classement_correction">
+    <p>Le texte de correction.</p>
+  </div>
+</div>
+  </template>
+</section>
+
+
+<!-- ================= OUTILS ================= -->
+<section class="modele" id="outils">
+  <h2>Petits outils (data-…)</h2>
+  <table class="options">
+    <tr><th>data-afficher="#id"</th><td>bouton : montre la partie cachée, puis disparaît</td></tr>
+    <tr><th>data-fin-activite</th><td>bouton : étoile pleine, puis page suivante</td></tr>
+    <tr><th>data-apparait-avec="#id"</th><td>encadré qui apparaît (une fois) quand cet élément passe à l’écran</td></tr>
+    <tr><th>data-deplacable</th><td>fenêtre déplaçable (souris, doigt, flèches ; Maj + flèche = plus vite)</td></tr>
+    <tr><th>data-anim-milieu</th><td>sur .media_exemple : animations CSS du SVG au milieu de l’écran</td></tr>
+    <tr><th>.anim_pousse</th><td>la plante du dessin pousse à chaque passage</td></tr>
+  </table>
+  <p>En JavaScript, pour les scripts d’activité : <code>afficherSuite()</code>, <code>reglerProgression(fait, total)</code>, <code>marquerPartieFaite(n)</code>, <code>terminerActivite()</code>, <code>afficherPartie(el)</code>, <code>centrerSur(rect)</code>, <code>calerEnHaut(el)</code>, <code>annoncer(texte)</code> (lecteurs d’écran), <code>apresMemoire(fn)</code>, <code>Memoire.lire / ecrire</code>.</p>
+</section>
+
+
+<!-- ================= ACCESSIBILITÉ ================= -->
+<section class="modele" id="accessibilite">
+  <h2>Accessibilité : les règles</h2>
+  <ul>
+    <li>Tout ce qui se clique est un <code>&lt;button type="button"&gt;</code> ou un lien <code>&lt;a&gt;</code> (jamais un <code>&lt;div&gt;</code>) ; un rond rouge porte <code>aria-label="fermer"</code>.</li>
+    <li>Dessin qui porte une information : <code>alt="…"</code> ; dessin décoratif : <code>alt=""</code> ; Berny : <code>aria-hidden="true"</code>.</li>
+    <li>Les pop-ups sont des <code>&lt;dialog&gt;</code> avec <code>aria-labelledby</code> (Échap ferme, le focus reste dedans).</li>
+    <li>Tableaux : <code>&lt;th scope="col"&gt;</code> / <code>scope="row"</code> ; graphiques SVG : <code>aria-label</code> + tableau des valeurs.</li>
+    <li>Ne pas porter une information seulement par la couleur (ajouter un mot, une forme).</li>
+    <li>Le lien « aller au contenu », le focus visible, les mouvements réduits et la version téléphone sont gérés par les fichiers communs.</li>
+  </ul>
+</section>
+
+
+<script>
+  /* chaque <template> devient un aperçu (data-apercu) et / ou un bloc de code à copier */
+  document.querySelectorAll('template').forEach((t, i) => {
+    const html = t.innerHTML.replace(/^\n/, '').replace(/\s+$/, '');
+    if (t.hasAttribute('data-apercu')) {
+      const apercu = document.createElement('div');
+      apercu.className = 'apercu';
+      apercu.innerHTML = html;
+      t.before(apercu);
+    }
+    const bloc = document.createElement('div');
+    bloc.className = 'code';
+    const pre = document.createElement('pre');
+    pre.textContent = html;
+    pre.tabIndex = 0;
+    pre.setAttribute('aria-label', 'code à copier');
+    const copier = document.createElement('button');
+    copier.type = 'button';
+    copier.className = 'bouton_suite';
+    copier.textContent = 'copier';
+    copier.addEventListener('click', () => {
+      navigator.clipboard?.writeText(html).then(() => {
+        copier.textContent = 'copié !';
+        setTimeout(() => { copier.textContent = 'copier'; }, 1500);
+      });
+    });
+    bloc.append(copier, pre);
+    t.after(bloc);
+  });
+</script>
+</body>
+</html>

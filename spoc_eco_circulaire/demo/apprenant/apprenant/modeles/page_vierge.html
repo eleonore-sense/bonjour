@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Titre de la page</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style/chapN.css">
+  <link rel="stylesheet" href="../mobile.css">
+
+  <script src="../rive/rive.js" defer></script>
+  <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../memoire.js" defer></script>
+  <script src="../dessins.js" defer></script>
+</head>
+
+<body data-racine="../">
+
+<!-- ================= Pop-up d'arrivée ================= -->
+<dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
+  <p class="pop_mascotte_texte" id="pop_mascotte_texte">Le texte d’accueil de Berny&#8239;!</p>
+</dialog>
+
+<div id="droite_contenu">
+<div id="contenu_chapitre">
+
+<main id="contenu_gauche">
+
+  <!-- ================= 1. PREMIÈRE PARTIE ================= -->
+  <div class="petit_titre">1. Titre de la partie</div>
+
+  <div class="txt_labeur">Le texte.</div>
+
+  <!-- ================= CONCLUSION ================= -->
+  <div class="conclusion ecart_avant_tres_grand">
+    <span class="pastille_conclusion">conclusion</span>
+    <p>Le message à retenir.</p>
+  </div>
+
+</main>
+
+<div id="notion_droite">
+  <!-- boîtes de définition (.boite_notion) -->
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

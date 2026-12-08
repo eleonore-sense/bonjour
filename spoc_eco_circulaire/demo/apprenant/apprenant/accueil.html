@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accueil du cours</title>
+  <link rel="stylesheet" href="couleurs.css">
+  <style>
+    body { max-width: 760px; margin: 0 auto; padding: 30px 20px; font-family: Arial, sans-serif; background: var(--fond); color: var(--couleur_texte); }
+    h2 { margin-top: 30px; }
+    a { display: block; padding: 4px 0; color: inherit; }
+    .section { margin: 14px 0 4px; font-weight: bold; }
+  </style>
+  <script src="cours.js" defer></script>
+</head>
+<body>
+<h1>Accueil du cours</h1>
+<div id="plan"></div>
+<p><a href="modeles/modeles.html">Modèles de blocs (pour construire les pages)</a></p>
+
+<script>
+  /* le plan est construit depuis cours.js : rien à mettre à jour ici */
+  document.addEventListener('DOMContentLoaded', () => {
+    const plan = document.getElementById('plan');
+    COURS.chapitres.filter(c => c.parties.length).forEach(c => {
+      const titre = document.createElement('h2');
+      titre.textContent = `Chapitre ${c.numero} – ${c.titre.replace(/<br\s*\/?>/gi, ' ')}`;
+      plan.appendChild(titre);
+      let section = null;
+      c.parties.forEach(p => {
+        if (p.section !== section) {
+          section = p.section;
+          const s = document.createElement('p');
+          s.className = 'section';
+          s.textContent = section;
+          plan.appendChild(s);
+        }
+        const lien = document.createElement('a');
+        lien.href = (p.pages || [p.lien])[0];
+        lien.textContent = p.nom + (p.etoile ? ' ★' : '');
+        plan.appendChild(lien);
+      });
+    });
+  });
+</script>
+</body>
+</html>

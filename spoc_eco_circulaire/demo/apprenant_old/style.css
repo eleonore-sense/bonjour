@@ -1,0 +1,4012 @@
+/* =====================================================================
+   STYLE COMMUN À TOUT LE COURS
+   Ce qui est propre au chapitre III est dans chap3_III.css.
+
+   1.  Variables, polices, général
+   2.  Structure commune (barres, menu, onglets, contenu, bouton suite, bandeau)
+   3.  Textes du contenu
+   4.  Pop-ups et fenêtres
+   5.  Composants (exemples, médias, galerie, schéma circulaire)
+   6.  Activités (QCM, classement, graphique, roue de Brezet…)
+   7.  Fiche synthèse
+   8.  Réglages propres à certaines pages ou à certains dessins
+   9.  Espacements
+   10. Accessibilité : mouvement réduit, zoom, petits écrans
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. VARIABLES, POLICES, GÉNÉRAL
+   ===================================================================== */
+/* couleurs : couleurs.css, à charger avant ce fichier */
+
+:root {
+  --apparition_boite:    .3s ease;
+  --duree_apparition:    .3s;
+
+  --extra_bold:          Instrument_bold, Arial, sans-serif;
+  --titre:               Instrument_semibold, Arial, sans-serif;
+  --labeur:              Instrument_medium, Arial, sans-serif;
+  --italic:              Instrument_italic, Arial, sans-serif;
+  --etoile:              wingding;
+
+  --caractere_etoile:    "";
+
+  --arrondi_pilule:      999px;
+  --arrondi_boite:       14px;
+
+  --hauteur_bandeau_bas: 26px;
+}
+
+@font-face {
+  font-family: "Instrument_semibold";
+  src: url("typo/InstrumentSans-SemiBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument_bold";
+  src: url("typo/InstrumentSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument_medium";
+  src: url("typo/InstrumentSans-Medium.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument_italic";
+  src: url("typo/InstrumentSans-MediumItalic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amiamie";
+  src: url("typo/Amiamie-RegularRound.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "wingding";
+  src: url("typo/wingding.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* taille de tous les textes du site (tout est en rem) : 100% = taille normale */
+html {
+  font-size: 90%;
+}
+
+body {
+  display: flex;
+  margin: 0;
+  font-family: var(--labeur);
+  line-height: 1.4;
+  color: var(--couleur_texte);
+  background-color: var(--fond);
+}
+
+.etoile {
+  font-family: var(--etoile);
+  font-size: 1rem;
+  -webkit-text-stroke: 0.3px currentColor;
+  color: var(--trait);
+}
+
+.etoile:empty::before {
+  content: var(--caractere_etoile);
+}
+
+.descendre_etoile {
+  position: relative;
+  top: 0.15em;
+}
+
+/* ---------- Accessibilité ---------- */
+
+.visuellement_cache {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lien_evitement {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 1000;
+  padding: 8px 16px;
+  background: var(--trait);
+  color: var(--texte_inverse);
+  border-radius: var(--arrondi_pilule);
+}
+
+.lien_evitement:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* =====================================================================
+   2. STRUCTURE COMMUNE
+   ===================================================================== */
+
+
+/* ---------- Barre de progression du haut ---------- */
+
+#barre_progression {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 99;
+  background: var(--fond);
+}
+
+#barre_progression_remplie {
+  height: 100%;
+  width: 0%;
+  background: var(--barre_progression);
+  transition: width .1s linear;
+}
+
+body[data-progression="manuelle"] #barre_progression_remplie {
+  transition: width .6s ease;
+}
+
+/* ---------- Onglets des chapitres ---------- */
+
+#onglet_chapitre {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--hauteur_bandeau_bas));
+  align-items: flex-start;
+  align-self: flex-start;
+  z-index: 100;
+  position: fixed;
+}
+
+#onglet_chapitre > div {
+  position: relative;
+  width: 28px;
+  flex: 1;
+  min-height: 44px;
+  overflow: hidden;
+  border: 1px solid var(--trait);
+  border-left: none;
+  border-radius: 0 var(--arrondi_boite) var(--arrondi_boite) 0;
+  background: var(--fond);
+  transition: width var(--apparition_boite);
+  margin-top: -1px;
+}
+
+#onglet_chapitre > div:hover,
+#onglet_chapitre > div:focus-within {
+  width: 230px;
+}
+
+#onglet_chapitre > div.en_cours,
+#onglet_chapitre > div.termine {
+  background: var(--onglet_fait);
+}
+
+#onglet_chapitre > div .numero {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-family: var(--titre);
+  font-size: 1.25rem;
+}
+
+#onglet_chapitre > div .titre_onglet,
+#onglet_chapitre > div .lien_fiche_onglet {
+  position: absolute;
+  left: -200px;
+  width: 190px;
+  white-space: normal;
+  transition: left var(--apparition_boite);
+}
+
+#onglet_chapitre > div .titre_onglet {
+  top: 6px;
+  font-family: var(--titre);
+  text-decoration: underline;
+  line-height: 1.1em;
+  font-size: 0.8rem;
+}
+
+#onglet_chapitre > div .titre_onglet a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+#onglet_chapitre > div .lien_fiche_onglet {
+  bottom: 10px;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  color: var(--couleur_texte);
+}
+
+#onglet_chapitre > div:hover .titre_onglet,
+#onglet_chapitre > div:hover .lien_fiche_onglet,
+#onglet_chapitre > div:focus-within .titre_onglet,
+#onglet_chapitre > div:focus-within .lien_fiche_onglet {
+  left: 10px;
+}
+
+#onglet_chapitre > div:not(.en_cours):not(.termine) .lien_fiche_onglet {
+  display: none;
+}
+
+/* ---------- Menu de gauche ---------- */
+
+#gauche_menu {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 10%;
+  height: calc(100vh - var(--hauteur_bandeau_bas));
+  display: flex;
+  flex-direction: column;
+  background: var(--fond);
+  z-index: 98;
+}
+
+#bouton_rond {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  position: absolute;
+  left: 5vw;
+  top: 8vh;
+}
+
+.bouton_icone_wrap {
+  position: relative;
+  width: 45px;
+  height: 45px;
+}
+
+.bouton_icone_wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--trait);
+}
+
+.bouton_icone {
+  position: absolute;
+  inset: 0;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--trait);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: 1px solid var(--trait);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.bouton_icone img {
+  width: 30px;
+  height: 30px;
+  filter: brightness(0) invert(1);
+}
+
+/* pictos du menu insérés en SVG (script : initPictos) : même épaisseur de trait pour tous */
+.bouton_icone .picto {
+  --epaisseur_picto: 1.2px;          /* épaisseur du trait des pictos du menu */
+  width: 30px;
+  height: 30px;
+  color: #fff;                       /* le trait en blanc, comme avant */
+}
+
+.picto :is(path, line, polyline, polygon, rect, circle, ellipse) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--epaisseur_picto, 1.5px);
+}
+
+/* taille de certains pictos du menu (repérés par le nom de leur fichier : src ou data-src) */
+.bouton_icone :is(img, .picto):is([src*="maison"], [data-src*="maison"])  { width: 33px; height: 33px; }
+.bouton_icone :is(img, .picto):is([src*="notion"], [data-src*="notion"])  { width: 20px; height: 20px; }
+.bouton_icone :is(img, .picto):is([src*="loupe"],  [data-src*="loupe"])   { width: 22px; height: 22px; }
+
+.bouton_icone:hover,
+.bouton_icone:focus-visible {
+  cursor: pointer;
+  transform: translate(-4px, -4px);
+  border-color: var(--fond);
+  box-shadow: 4px 4px 0 var(--trait);
+}
+
+#tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .15s ease;
+  z-index: 200;
+}
+
+#tooltip.visible {
+  opacity: 1;
+}
+
+/* ---------- Barre verticale des parties ---------- */
+
+#barre_progression_chapitre {
+  position: absolute;
+  width: 20px;
+  height: 280px;
+  margin: 0 auto;
+  bottom: 35px;
+  left: 5.5vw;
+}
+
+#barre_progression_chapitre .ligne_fine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--trait);
+  transform: translateX(-50%);
+}
+
+#barre_progression_chapitre .ligne_remplie {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3px;
+  height: 0%;
+  background: var(--trait);
+  transform: translateX(-50%);
+  transition: height .6s ease;
+}
+
+#barre_progression_chapitre .point_actuel {
+  position: absolute;
+  left: 50%;
+  top: 0%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--trait);
+  transform: translate(-50%, -50%);
+  transition: top .6s ease;
+}
+
+#barre_progression_chapitre .etoile {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  color: var(--fond);
+  -webkit-text-stroke: 1px var(--trait);
+  user-select: none;
+}
+
+#barre_progression_chapitre .etoile.fait {
+  color: var(--trait);
+  -webkit-text-stroke: 0.7px var(--fond);
+  font-size: 22px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#barre_progression_chapitre .trait_chapitre {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 1px;
+  background: var(--trait);
+  transform: translate(-50%, -50%);
+}
+
+#barre_progression_chapitre .trait_chapitre.trait_section {
+  width: 14px;
+}
+
+#barre_progression_chapitre .mini_boule {
+  position: absolute;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--trait);
+  transform: translate(-50%, -50%);
+}
+
+#barre_progression_chapitre .zone_hover {
+  position: absolute;
+  left: 50%;
+  width: 40px;
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+#barre_progression_chapitre .point_hover {
+  position: absolute;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rose);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transform: translate(-50%, -50%) scale(0.5);
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+#barre_progression_chapitre .point_hover.forme_etoile {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  font-family: var(--etoile);
+  font-size: 16px;
+  color: var(--rose);
+}
+
+#barre_progression_chapitre .point_hover.forme_etoile::before {
+  content: var(--caractere_etoile);
+}
+
+#barre_progression_chapitre .zone_hover:hover ~ .point_hover,
+#barre_progression_chapitre .zone_hover:focus-visible ~ .point_hover,
+#barre_progression_chapitre .point_hover.visible {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+#barre_progression_chapitre .label_partie {
+  position: absolute;
+  left: 20px;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 0.8rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease;
+  z-index: 20;
+}
+
+#barre_progression_chapitre .label_partie.fait {
+  background: var(--rose);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  padding: 4px 10px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#barre_progression_chapitre .duree_barre {
+  position: absolute;
+  left: 24px;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+#barre_progression_chapitre .segment_fait {
+  position: absolute;
+  left: 50%;
+  width: 3px;
+  background: var(--trait);
+  transform: translateX(-50%);
+}
+
+#barre_progression_chapitre .point_segment {
+  position: absolute;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--trait);
+  transform: translate(-50%, -50%);
+}
+
+/* ---------- Zone de contenu et titres ---------- */
+
+#droite_contenu {
+  width: 89%;
+  margin-left: 11%;
+  height: calc(100vh - var(--hauteur_bandeau_bas));
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  scrollbar-width: thin;
+}
+
+#haut {
+  position: sticky;
+  top: 3px;
+  background: var(--fond);
+  z-index: 80;
+  font-size: 1.25rem;
+  padding-right: 40px;
+}
+
+#titre_partie {
+  display: flex;
+  gap: 70px;
+  font-family: var(--titre);
+  text-transform: uppercase;
+  padding-top: 10px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--trait_doux);
+}
+
+#titre_chapitre {
+  font-family: var(--titre);
+  margin-left: 185px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--trait_doux);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.duree_chapitre {
+  font-family: var(--labeur);
+  font-size: 0.8rem;
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  padding: 4px 10px 2px;
+  margin-right: 10px;
+}
+
+#contenu_chapitre {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  margin-left: 11vw;
+  margin-top: 30px;
+  position: relative;
+}
+
+#contenu_gauche {
+  width: 65%;
+  margin-bottom: 98px;
+}
+
+#notion_droite {
+  width: 33.33%;
+}
+
+/* ---------- Bouton « passer à la suite » ---------- */
+
+.conteneur_suite {
+  display: flex;
+  justify-content: center;
+  margin-top: 90px;
+  transition: opacity .4s ease, visibility .4s;
+}
+
+.conteneur_suite.cache {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.bouton_suite {
+  font-family: var(--labeur);
+  font-size: 1rem;
+  color: var(--couleur_texte);
+  text-decoration: none;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  padding: 8px 22px;
+  cursor: pointer;
+  box-shadow: 0 0 0 var(--trait);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.bouton_suite:hover,
+.bouton_suite:focus-visible {
+  background: var(--rose);
+  transform: translate(-4px, -4px);
+  box-shadow: 4px 4px 0 var(--trait);
+}
+
+/* ---------- Bandeau du bas ---------- */
+
+#bandeau_bas {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--hauteur_bandeau_bas);
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 0 40px;
+  background: var(--fond);
+  border-top: 1px solid var(--trait);
+}
+
+#bandeau_bas img {
+  height: 32px;
+  width: auto;
+}
+
+/* =====================================================================
+   3. TEXTES DU CONTENU
+   ===================================================================== */
+
+
+/* ---------- Gras, italique, soulignés ---------- */
+
+strong {
+  font-family: var(--extra_bold);
+  font-weight: normal;
+  -webkit-text-stroke: 0.3px currentColor;
+  letter-spacing: 0.03em;
+}
+
+.italic {
+  font-family: var(--italic);
+}
+
+.souligne {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+}
+
+.souligne_fin {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Titres et paragraphes ---------- */
+
+.petit_titre {
+  display: inline-block;
+  font-size: 1.1rem;
+  font-family: var(--titre);
+  color: var(--texte_inverse);
+  background: var(--trait);
+  border-radius: var(--arrondi_pilule);
+  padding: 8px 15px;
+  margin: 0 0 30px;
+}
+
+.txt_labeur {
+  margin-top: 60px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.petit_titre + .txt_labeur {
+  margin-top: 0;
+}
+
+.sous_texte {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--labeur);
+  font-size: 0.85rem;
+  line-height: 1.35em;
+}
+
+.ecart {
+  margin-top: 30px;
+}
+
+.ecart_grand {
+  margin-top: 60px;
+}
+
+.lien_page {
+  cursor: pointer;
+}
+
+/* titre en pastille, fond transparent (ex. « Le guide sectoriel ») */
+.pastille_titre {
+  display: inline-block;
+  padding: 4px 12px 5px;
+  font-family: var(--titre);
+  background: transparent;
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+}
+
+/* lignes avec étoile dans un texte : un peu d'air entre elles */
+.ligne_etoile {
+  margin: 0 0 8px;
+}
+
+/* ---------- Encadrés ---------- */
+
+.contenu_gras {
+  max-width: 860px;
+  margin: 0 0 30px 12px;
+  padding: 16px 18px;
+  font-size: 1.05rem;
+  font-family: var(--titre);
+  line-height: 1.35;
+  background: var(--vert_bleu);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+  position: relative;
+}
+
+.definition {
+  background-color: var(--rose) !important;
+}
+
+/* encadrés roses : à la largeur du texte (sans dépasser 860px) */
+.contenu_gras.definition {
+  width: fit-content;
+}
+
+.contenu_gras > .span_source {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 6px;
+  font-family: var(--labeur);
+}
+
+.contenu_gras:has(> .span_source) {
+  margin-bottom: 55px;
+}
+
+.chapeau {
+  max-width: 860px;
+  margin: 0 0 30px 12px;
+  padding: 16px 18px;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  background: var(--fond_intro);
+  border: 1px solid var(--violet_trait);
+  border-radius: var(--arrondi_boite);
+}
+
+.chapeau + .txt_labeur {
+  margin-top: 0;
+  margin-left: 12px;
+  max-width: 800px;
+}
+
+.consigne {
+  display: inline-block;
+  font-family: var(--labeur);
+  font-size: 1rem;
+  color: var(--couleur_texte);
+  background: var(--fond_consigne);
+  border: 1px solid var(--trait);
+  border-radius: 16px;
+  margin: 25px 0 0 12px;
+  padding: 10px 18px;
+}
+
+/* ---------- Sources ---------- */
+
+.span_source {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  font-family: var(--labeur);
+}
+
+.source {
+  color: var(--prune);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.source:hover,
+.source:focus-visible {
+  font-family: var(--titre);
+  text-decoration-thickness: 2px;
+}
+
+.source:visited {
+  color: var(--violet);
+}
+
+/* lien vers une autre partie du cours : souligné, prune, rose au survol */
+.lien_cours {
+  color: var(--prune);
+  -webkit-text-stroke-color: currentColor;   /* le contour des lettres en gras suit la couleur du lien */
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color .2s ease;
+}
+
+.lien_cours:hover,
+.lien_cours:focus-visible {
+  color: var(--rose);
+}
+
+/* ---------- Mots notion et boîte de définition ---------- */
+
+.mot_notion {
+  font-family: var(--titre);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  cursor: help;
+}
+
+.boite_notion {
+  position: absolute;
+  right: 4%;
+  width: 27%;
+  display: none;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+  padding: 22px 16px 14px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  z-index: 70;
+  cursor: grab;
+  touch-action: none;
+}
+
+.boite_notion strong {
+  display: block;
+  font-family: var(--titre);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.boite_notion.deplacement {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.boite_notion.visible {
+  display: block;
+}
+
+.boite_notion.arriere_plan {
+  z-index: 0;
+}
+
+/* =====================================================================
+   4. POP-UPS ET FENÊTRES
+   ===================================================================== */
+
+
+/* ---------- Pop-up des dessins ---------- */
+
+.modal_dessin {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0);
+}
+
+.modal_dessin.visible {
+  display: flex;
+}
+
+.modal_dessin_contenu {
+  position: relative;
+  display: flex;
+  gap: 50px;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+  padding: 24px;
+  max-width: min(700px, 92vw);
+  font-size: 0.95rem;
+}
+
+.modal_dessin_image {
+  width: 140px;
+  height: auto;
+  max-height: 140px;
+}
+
+.modal_dessin_titre {
+  font-size: 1rem;
+  font-family: var(--titre);
+}
+
+.fermer_modal {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--rouge);
+  border: 1px solid var(--trait);
+  cursor: pointer;
+}
+
+.modal_dessin.modal_acteur .modal_dessin_contenu {
+  max-width: min(600px, 92vw);
+  gap: 25px;
+  align-items: center;
+}
+
+.modal_dessin.modal_acteur .modal_dessin_image {
+  width: 150px;
+  flex-shrink: 0;
+}
+
+.modal_dessin.modal_acteur .modal_dessin_texte {
+  flex: 1;
+}
+
+.modal_dessin.modal_acteur .modal_dessin_titre {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+/* ---------- Pop-up mascotte ---------- */
+
+.pop_mascotte {
+  max-width: min(520px, 92vw);
+  padding: 28px 36px 28px 28px;
+  background: var(--vert_bleu);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+  color: var(--couleur_texte);
+  overflow: visible;
+}
+
+.pop_mascotte[open] {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* pas de voile sur tout l'écran : voir .voile_mascotte (zone de contenu seulement) */
+.pop_mascotte::backdrop {
+  background: transparent;
+}
+
+/* voile blanc sous la pop-up, sur la zone de contenu seulement
+   (pas sur le menu de gauche ni le bandeau du bas). Placé par script.js. */
+.voile_mascotte {
+  position: fixed;
+  z-index: 97;
+  background: color-mix(in srgb, var(--fond) 50%, transparent);   /* couleur --fond à 50 % */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duree_apparition) ease;
+}
+
+.voile_mascotte.visible {
+  opacity: 1;
+}
+
+
+.pop_mascotte_image {
+  width: 220px;
+  height: auto;
+  flex-shrink: 0;
+  margin: -60px -35px -50px -45px
+}
+
+.pop_mascotte_texte {
+  margin: 0;
+  font-family: var(--labeur);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.pop_mascotte.placee {
+  margin-top: 70px;
+    margin-left: 50px;
+  inset: auto;
+}
+
+/* pop-up mascotte avec un bouton sous le texte */
+.pop_mascotte_contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.rappel_mascotte_image {
+  width: 160px;          /* taille de Berny dans l'encadré : à ajuster */
+  height: auto;
+  margin: -32px -19px -32px -13px;   /* réduit le vide autour, à ajuster */
+  pointer-events: none;
+}
+
+
+/* ---------- Berny (mascotte Rive) ---------- */
+/* Tous les <canvas class="mascotte_riv">.
+   Le dessin n'occupe qu'une partie de son plan de travail (500 × 500) :
+   les marges négatives « mangent » le vide autour, proportionnellement à sa taille. */
+.mascotte_riv {
+  --taille_berny: 150px;                 /* taille par défaut */
+  width: var(--taille_berny);
+  height: auto;
+  flex: none;                            /* une boîte en ligne ne peut pas l'écraser */
+  pointer-events: none;                  /* le vide transparent ne bloque pas les clics */
+  margin: calc(var(--taille_berny) * -0.18)    /* haut   */
+          calc(var(--taille_berny) * -0.12)    /* droite */
+          calc(var(--taille_berny) * -0.22)    /* bas    */
+          calc(var(--taille_berny) * -0.15);   /* gauche */
+}
+
+/* les trois tailles */
+.berny_petit { --taille_berny: 110px; }  /* encadrés en bas de page, bulles */
+.berny_moyen { --taille_berny: 170px; }  /* pop-up du porte-documents */
+.berny_grand { --taille_berny: 280px; }  /* pop-up d'ouverture de page */
+
+/* ---------- Pop-up de fin de partie ---------- */
+
+.pop_fin {
+  max-width: min(680px, 92vw);       /* plus large que la pop-up d'accueil */
+  padding: 30px 44px 30px 36px;      /* haut, droite (place du rond rouge), bas, gauche */
+  background: var(--fond);
+}
+
+.pop_fin[open] {
+  align-items: center;
+  gap: 32px;                         /* entre le logo et le texte */
+}
+
+.pop_fin .pop_mascotte_contenu {
+  gap: 18px;                         /* entre le texte et les boutons */
+}
+
+.pop_fin_boutons {
+  display: flex;
+  flex-wrap: nowrap;                 /* les deux boutons côte à côte */
+  gap: 70px;                         /* entre « voir la fiche synthèse » et « passer à la suite » */
+}
+
+
+/* le logo de la fiche synthèse, à la place de la mascotte */
+.pop_fin .logo_fiche {
+  width: 70px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* le logo qui vole vers la pastille du menu, dans une bulle ronde */
+.logo_vol {
+  position: fixed;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.logo_vol .logo_fiche {
+  width: 50%;
+  height: auto;
+  color: var(--trait);
+}
+
+/* la pastille du menu qui reçoit le logo */
+@keyframes pastille_recoit {
+  0%, 100% { transform: none; box-shadow: 0 0 0 var(--trait); border-color: var(--trait); }
+  40%      { transform: translate(-4px, -4px) scale(1.15); box-shadow: 4px 4px 0 var(--trait); border-color: var(--fond); }
+}
+
+.bouton_icone.pastille_recoit {
+  animation: pastille_recoit .7s ease;
+}
+
+/* épaisseur du trait du logo de la fiche, quelle que soit sa taille
+   (marche quand le SVG est inséré dans la page, c'est-à-dire avec un serveur : Live Server…) */
+.pop_fin .logo_fiche {
+  --epaisseur_logo: 1.5px;
+  color: var(--trait);
+}
+
+.logo_fiche :is(path, line, polyline, polygon, rect, circle, ellipse) {
+  vector-effect: non-scaling-stroke;
+  stroke-width: var(--epaisseur_logo, 1.5px);
+}
+
+/* ---------- Encadré mascotte de fin de page ---------- */
+
+@keyframes apparition_douce {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.rappel_fin {
+  position: fixed;
+  right: 40px;
+  bottom: calc(var(--hauteur_bandeau_bas) + 25px);
+  z-index: 95;
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+  max-width: min(420px, 90vw);
+  padding: 18px;
+  background: var(--vert_bleu);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  animation: apparition_douce .8s ease;
+    transition: opacity .6s ease, visibility .6s ease;
+}
+
+.rappel_fin.sortie {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.rappel_fin[hidden] {
+  display: none;
+}
+
+.rappel_fin_dessin {
+  width: 90px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.rappel_fin p {
+  margin: 0 0 6px;
+}
+
+.rappel_fin ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* encadré « pour aller plus loin » qu'on peut déplacer */
+.rappel_fin[data-deplacable] {
+  cursor: grab;
+  touch-action: none;
+}
+
+.rappel_fin.deplacement {
+  cursor: grabbing;
+  user-select: none;
+}
+/* ---------- Capture d'écran en pop-up (dessin cliquable) ---------- */
+
+.bouton_capture {
+  display: block;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.bouton_capture :is(img, .dessin) {
+  display: block;
+  width: auto;
+  max-width: 160px;
+  max-height: 140px;
+  filter: drop-shadow(0 0 0 var(--trait));
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.bouton_capture:hover :is(img, .dessin),
+.bouton_capture:focus-visible :is(img, .dessin) {
+  transform: translate(-4px, -4px);
+  filter: drop-shadow(4px 4px 0 var(--trait));
+}
+
+.fenetre_capture {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  max-width: min(900px, 90vw);
+  max-height: 85vh;
+  padding: 34px 20px 20px;
+  overflow: auto;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+}
+
+.fenetre_capture::backdrop {
+  background: color-mix(in srgb, var(--fond) 50%, transparent);
+}
+
+.fenetre_capture img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: calc(var(--arrondi_boite) / 2);
+}
+
+/* ---------- Apparition et disparition en fondu ---------- */
+.fenetre_document::backdrop {
+  background: transparent;
+}
+
+.qcm_pied,
+.qcm_legende,
+.classement_correction,
+.modal_dessin,
+.boite_notion,
+.fenetre_document,
+.conteneur_bouton,
+.retour_choix,
+.rappel_mascotte,
+.pop_mascotte {
+  transition: opacity var(--duree_apparition) ease;
+  transition:
+    opacity var(--duree_apparition) ease,
+    display var(--duree_apparition) allow-discrete,
+    overlay var(--duree_apparition) allow-discrete;
+}
+
+.qcm_pied[hidden],
+.qcm_legende:not(.visible),
+.classement_correction:not(.ouverte),
+.modal_dessin:not(.visible),
+.boite_notion:not(.visible),
+.fenetre_document:not([open]),
+.conteneur_bouton[hidden],
+.retour_choix[hidden],
+.rappel_mascotte[hidden],
+.pop_mascotte:not([open]) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@starting-style {
+  .qcm_pied:not([hidden]),
+  .qcm_legende.visible,
+  .classement_correction.ouverte,
+  .modal_dessin.visible,
+  .boite_notion.visible,
+  .fenetre_document[open],
+  .conteneur_bouton:not([hidden]),
+  .retour_choix:not([hidden]),
+  .rappel_mascotte:not([hidden]),
+  .pop_mascotte[open] {
+    opacity: 0;
+  }
+}
+
+.fenetre_document {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+}
+
+/* =====================================================================
+   5. COMPOSANTS
+   ===================================================================== */
+
+
+/* ---------- Exemples ---------- */
+
+.bloc_exemple {
+  margin: 35px 0 0 10%;
+  padding: 5px 0 5px 20px;
+  border-left: 1px solid var(--trait);
+  font-size: 0.9rem;
+  line-height: 1.35em;
+  color: var(--couleur_texte);
+}
+
+.bloc_exemple.bloc_deborde {
+  width: 125%;
+}
+
+.intro_exemple {
+  display: inline-block;
+  border: 1px solid var(--trait);
+  background: var(--orange);
+  padding: 3px 8px 4px;
+  border-radius: var(--arrondi_pilule);
+  margin-bottom: 8px;
+  text-decoration: none;
+  cursor: default;
+}
+
+.ligne_exemple {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  margin-bottom: 25px;
+}
+
+.ligne_exemple:last-child {
+  margin-bottom: 0;
+}
+
+.ligne_inverse {
+  flex-direction: row-reverse;
+}
+
+.exemple {
+  flex: 1;
+  min-width: 0;
+  max-width: 27vw;
+}
+
+.exemple_large {
+  max-width: none;
+  flex: 1;
+}
+
+.exemple p {
+  margin: 0 0 7px;
+}
+
+.exemple p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Fiche dans un exemple ---------- */
+
+/* la feuille : prend la largeur de son tableau, coin coupé en haut à droite */
+.fiche_exemple {
+  --taille_coin: 26px;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  padding: 22px 24px 30px;
+  margin-bottom: 12px;
+  background: #fff;
+  border: 1px solid var(--trait);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--taille_coin)) 0,
+    100% var(--taille_coin),
+    100% 100%,
+    0 100%
+  );
+}
+
+/* coin replié */
+.fiche_exemple::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--taille_coin);
+  height: var(--taille_coin);
+  border-left: 1px solid var(--trait);
+  border-bottom: 1px solid var(--trait);
+  background: linear-gradient(
+    to top right,
+    #fff calc(50% - 1px),
+    var(--trait) calc(50% - 1px),
+    var(--trait) 50%,
+    transparent 50%
+  );
+}
+
+/* une colonne qui contient une fiche prend la largeur de la fiche, pas toute la place */
+.exemple:has(> .fiche_exemple) {
+  flex: 0 1 auto;
+}
+
+.fiche_titre {
+  margin: 0 0 16px;
+  padding-right: var(--taille_coin);
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+/* tableau fermé, colonnes marquées : chaque colonne prend la largeur de son texte */
+.tableau_fiche {
+  width: auto;
+  border-collapse: collapse;
+  border: 1px solid var(--trait);
+  background: #fff;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.tableau_fiche th,
+.tableau_fiche td {
+  padding: 7px 12px;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;             /* chaque ligne sur une seule ligne */
+  border: 1px solid var(--trait);
+}
+
+.tableau_fiche th {
+  font-family: var(--titre);
+  font-weight: normal;
+}
+
+/* ---------- Animations Rive et dessins des exemples ---------- */
+
+.media_exemple {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+  max-height: 220px;
+}
+
+.media_exemple canvas {
+  display: block;
+  height: 220px;
+  width: auto;
+}
+
+/* dessins SVG des exemples : même hauteur que les animations Rive */
+.media_exemple_mini > :is(img, .dessin) {
+  height: 175px;
+  width: auto;
+  max-width: none;
+  flex-shrink: 0;
+}
+
+
+.media_exemple > :is(img, .dessin) {
+  height: 225px;
+  width: auto;
+  max-width: none;
+  flex-shrink: 0;
+}
+
+
+.anim_decalee {
+  margin-left: -62px;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Pousse qui grandit au passage (dessins avec <g class="pousse">) ---------- */
+.anim_pousse .pousse { transform: scale(0); }
+.anim_pousse.joue .pousse { animation: pousse_grandit 2.5s ease-out forwards; }
+
+@keyframes pousse_grandit {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim_pousse .pousse { transform: none; }
+  .anim_pousse.joue .pousse { animation: none; }
+}
+
+/* ---------- Galerie de dessins ---------- */
+
+.galerie_dessins {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 70px;
+  width: 100%;
+  align-items: end;
+  margin-top: 70px;
+  margin-bottom: 70px;
+}
+
+.item_dessin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.item_dessin img,
+.item_dessin > .dessin {
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  max-height: 100px;
+}
+
+.nom_dessin {
+  margin-top: 20px;
+  font-size: 0.8rem;
+  text-align: center;
+  width: 150%;
+}
+
+.tooltip_dessin {
+  position: absolute;
+  bottom: 75%;
+  left: 82%;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+  padding: 20px;
+  font-size: 0.9rem;
+  width: 400px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease;
+  z-index: 50;
+}
+
+.item_dessin:hover .tooltip_dessin,
+.item_dessin:focus-within .tooltip_dessin {
+  opacity: 1;
+}
+
+.item_dessin .tooltip_dessin.tooltip_acteur {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 420px;
+}
+
+.item_dessin .tooltip_acteur .tooltip_acteur_image {
+  width: 80px;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  flex-shrink: 0;
+}
+
+.tooltip_acteur_texte {
+  flex: 1;
+  min-width: 0;
+}
+
+.tooltip_acteur h3 {
+  font-family: var(--titre);
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+
+.tooltip_acteur p {
+  margin: 0;
+}
+
+/* ---------- Schéma circulaire ---------- */
+
+.schema_cycle {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1;
+  margin: 50px 0 0 10%;
+}
+
+.schema_cycle.schema_centre {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.fleches_cycle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.fleches_cycle path:not(marker path) {
+  fill: none;
+  stroke: var(--trait);
+  stroke-width: 0.2;
+  stroke-linecap: round;
+}
+
+.schema_cycle .etape_cycle {
+  position: absolute;
+  width: 140px;
+  transform: translate(-50%, -50%);
+}
+
+.schema_cycle .etape_cycle:hover,
+.schema_cycle .etape_cycle:focus-within {
+  z-index: 5;
+}
+
+.schema_cycle .etape_cycle img,
+.schema_cycle .etape_cycle > .dessin {
+  width: auto;
+  max-width: 80px;
+  max-height: 70px;
+}
+
+.schema_cycle .nom_dessin {
+  width: auto;
+  margin-top: 10px;
+}
+
+.schema_cycle .a_droite .tooltip_dessin {
+  left: auto;
+  right: 82%;
+}
+
+.schema_cycle .en_haut .tooltip_dessin {
+  bottom: auto;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 10px;
+}
+
+
+/* ---------- Capture d'écran = lien vers la source ---------- */
+/* bord noir fin, angles arrondis ; au survol, elle se soulève (comme les pilules) */
+.capture_lien {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.capture_lien img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.capture_lien:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--trait);
+}
+
+.capture_lien:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* tailles */
+.capture_grande  { width: 340px; }
+.capture_moyenne { width: 280px; }
+
+
+
+/* =====================================================================
+   6. ACTIVITÉS
+   ===================================================================== */
+
+
+/* ---------- QCM ---------- */
+
+.qcm {
+  width: 120%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 140px;
+  row-gap: 110px;
+  margin-top: 50px;
+  position: relative;
+  z-index: 1;
+  font-size: 0.9rem;
+}
+
+.qcm_bloc {
+  position: relative;
+}
+
+fieldset.qcm_bloc {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.qcm_scenario {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  min-height: 130px;
+  font-size: 0.9rem;
+  line-height: 1.35em;
+}
+
+.qcm_scenario p,
+.qcm_scenario legend {
+  margin: 0;
+  padding: 0;
+}
+
+.qcm_scenario img,
+.qcm_scenario .dessin {
+  width: 90px;                       /* taille par défaut ; à régler dessin par dessin dans la section 5 */
+  height: auto;
+  max-height: 130px;
+  flex-shrink: 0;
+}
+
+.qcm_bloc.image_droite .qcm_scenario {
+  flex-direction: row-reverse;
+}
+
+.qcm_options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.qcm_option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.3em;
+  cursor: pointer;
+}
+
+.qcm_option input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--trait);
+  background: var(--fond);
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.qcm_option input:checked {
+  background: var(--fond_consigne);
+}
+
+.qcm_option input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.qcm.corrige .qcm_option,
+.qcm.corrige .qcm_option input {
+  cursor: default;
+}
+
+.qcm.corrige .qcm_option input        { background: var(--fond); opacity: 1; }
+.qcm.corrige .qcm_option.juste input  { background: var(--vert); }                         /* carré plein */
+.qcm.corrige .qcm_option.erreur input { background: var(--rouge); border-radius: 50%; }    /* rond */
+.qcm.corrige .qcm_option.oubli input  { background: var(--rose); border-style: dashed; }   /* carré pointillé */
+.qcm.corrige .qcm_option.neutre input {
+  background: repeating-linear-gradient(45deg, var(--trait) 0 1px, transparent 1px 4px);
+}
+
+
+/* ---------- QCM : légende et bouton ---------- */
+
+.qcm_pied {
+  position: fixed;
+  right: 40px;
+  bottom: calc(var(--hauteur_bandeau_bas) + 25px);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.qcm_pied[hidden] {
+  display: none;
+}
+
+.qcm_legende {
+  display: none;
+  position: fixed;
+  right: 40px;
+  bottom: calc(var(--hauteur_bandeau_bas) + 80px);
+  z-index: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+}
+
+.qcm_legende.visible {
+  display: flex;
+}
+
+.qcm_legende span::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  vertical-align: -1px;
+  border: 1px solid var(--trait);
+}
+
+.qcm_legende .juste::before  { background: var(--vert); }
+.qcm_legende .erreur::before { background: var(--rouge); border-radius: 50%; }
+.qcm_legende .oubli::before  { background: var(--rose); border-style: dashed; }
+.qcm_legende .neutre::before {
+  background: repeating-linear-gradient(45deg, var(--trait) 0 1px, transparent 1px 4px);
+}
+
+
+/* ---------- QCM : corrections ----------
+   Sous chaque question, la pilule « voir la correction » s'agrandit
+   et devient la boîte de correction (scripts : initQCM). */
+
+/* la place gardée sous la question : la hauteur de la pilule */
+.correction_place {
+  position: relative;
+  height: 34px;
+  margin-top: 22px;
+}
+
+.correction_depliable {
+  interpolate-size: allow-keywords;  /* pour animer la largeur depuis celle du texte */
+  position: absolute;                /* ouverte, elle passe par-dessus ce qui suit */
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: fit-content;                /* pilule fermée : la largeur du texte */
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: 19px;
+  transition:
+    width .35s ease,
+    border-radius .35s ease,
+    background .3s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
+}
+
+.correction_depliable[hidden] {
+  display: none;
+}
+
+.correction_depliable:not(.ouverte):has(.correction_bouton:hover, .correction_bouton:focus-visible) {
+  transform: translate(-4px, -4px);
+  box-shadow: 4px 4px 0 var(--trait);
+}
+
+.correction_depliable.ouverte {
+  z-index: 60;
+  width: min(480px, 92vw);           /* largeur de la boîte ouverte */
+  border-radius: var(--arrondi_boite);
+}
+
+/* le bouton : toute la pilule quand c'est fermé, le rond rouge quand c'est ouvert */
+.correction_bouton {
+  display: block;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 14px;
+  font: inherit;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  color: var(--couleur_texte);
+  text-align: center;
+  background: none;
+  border: 0;
+  border-radius: 19px;
+  cursor: pointer;
+}
+
+.correction_bouton:focus-visible {
+  outline-offset: 2px;
+}
+
+.correction_depliable.ouverte .correction_bouton {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+  min-height: 0;
+  padding: 0;
+  background: var(--rouge);
+  border: 1px solid var(--trait);
+  border-radius: 50%;
+}
+
+.correction_depliable.ouverte .correction_bouton_texte {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* le contenu se déplie en hauteur */
+.correction_contenu {
+  contain: inline-size;              /* la correction cachée n'élargit pas la pilule */
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .35s ease;
+}
+
+.correction_depliable.ouverte .correction_contenu {
+  grid-template-rows: 1fr;
+}
+
+.qcm_correction {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 19px;
+  font-size: 0.9rem;
+  line-height: 1.35em;
+  opacity: 0;
+  transition: opacity .2s ease, padding .35s ease;
+}
+
+.correction_depliable.ouverte .qcm_correction {
+  padding: 14px 19px 14px;
+}
+
+/* le texte : apparaît après l'ouverture, disparaît avant la fermeture */
+.correction_depliable.texte_visible .qcm_correction {
+  opacity: 1;
+  transition-delay: .15s, 0s;
+}
+
+.correction_bouton_texte {
+  transition: opacity .2s ease;
+}
+
+.qcm_correction_dessin {
+  float: left;
+  width: 100px;
+  height: 140px;
+  margin: 0 15px 8px 0;
+}
+
+.qcm_fermer {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--rouge);
+  border: 1px solid var(--trait);
+  cursor: pointer;
+}
+
+.qcm_verifier:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.qcm_verifier:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+.correction_justes {
+  font-family: var(--titre);
+  margin-bottom: 12px;
+}
+
+
+.correction_justes ul {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;                          /* espace entre les bonnes réponses */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* une étoile devant chaque bonne réponse */
+.correction_justes li {
+  display: flex;
+  gap: 8px;
+}
+
+.correction_justes li::before {
+  content: var(--caractere_etoile);
+  flex-shrink: 0;
+  font-family: var(--etoile);
+  font-size: 0.9rem;
+  -webkit-text-stroke: 0.3px currentColor;
+  color: var(--trait);
+}
+
+.qcm_correction .plus_loin {
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+
+
+.qcm_correction .plus_loin p {
+  margin: 0 0 6px;
+}
+
+.rappel_corrections {
+  right: 250px;
+}
+
+.qcm_correction::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* ---------- Bulle d'aide de la mascotte (correction du QCM) ---------- */
+
+.bulle_aide {
+  position: fixed;
+  right: 250px;
+  bottom: calc(var(--hauteur_bandeau_bas) + 25px);
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(400px, 90vw);
+  padding: 16px 36px 16px 16px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  background: var(--vert_bleu);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+  animation: apparition_douce .8s ease;
+}
+
+.bulle_aide[hidden] {
+  display: none;
+}
+
+.bulle_aide p {
+  margin: 0;
+}
+
+.bulle_aide_dessin {
+  width: 64px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* ---------- Parties d'activité qui apparaissent ---------- */
+
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.partie_activite {
+  scroll-margin-top: 130px;
+  animation: apparition .6s ease;
+}
+
+.partie_activite.cache {
+  display: none;
+}
+
+/* ---------- Boutons produit et correction ---------- */
+
+.choix_produit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 60px;
+  margin-top: 15px;
+}
+
+.bouton_produit,
+.qcm_verifier {
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--couleur_texte);
+  background: var(--rose);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  padding: 6px 16px;
+  min-height: 36px;
+  cursor: pointer;
+  box-shadow: 0 0 0 var(--trait);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.bouton_produit:hover,
+.bouton_produit:focus-visible,
+.qcm_verifier:hover,
+.qcm_verifier:focus-visible {
+  transform: translate(-4px, -4px);
+  box-shadow: 4px 4px 0 var(--trait);
+}
+
+.bouton_produit.actif,
+.bouton_produit[aria-pressed="true"] {
+  background: var(--orange);
+  color: var(--texte_inverse);
+  text-decoration: underline;
+}
+
+/* ---------- Graphique en barres ---------- */
+
+.graphique {
+  margin: 60px 0 0 10%;
+  max-width: 620px;
+}
+
+.graphiques_vues {
+  display: grid;
+  width: 105%;
+  margin: 30px 0 0 10%;
+}
+
+.graphiques_vues > .graphique {
+  grid-area: 1 / 1;
+  margin: 0;
+  max-width: none;
+}
+
+.graphique.vue_cachee {
+  visibility: hidden;
+}
+
+.graph_zone {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  height: 220px;
+  padding: 0 30px 0 15px;
+  border-left: 1px solid var(--trait);
+  border-bottom: 1px solid var(--trait);
+}
+
+.graph_zone::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: -4.5px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 8px solid var(--trait);
+}
+
+.graph_zone::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  bottom: -4.5px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 8px solid var(--trait);
+}
+
+.graph_groupe {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.graph_barre {
+  width: 34px;
+  height: 0;
+  background: var(--orange);
+  border: 1px solid var(--trait);
+  border-bottom: none;
+  transition: height .8s ease;
+}
+
+.graphique.descente .graph_barre {
+  transition-duration: .4s;
+}
+
+.graph_noms {
+  display: flex;
+  gap: 20px;
+  padding: 0 30px 0 15px;
+}
+
+.graph_noms div {
+  flex: 1;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  text-align: center;
+  transition: opacity .4s ease;
+}
+
+.graphique.noms_caches .graph_noms div {
+  opacity: 0;
+}
+
+.graphique.reset * {
+  transition: none !important;
+}
+
+
+/* ---------- Graphique : boutons ---------- */
+
+.choix_produit .bouton_produit {
+  background: var(--fond);
+}
+
+.choix_produit .bouton_produit.actif {
+  background: var(--orange);
+  color: var(--texte_inverse);
+}
+
+.choix_vue {
+  margin: 50px 0 0 10%;
+  gap: 15px;
+}
+
+.choix_vue .bouton_produit {
+  font-size: 0.85rem;
+}
+
+.choix_vue .bouton_produit.actif {
+  background: var(--trait);
+  color: var(--texte_inverse);
+}
+
+/* ---------- Classement par glisser-déposer ---------- */
+
+#partie_2 {
+  padding-bottom: 40vw;
+}
+
+.classement {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  column-gap: 15px;
+  width: 115%;
+  margin-top: 40px;
+}
+
+.axe_vertical {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  border-right: 1px solid var(--trait);
+  font-size: 0.8rem;
+}
+
+.axe_vertical span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  margin-right: 12px;
+}
+
+.axe_vertical::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: -4.5px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 8px solid var(--trait);
+}
+
+.axe_horizontal {
+  grid-column: 2;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--trait);
+  font-size: 0.8rem;
+}
+
+.axe_horizontal::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: -4.5px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 8px solid var(--trait);
+}
+
+
+.niveau_titre {
+  font-family: var(--titre);
+  font-size: 0.85rem;
+  line-height: 1.1em;
+  margin-bottom: 6px;
+}
+
+
+.depot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+
+.reserve {
+  position: fixed;
+  right: 40px;
+  bottom: calc(var(--hauteur_bandeau_bas) + 80px);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+
+.niveau_colonne p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.3em;
+}
+
+.n1 { order: 1; }
+.n2 { order: 2; }
+.n3 { order: 3; }
+.n4 { order: 4; }
+
+.escalier {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.niveau {
+
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.niveau .depot {
+  min-height: 130px;
+  align-content: flex-end;
+  padding-bottom: 10px;
+}
+
+.niveau_colonne {
+  padding: 14px 10px;
+  border: 1px solid var(--trait);
+  transition: background .2s ease;
+    background: var(--vert_citron);
+}
+
+.n1 .niveau_colonne { min-height: 140px; }
+.n2 .niveau_colonne { min-height: 210px; }
+.n3 .niveau_colonne { min-height: 280px; }
+.n4 .niveau_colonne { min-height: 350px; }
+/* colonne survolée avec une carte : orange */
+.niveau.survol .niveau_colonne {
+  background: var(--orange);
+}
+
+/* ---------- Classement : cartes ---------- */
+
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  padding: 8px;
+  font-size: 0.85rem;
+  line-height: 1.2em;
+  text-align: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transition: box-shadow .2s ease, background .2s ease;
+}
+
+.carte > span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 4px;
+  padding: 2px 10px;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease;
+  z-index: 5;
+}
+
+.carte:hover > span,
+.carte:focus-visible > span,
+.carte.en_main > span,
+.carte.choisie > span {
+  opacity: 1;
+}
+
+/* dans la réserve à droite : l'étiquette s'ouvre vers la gauche */
+.reserve .carte > span {
+  top: 50%;
+  left: auto;
+  right: 100%;
+  transform: translateY(-50%);
+  margin: 0 8px 0 0;
+}
+
+.classement.corrige .carte::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--trait);
+}
+
+.classement.corrige .carte.juste::after  { background: var(--vert); }
+.classement.corrige .carte.erreur::after { background: var(--rouge); }
+.carte img,
+.carte .dessin {
+  width: 90px;
+  height: 60px;
+  max-width: none;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 0 0 var(--trait));
+  transition: transform .2s ease, filter .2s ease;
+}
+.carte:hover :is(img, .dessin),
+.carte:focus-visible :is(img, .dessin),
+.carte.en_main :is(img, .dessin),
+.carte.choisie :is(img, .dessin) {
+  transform: translate(-4px, -4px);
+  filter: drop-shadow(4px 4px 0 var(--trait));
+}
+
+.carte.choisie,
+.carte[aria-pressed="true"] {
+  border: 2px solid var(--trait);
+}
+
+.carte.en_main {
+  z-index: 100;
+  cursor: grabbing;
+}
+
+
+/* ---------- Classement : correction ---------- */
+
+.classement.corrige .carte {
+  cursor: default;
+}
+
+.classement.corrige .carte:hover :is(img, .dessin) {
+  transform: none;
+  filter: none;
+}
+
+.classement.corrige .carte.juste span  { color: var(--vert_texte); }
+.classement.corrige .carte.erreur span { color: var(--rouge); }
+
+.carte_correction {
+  font-family: var(--titre);
+}
+
+.classement_correction {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 65%;
+  z-index: 60;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+  padding: 38px 22px 20px;
+  font-size: 0.9rem;
+  line-height: 1.4em;
+  cursor: grab;
+  touch-action: none;
+}
+
+.classement_correction.ouverte {
+  display: block;
+}
+
+.classement_correction.deplacement {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.classement_correction p {
+  margin: 0 0 8px;
+}
+
+.classement_correction p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Bouton de départ et « à retenir » ---------- */
+
+.conteneur_depart {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+@keyframes apparition_mascotte {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+
+.a_retenir_boite > p {
+  margin: 0;
+}
+
+.a_retenir_boite > p + p {
+  margin-top: 12px;
+}
+
+
+.a_retenir_mascotte .pop_mascotte_image {
+  width: 90px;
+}
+.a_retenir_boite {
+  position: relative;
+  max-width: 760px;
+  margin: 60px auto 200px;           /* en bas : la place de la bulle de la mascotte */
+  padding: 22px 26px;
+  font-family: var(--titre);
+  font-size: 1.1rem;
+  line-height: 1.4;
+  text-align: center;
+  background: var(--rose);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+}
+
+.a_retenir_mascotte {
+  position: absolute;
+  right: -30px;
+  top: calc(100% + 10px);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: min(460px, 90vw);
+  padding: 18px 22px;
+  font-family: var(--labeur);
+  font-size: 1rem;
+  text-align: left;
+  background: var(--vert_bleu);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+  animation: apparition_mascotte .8s ease 2s both;
+}
+
+#a_retenir .conteneur_suite {
+  margin-top: 70px;
+  animation: apparition_mascotte .8s ease 2s both;
+}
+
+/* ---------- Roue de Brezet (glisser-déposer sur le schéma du cycle de vie) ---------- */
+/* le classement en forme de roue : pas de grille ni d'axes */
+.classement.roue_brezet {
+  display: block;
+  width: 100%;
+}
+
+.roue_brezet .schema_cycle {
+  max-width: 640px;
+  margin: 40px auto 0;
+}
+
+/* une étape = un dessin, son nom (la stratégie) et la zone où s'accrochent les cartes */
+.roue_brezet .etape_brezet {
+  position: absolute;
+  width: 190px;
+  transform: translate(-50%, -45px);   /* ancré au milieu du dessin : les cartes s'ajoutent dessous */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 6px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* le dessin : <img>, ou <svg class="dessin"> une fois inséré par dessins.js */
+.roue_brezet .etape_brezet :is(img, .dessin) {
+  width: auto;
+  max-width: 80px;
+  height: auto;
+  max-height: 70px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 0 var(--trait));
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.roue_brezet .etape_brezet .nom_dessin {
+  width: auto;
+  margin-top: 8px;
+  font-family: var(--titre);
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+/* zone survolée avec une carte (ou choisie au clavier) : le dessin se soulève avec son ombre */
+.roue_brezet .etape_brezet.survol :is(img, .dessin),
+.roue_brezet .etape_brezet:focus-visible :is(img, .dessin) {
+  transform: translate(-4px, -4px);
+  filter: drop-shadow(4px 4px 0 var(--trait));
+}
+
+.roue_brezet .etape_brezet:focus-visible {
+  outline-offset: 6px;
+}
+
+/* beaucoup de cartes : la réserve se range en colonnes de 8, vers la gauche */
+.roue_brezet .reserve {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(11, auto);
+  justify-items: end;
+  gap: 8px 10px;
+}
+
+.roue_brezet .etape_brezet .nom_dessin small {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--labeur);
+}
+
+.roue_brezet .schema_cycle {
+  margin-bottom: 260px;              /* place pour les cartes accrochées aux dessins du bas */
+}
+
+/* les cartes accrochées sous un dessin : l'une en dessous de l'autre */
+.roue_brezet .etape_brezet .depot {
+  width: 300px;
+  min-height: 0;
+  margin-top: 6px;
+  padding: 0;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+}
+
+/* les cartes : une courte phrase dans une pilule */
+.roue_brezet .carte_texte {
+  padding: 4px 12px;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  box-shadow: 0 0 0 var(--trait);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.roue_brezet .carte_texte > span,
+.roue_brezet .reserve .carte_texte > span {
+  position: static;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  transform: none;
+  opacity: 1;
+}
+
+.roue_brezet .carte_texte:hover,
+.roue_brezet .carte_texte:focus-visible,
+.roue_brezet .carte_texte.en_main,
+.roue_brezet .carte_texte.choisie {
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--trait);
+}
+
+.roue_brezet.corrige .carte_texte:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* à la correction, la carte mal placée affiche la bonne stratégie : on autorise le retour à la ligne */
+.roue_brezet.corrige .carte_texte.erreur > span {
+  white-space: normal;
+}
+
+/* correction de la roue : les cartes bien placées prennent un fond vert ;
+   les autres ont glissé jusqu'à leur bonne place et gardent leur rond rouge */
+.classement.roue_brezet.corrige .carte.carte_texte > span {
+  color: var(--couleur_texte);
+}
+
+.roue_brezet.corrige .carte_texte.juste {
+  background: var(--vert);
+  transition: background .4s ease .9s;
+}
+
+/* bonne réponse : juste le fond vert, sans rond */
+.roue_brezet.corrige .carte_texte.juste::after {
+  display: none;
+}
+
+/* =====================================================================
+   7. FICHE SYNTHÈSE
+   ===================================================================== */
+
+
+/* ---------- Fiche synthèse : feuille au coin plié, qui défile ---------- */
+
+.fiche_synthese {
+  --taille_coin: 34px;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(820px, 92vw);
+  height: min(80vh, 900px);
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+}
+
+.fiche_synthese::backdrop {
+  background: color-mix(in srgb, var(--fond) 50%, transparent);
+}
+
+.fiche_synthese_feuille {
+  position: relative;
+  height: 100%;
+  overflow-y: auto;
+  padding: 44px 44px 40px 44px;     /* en haut : la place des boutons imprimer et fermer */
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  clip-path: polygon(0 0, calc(100% - var(--taille_coin)) 0, 100% var(--taille_coin), 100% 100%, 0 100%);
+  scrollbar-width: thin;
+}
+
+/* coin replié, en haut à droite (sur la fenêtre, pas sur la feuille qui défile) */
+.fiche_synthese::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  width: var(--taille_coin);
+  height: var(--taille_coin);
+  border-left: 1px solid var(--trait);
+  border-bottom: 1px solid var(--trait);
+  background: linear-gradient(to top right, var(--fond) calc(50% - 1px), var(--trait) calc(50% - 1px), var(--trait) 50%, transparent 50%);
+}
+
+/* le rond rouge, à gauche du coin plié */
+.fiche_synthese > .qcm_fermer {
+  top: 10px;
+  right: calc(var(--taille_coin) + 10px);
+  z-index: 2;
+}
+
+/* le bouton imprimer, à gauche du rond rouge */
+.fiche_synthese > .bouton_imprimer {
+  position: absolute;
+  top: 4px;
+  right: calc(var(--taille_coin) + 34px);
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.bouton_imprimer :is(img, .dessin) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* emplacement vide tant qu'il n'y a pas de dessin */
+.bouton_imprimer .emplacement_imprimer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed var(--trait);
+  border-radius: 4px;
+}
+
+/* le picto « imprimer » de la fiche : même trait que les pictos du menu, en couleur du texte */
+.bouton_imprimer .picto {
+  --epaisseur_picto: 1.2px;
+  color: var(--trait);
+}
+
+/* couleurs du picto « imprimer » (inséré en picto, pas en dessin : couleurs.css ne s'y applique pas) */
+.bouton_imprimer .picto .prune     { fill: var(--prune); }
+.bouton_imprimer .picto .blanc     { fill: #fff; }
+.bouton_imprimer .picto .trait_fin { stroke: currentColor; }
+/* ---------- Contenu de la fiche synthèse ---------- */
+
+.fiche_numero {
+  margin: 0 0 4px;
+  font-size: 0.8rem;
+}
+
+.fiche_titre_principal {
+  margin: 0 70px 26px 0;
+  font-family: var(--titre);
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+.fiche_section {
+  margin-top: 34px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.fiche_section > .pastille_titre {
+  margin-bottom: 12px;
+}
+
+.fiche_synthese_feuille p {
+  margin: 0 0 8px;
+}
+
+.fiche_synthese_feuille ul {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.fiche_synthese_feuille li {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.fiche_synthese_feuille li::before {
+  content: var(--caractere_etoile);
+  flex-shrink: 0;
+  font-family: var(--etoile);
+  -webkit-text-stroke: 0.3px currentColor;
+}
+
+.fiche_synthese_feuille .liste_simple li::before {
+  content: none;
+}
+
+/* l'essentiel : rectangle rose */
+.fiche_essentiel {
+  padding: 16px 20px;
+  background: var(--rose);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+}
+
+/* point de vigilance : sans cadre, liste resserrée */
+.fiche_vigilance ul {
+  margin: 0 0 8px;
+}
+
+.fiche_vigilance li {
+  margin-bottom: 2px;
+}
+
+.fiche_section .tableau_fiche {
+  margin: 6px 0 8px;
+  background: transparent;
+}
+
+.fiche_section .tableau_fiche th {
+  width: auto;
+}
+
+.fiche_section .tableau_fiche thead th {
+  background: var(--vert_bleu);
+}
+
+/* la roue de Brezet simplifiée */
+.fiche_roue {
+  max-width: 340px;                  /* roue resserrée : dessins plus proches */
+  margin: 0 auto;
+}
+
+.fiche_section > .pastille_titre + .fiche_roue {
+  margin-top: -4px;                  /* moins d'espace entre le titre et la roue */
+}
+
+.fiche_roue .etape_fiche {
+  position: absolute;
+  width: 140px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.fiche_roue .etape_fiche :is(img, .dessin) {
+  width: auto;
+  max-width: 54px;
+  height: auto;
+  max-height: 46px;
+  margin-bottom: 4px;
+}
+
+.fiche_roue .centre_roue {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--titre);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* exemples dans la fiche : en retrait, avec un trait à gauche et une pastille sans couleur */
+.fiche_exemples {
+  margin: 10px 80px 10px 4%;
+  padding: 4px 0 4px 18px;
+  border-left: 1px solid var(--trait);
+}
+
+.pastille_exemple {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 9px 3px;
+  font-size: 0.8rem;
+  background: transparent;
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+}
+
+/* exemple avec dessin(s) à droite, dans les fiches */
+.fiche_exemple_ligne {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.fiche_exemple_ligne > p {
+  flex: 1;
+  margin: 0;
+}
+
+.fiche_exemple_dessins {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.fiche_exemple_dessins :is(img, .dessin) {
+  width: auto;
+  max-width: 130px;
+  height: auto;
+  max-height: 200px;
+}
+
+.fiche_exemple_dessins_petit :is(img, .dessin) {
+  width: auto;
+  max-width: 100px;
+  height: auto;
+  max-height: 100px;
+}
+
+/* ---------- Fiches synthèse : éléments en plus (fiches 1 et 2) ---------- */
+
+/* « Pourquoi ? » : sur sa propre ligne */
+.fiche_pourquoi {
+  display: block;
+  font-family: var(--titre);
+}
+
+/* acteurs et impacts autour du schéma : petites pastilles */
+.fiche_autour {
+  margin-top: 14px;
+}
+
+.fiche_autour p {
+  margin: 0 0 6px;
+  font-family: var(--titre);
+  font-size: 0.8rem;
+}
+
+.fiche_pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.fiche_pastilles span {
+  padding: 2px 9px 3px;
+  font-size: 0.75rem;
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+}
+
+/* listes numérotées (questions à se poser, les 4 niveaux) */
+.fiche_synthese_feuille ol {
+  margin: 0 0 8px;
+  padding-left: 22px;
+}
+
+.fiche_synthese_feuille ol li {
+  display: list-item;
+  margin-bottom: 4px;
+}
+
+.fiche_synthese_feuille ol li::before {
+  content: none;
+}
+
+/* numéros en gras */
+.fiche_synthese_feuille ol li::marker {
+  font-family: var(--extra_bold);
+}
+
+/* « niveau 4 ≠ … » : la phrase forte */
+.fiche_formule {
+  font-family: var(--titre);
+}
+
+/* l'escalier des 4 niveaux (fiche 2) */
+.fiche_escalier {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.fiche_escalier .marche {
+  padding: 8px 8px 10px;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  text-align: center;
+  background: var(--vert_citron);
+  border: 1px solid var(--trait);
+}
+
+.fiche_escalier .marche strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.fiche_escalier .marche span {
+  font-size: 0.7rem;
+}
+
+.fiche_escalier .m1 { min-height: 80px; }
+.fiche_escalier .m2 { min-height: 110px; }
+.fiche_escalier .m3 { min-height: 140px; }
+.fiche_escalier .m4 { min-height: 170px; }
+
+.fiche_escalier_axe {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin: 8px 0 12px;
+  padding-top: 6px;
+  font-size: 0.75rem;
+  border-top: 1px solid var(--trait);
+}
+
+.fiche_escalier_axe::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: -4.5px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 7px solid var(--trait);
+}
+
+/* ---------- Fiche 1 : le schéma en 3 anneaux (cycle de vie, acteurs, impacts) ---------- */
+
+.fiche_cible {
+  position: relative;
+  width: min(100%, 600px);
+  aspect-ratio: 1;
+  margin: 6px auto 0;
+}
+
+.cible_fond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cible_fond .anneau {
+  fill: none;
+  stroke: var(--vert_citron);        /* les anneaux du fond */
+  stroke-width: 4;
+}
+
+.cible_fond .fleche_cible {
+  fill: none;
+  stroke: var(--trait);
+  stroke-width: 0.25;                /* épaisseur des flèches du centre */
+  stroke-linecap: round;
+}
+
+.cible_item {
+  position: absolute;
+  width: 96px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-size: 0.62rem;
+  line-height: 1.15;
+}
+
+.cible_item :is(img, .dessin) {
+  width: auto;
+  max-width: 46px;
+  height: auto;
+  max-height: 40px;
+  margin-bottom: 3px;
+}
+
+.cible_cycle :is(img, .dessin) {
+  max-width: 40px;
+  max-height: 34px;
+}
+
+/* ---------- Impression : seulement la fiche ---------- */
+
+@media print {
+  html.impression_fiche body > *:not(.fiche_synthese) {
+    display: none !important;
+  }
+
+  html.impression_fiche .fiche_synthese {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+
+  html.impression_fiche .fiche_synthese::backdrop {
+    display: none;
+  }
+
+  html.impression_fiche .fiche_synthese_feuille {
+    height: auto;
+    overflow: visible;
+    padding: 0;
+    background: #fff;
+    border: 0;
+    clip-path: none;
+  }
+
+  html.impression_fiche .fiche_synthese::after {
+    display: none;
+  }
+
+  html.impression_fiche .fiche_synthese > button {
+    display: none;
+  }
+}
+
+/* =====================================================================
+   8. RÉGLAGES PROPRES À CERTAINES PAGES OU À CERTAINS DESSINS
+   (à sortir dans le CSS de la page concernée quand on saura laquelle)
+   ===================================================================== */
+svg.dessin {
+  height: auto;
+  overflow: visible;
+}
+
+/* ---------- Activité A ---------- */
+
+:is(.qcm_scenario, .qcm_correction) :is([src*="lessive"],    [data-src*="lessive"])    { width: 70px; }
+:is(.qcm_scenario, .qcm_correction) :is([src*="box"],        [data-src*="box"])        { width: 80px; }
+:is(.qcm_scenario, .qcm_correction) :is([src*="imprimante"], [data-src*="imprimante"]) { width: 85px; }
+:is(.qcm_scenario, .qcm_correction) :is([src*="velo"],       [data-src*="velo"])       { width: 150px; }
+:is(.qcm_scenario, .qcm_correction) :is([src*="textile"],    [data-src*="textile"])    { width: 100px; }
+
+/* ---------- Animations Rive ---------- */
+
+#loupe        { height: 135px; }
+#basket_sorte { width: 280px; height: auto; }
+
+/* ---------- Galerie multicritère ---------- */
+
+#ionisant     { width: 75px; }
+
+/* ---------- Infobulles des acteurs ---------- */
+
+.item_dessin .tooltip_acteur .tooltip_acteur_image:is([src*="acheteur"],   [data-src*="acheteur"])   { width: 200px; }
+.item_dessin .tooltip_acteur .tooltip_acteur_image:is([src*="recherche"],  [data-src*="recherche"])  { width: 100px; }
+.item_dessin .tooltip_acteur .tooltip_acteur_image:is([src*="logistique"], [data-src*="logistique"]) { width: 150px; }
+.item_dessin .tooltip_acteur .tooltip_acteur_image:is([src*="client"],     [data-src*="client"])     { width: 100px; }
+.item_dessin .tooltip_acteur .tooltip_acteur_image:is([src*="recycleur"],  [data-src*="recycleur"])  { width: 100px; }
+
+/* ---------- Bandeau de la page de test ---------- */
+.clone-banner {
+  margin: 12px auto;
+  padding: 12px;
+  border: 2px solid #111;
+  background: #fff;
+  color: #111;
+  max-width: 1100px;
+  font: 1rem/1.4 sans-serif;
+}
+
+.clone-status {
+  font-weight: 700;
+}
+
+/* =====================================================================
+   9. ESPACEMENTS
+   ===================================================================== */
+.ecart_avant_petit  { margin-top: 15px !important; }
+.ecart_avant        { margin-top: 30px !important; }
+.ecart_avant_grand  { margin-top: 60px !important; }
+
+.ecart_apres_petit  { margin-bottom: 15px !important; }
+.ecart_apres        { margin-bottom: 30px !important; }
+.ecart_apres_grand  { margin-bottom: 60px !important; }
+.ecart_avant_tres_grand { margin-top: 100px !important; }
+
+
+
+
+/* =====================================================================
+   10. VIDEOS
+   ===================================================================== */
+
+
+
+/* ---------- Vidéo (Vimeo, YouTube…) ---------- */
+
+.bloc_video {
+  margin: 30px 0 0;
+}
+
+/* le cadre : toujours au format 16:9 */
+.cadre_video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+}
+
+.cadre_video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* en attendant la vidéo */
+.video_attente {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--titre);
+  font-size: 0.9rem;
+}
+
+.bloc_video figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.bloc_video .pastille_titre {
+  margin-bottom: 0;
+}
+
+.video_intervenant {
+  font-size: 0.85rem;
+}
+
+/* la transcription, repliée */
+.transcription_video {
+  margin-top: 14px;
+  font-size: 0.85rem;
+}
+
+.transcription_video summary {
+  font-family: var(--titre);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================================================
+   11. ACCESSIBILITÉ : MOUVEMENT RÉDUIT, ZOOM, PETITS ÉCRANS
+   ===================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Écran moyen ou zoom fort ---------- */
+
+@media (max-width: 1100px) {
+
+  #contenu_chapitre {
+    flex-direction: column;
+    margin-left: 0;
+    padding: 0 16px;
+  }
+
+  #contenu_gauche,
+  #notion_droite {
+    width: 100%;
+  }
+
+  #titre_chapitre {
+    margin-left: 0;
+  }
+
+  .boite_notion {
+    position: static;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .qcm,
+  .classement,
+  .galerie_dessins {
+    width: 100%;
+  }
+
+  .qcm {
+    grid-template-columns: 1fr;
+    row-gap: 60px;
+  }
+
+  .galerie_dessins {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 40px;
+  }
+
+  .bloc_exemple {
+    margin-left: 0;
+  }
+ .bloc_exemple.bloc_deborde {
+    width: auto;
+  }
+  .ligne_exemple,
+  .ligne_inverse {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .exemple {
+    max-width: none;
+  }
+
+  .graphiques_vues {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .reserve {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  #partie_2 {
+    padding-bottom: 60px;
+  }
+}
+
+
+
+/* =====================================================================
+   BERNY : écran d'entrée de chapitre
+   À ajouter à la fin de style.css (ou à charger à part).
+   Utilise la variable --fond du cours.
+   ===================================================================== */
+
+.berny_ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: var(--fond, #fff);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.berny_ecran_visible { opacity: 1; }
+.berny_ecran_sortie  { opacity: 0; pointer-events: none; }
+
+/* on bloque le défilement de la page pendant l'entrée */
+html.berny_ecran_ouvert { overflow: hidden; }
+
+.berny_ecran_titre {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.berny_ecran_canvas {
+  width: min(70vmin, 520px);
+  height: auto;
+  pointer-events: none;
+}
+
+.berny_ecran_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  min-height: 3rem;            /* évite que Berny saute quand le bouton change */
+}
+
+.berny_ecran_commencer {
+  font: inherit;
+  font-weight: 600;
+  padding: .7em 1.6em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  animation: berny_apparition .35s ease both;
+}
+.berny_ecran_commencer:hover,
+.berny_ecran_commencer:focus-visible {
+  color: var(--fond, #fff);
+  background: var(--texte, #222);
+  border-color: var(--texte, #222);
+}
+
+.berny_ecran_passer {
+  font: inherit;
+  font-size: .9rem;
+  padding: .4em .8em;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: .7;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.berny_ecran_passer:hover,
+.berny_ecran_passer:focus-visible { opacity: 1; }
+
+.berny_ecran button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@keyframes berny_apparition {
+  from { opacity: 0; transform: translateY(.4rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .berny_ecran, .berny_ecran_commencer { transition: none; animation: none; }
+}
+
+
+/* =====================================================================
+   BERNY : écran d'entrée de chapitre
+   À ajouter à la fin de style.css (ou à charger à part).
+   Utilise la variable --fond du cours.
+   ===================================================================== */
+
+.berny_ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: var(--fond, #fff);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.berny_ecran_visible { opacity: 1; }
+.berny_ecran_sortie  { opacity: 0; pointer-events: none; }
+
+/* on bloque le défilement de la page pendant l'entrée */
+html.berny_ecran_ouvert { overflow: hidden; }
+
+.berny_ecran_titre {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.berny_ecran_canvas {
+  width: min(70vmin, 520px);
+  height: auto;
+  pointer-events: none;
+}
+
+.berny_ecran_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  min-height: 3rem;            /* évite que Berny saute quand le bouton change */
+}
+
+.berny_ecran_commencer {
+  font: inherit;
+  font-weight: 600;
+  padding: .7em 1.6em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  animation: berny_apparition .35s ease both;
+}
+.berny_ecran_commencer:hover,
+.berny_ecran_commencer:focus-visible {
+  color: var(--fond, #fff);
+  background: var(--texte, #222);
+  border-color: var(--texte, #222);
+}
+
+.berny_ecran_passer {
+  font: inherit;
+  font-size: .9rem;
+  padding: .4em .8em;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: .7;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.berny_ecran_passer:hover,
+.berny_ecran_passer:focus-visible { opacity: 1; }
+
+.berny_ecran button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@keyframes berny_apparition {
+  from { opacity: 0; transform: translateY(.4rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .berny_ecran, .berny_ecran_commencer { transition: none; animation: none; }
+}
+/* =====================================================================
+   BERNY : écran d'entrée de chapitre
+   À ajouter à la fin de style.css (ou à charger à part).
+   Utilise la variable --fond du cours.
+   ===================================================================== */
+
+.berny_ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: var(--fond, #fff);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.berny_ecran_visible { opacity: 1; }
+.berny_ecran_sortie  { opacity: 0; pointer-events: none; }
+
+/* on bloque le défilement de la page pendant l'entrée */
+html.berny_ecran_ouvert { overflow: hidden; }
+
+.berny_ecran_titre {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.berny_ecran_canvas {
+  width: min(70vmin, 520px);
+  height: auto;
+  pointer-events: none;
+}
+
+.berny_ecran_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  min-height: 3rem;            /* évite que Berny saute quand le bouton change */
+}
+
+.berny_ecran_commencer {
+  font: inherit;
+  font-weight: 600;
+  padding: .7em 1.6em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  animation: berny_apparition .35s ease both;
+}
+.berny_ecran_commencer:hover,
+.berny_ecran_commencer:focus-visible {
+  color: var(--fond, #fff);
+  background: var(--texte, #222);
+  border-color: var(--texte, #222);
+}
+
+.berny_ecran_passer {
+  font: inherit;
+  font-size: .9rem;
+  padding: .4em .8em;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: .7;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.berny_ecran_passer:hover,
+.berny_ecran_passer:focus-visible { opacity: 1; }
+
+.berny_ecran button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@keyframes berny_apparition {
+  from { opacity: 0; transform: translateY(.4rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .berny_ecran, .berny_ecran_commencer { transition: none; animation: none; }
+}
+
+
+
+
+/* =====================================================================
+   BERNY : écran d'entrée de chapitre
+   À ajouter à la fin de style.css (ou à charger à part).
+   Utilise la variable --fond du cours.
+   ===================================================================== */
+
+.berny_ecran {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  background: var(--fond, #fff);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+.berny_ecran_visible { opacity: 1; }
+.berny_ecran_sortie  { opacity: 0; pointer-events: none; }
+
+/* on bloque le défilement de la page pendant l'entrée */
+html.berny_ecran_ouvert { overflow: hidden; }
+
+.berny_ecran_titre {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.berny_ecran_canvas {
+  width: min(70vmin, 520px);
+  height: auto;
+  pointer-events: none;
+}
+
+.berny_ecran_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  min-height: 3rem;            /* évite que Berny saute quand le bouton change */
+}
+
+.berny_ecran_commencer {
+  font: inherit;
+  font-weight: 600;
+  padding: .7em 1.6em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  animation: berny_apparition .35s ease both;
+}
+.berny_ecran_commencer:hover,
+.berny_ecran_commencer:focus-visible {
+  color: var(--fond, #fff);
+  background: var(--texte, #222);
+  border-color: var(--texte, #222);
+}
+
+.berny_ecran_passer {
+  font: inherit;
+  font-size: .9rem;
+  padding: .4em .8em;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: .7;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.berny_ecran_passer:hover,
+.berny_ecran_passer:focus-visible { opacity: 1; }
+
+.berny_ecran button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@keyframes berny_apparition {
+  from { opacity: 0; transform: translateY(.4rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .berny_ecran, .berny_ecran_commencer { transition: none; animation: none; }
+}
+
+/* =====================================================================
+   BERNY : intro de chapitre dans la pop-up mascotte (plein écran)
+   <dialog class="pop_mascotte"> + <canvas class="mascotte_riv" data-entree>
+   Les !important servent à passer devant les styles de la pop-up
+   « bulle » (placer(), styles écrits directement sur l'élément, #id…).
+   ===================================================================== */
+
+dialog.berny_intro {
+  --berny_intro_taille: min(280px, 72vw);   /* taille de Berny */
+  --berny_intro_marge: 1rem;
+  /* le dessin Rive a beaucoup de vide en haut et en bas : on le rogne */
+  --berny_intro_rogne_haut: .12;            /* part rognée en haut du canvas */
+  --berny_intro_rogne_bas: .2;              /* part rognée en bas du canvas */
+  --berny_intro_hauteur: calc(var(--berny_intro_taille) * (1 - var(--berny_intro_rogne_haut) - var(--berny_intro_rogne_bas)));
+  --berny_intro_large: min(640px, 94vw);    /* largeur une fois élargie */
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  margin: auto !important;               /* centrée dans l'écran */
+  transform: none !important;
+  translate: none !important;
+  box-sizing: border-box !important;
+  width: calc(var(--berny_intro_taille) + 2 * var(--berny_intro_marge)) !important;
+  height: calc(var(--berny_intro_hauteur) + 2 * var(--berny_intro_marge) + 2px) !important;   /* hauteur fixe (+2px de bordure) : pas de saut pendant l'élargissement */
+  max-width: none !important;
+  max-height: 92dvh !important;
+  padding: var(--berny_intro_marge) !important;
+  border: 1px solid var(--trait, #000) !important;
+  border-radius: var(--arrondi_boite, 14px) !important;
+  background: var(--fond, #fff) !important;
+  color: inherit;
+  overflow: hidden;
+  transition:
+    width .6s cubic-bezier(.65, 0, .35, 1),
+    opacity var(--duree_apparition, .3s) ease,
+    display var(--duree_apparition, .3s) allow-discrete,
+    overlay var(--duree_apparition, .3s) allow-discrete;
+}
+dialog.berny_intro[open] {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+}
+dialog.berny_intro.berny_intro_large {
+  width: var(--berny_intro_large) !important;
+}
+dialog.berny_intro.berny_intro_large[open] { gap: 1.25rem; }
+/* une fois le texte affiché, la pop-up peut grandir si le texte est long */
+dialog.berny_intro.berny_intro_fini {
+  height: fit-content !important;
+  min-height: calc(var(--berny_intro_hauteur) + 2 * var(--berny_intro_marge) + 2px) !important;
+}
+
+dialog.berny_intro::before,
+dialog.berny_intro::after { display: none !important; }   /* pas de pointe de bulle */
+dialog.berny_intro::backdrop { background: color-mix(in srgb, var(--fond, #fff) 35%, transparent); }
+/* Berny remplit la pop-up de départ, puis reste collé à gauche */
+dialog.berny_intro canvas.mascotte_riv {
+  position: static !important;
+  display: block !important;
+  width: var(--berny_intro_taille) !important;
+  height: auto !important;
+  max-width: none !important;
+  margin: calc(var(--berny_intro_taille) * var(--berny_intro_rogne_haut) * -1) 0
+          calc(var(--berny_intro_taille) * var(--berny_intro_rogne_bas) * -1) !important;
+  flex: none !important;
+}
+
+/* le bouton fermer n'apparaît qu'à la fin */
+dialog.berny_intro .fermer_modal {
+  position: absolute !important;
+  top: .75rem !important;
+  right: .75rem !important;
+  left: auto !important;
+  bottom: auto !important;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s ease, visibility 0s .4s;
+}
+dialog.berny_intro_fini .fermer_modal {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .4s ease;
+}
+
+/* le texte : absent tant que la pop-up est étroite, puis fondu */
+dialog.berny_intro .pop_mascotte_texte {
+  display: none;
+  position: static !important;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0 !important;
+  padding-right: 1.5rem;                 /* laisse la place au bouton fermer */
+  text-align: left;
+  font-size: clamp(.92rem, 1.7vw, 1.05rem);
+  opacity: 0;
+  transform: translateX(-.5rem);
+  transition: opacity .5s ease, transform .5s ease;
+}
+dialog.berny_intro_large .pop_mascotte_texte { display: block; }
+dialog.berny_intro_fini .pop_mascotte_texte {
+  opacity: 1;
+  transform: none;
+}
+
+/* petit écran : la pop-up ne s'élargit pas, le texte vient sous Berny */
+@media (max-width: 560px) {
+  dialog.berny_intro.berny_intro_large,
+  dialog.berny_intro.berny_intro_fini { height: fit-content !important; }
+  dialog.berny_intro.berny_intro_large {
+    width: calc(var(--berny_intro_taille) + 2 * var(--berny_intro_marge)) !important;
+  }
+  dialog.berny_intro.berny_intro_large[open] { flex-direction: column; gap: 1rem; }
+  dialog.berny_intro .pop_mascotte_texte { text-align: center; padding-right: 0; transform: translateY(.5rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.berny_intro,
+  dialog.berny_intro .pop_mascotte_texte,
+  dialog.berny_intro .fermer_modal { transition: none; transform: none; }
+}
+
+
+
+/* Berny animé dans les rappels de fin */
+.rappel_fin:not([hidden]):has(> canvas.mascotte_riv) {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: fit-content;
+  max-width: min(480px, 92vw);
+  padding-block: .75rem;
+}
+.rappel_fin > canvas.mascotte_riv {
+  --taille_berny: 170px;
+  /* rogne le vide du dessin : haut, droite, bas, gauche */
+  margin: calc(var(--taille_berny) * -.12) calc(var(--taille_berny) * -.15)
+          calc(var(--taille_berny) * -.22) calc(var(--taille_berny) * -.1);
+}
+.rappel_fin:has(> canvas.mascotte_riv) > p {
+  margin: 0;
+  max-width: 22ch;   /* texte moins large */
+}
+
+
+/* pop-ups déplaçables */
+[data-deplacable] {
+  cursor: grab;
+  touch-action: none;      /* sur tablette : le doigt déplace la pop-up, pas la page */
+  user-select: none;
+}
+[data-deplacable].deplacement_en_cours { cursor: grabbing; }
+[data-deplacable]:focus-visible { outline: 3px solid var(--trait, #000); outline-offset: 3px; }
+
+
+.qcm.corrige .qcm_bloc.a_revoir:not(.lu) .correction_depliable:not(.ouverte) {
+  background: var(--rose);
+}
