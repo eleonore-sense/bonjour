@@ -1018,8 +1018,71 @@ strong {
   margin-top: 0;
 }
 
-/* ---------- Pop-up mascotte ---------- */
 
+/* ---------- Menu déroulant (commun) ----------
+   <span class="menu_choix"><select required>…</select></span>
+   fond bleu clair dès qu'un choix est fait (le select doit être « required » avec une 1re option value="") */
+
+.menu_choix {
+  position: relative;
+  display: inline-block;
+}
+
+.menu_choix::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--trait);
+  border-bottom: 2px solid var(--trait);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.menu_choix select {
+  appearance: none;
+  min-width: 210px;
+  padding: 6px 44px 7px 18px;
+  font: inherit;
+  color: var(--couleur_texte);
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  cursor: pointer;
+  transition: background .25s ease;
+}
+
+.menu_choix select:valid {
+  background: var(--bleu_clair);
+}
+
+.menu_choix select:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+@media (max-width: 700px) {
+  .menu_choix,
+  .menu_choix select {
+    width: 100%;
+  }
+}
+
+
+/* ---------- Pop-up mascotte ---------- */
+/* ---------- Toutes les pop-ups ---------- */
+
+dialog {
+  overflow-x: hidden !important;
+}
+
+/* le contour de focus n'apparaît qu'au clavier (Tab) */
+dialog:focus,
+:focus:not(:focus-visible) {
+  outline: none;
+}
 .pop_mascotte {
   max-width: min(520px, 92vw);
   padding: 28px 36px 28px 28px;
@@ -2160,6 +2223,410 @@ fieldset.qcm_bloc {
   text-decoration: underline;
 }
 
+
+/* ---------- Frise à étapes : un curseur à faire glisser d'une scène à l'autre ---------- */
+
+.frise_usage {
+  --etapes: 11;
+  max-width: 620px;
+  margin: 16px auto 8px;
+}
+
+.frise_scenes {
+  display: grid;
+}
+
+.frise_scene {
+  grid-area: 1 / 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .4s ease, visibility .4s ease;
+}
+
+.frise_scene.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.frise_scene :is(img, .dessin) {
+  height: 285px;
+  width: auto;
+  max-width: 500px;
+  object-fit: contain;
+}
+
+
+.frise_traverse {
+  --descente: 60px;
+  --horizon: 245px;
+  position: relative;
+}
+
+.frise_traverse :is(img, .dessin) {
+  width: 280px;
+  height: 285px;
+  translate: 0 var(--descente);
+  opacity: 0;
+}
+
+.frise_traverse::before {
+  content: "";
+  position: absolute;
+  top: var(--horizon);
+  left: 50%;
+  width: 560px;
+  height: 1px;
+  background: var(--trait);
+  transform: translateX(-50%);
+}
+
+.frise_traverse.visible :is(img, .dessin) {
+  animation: traverser 3s ease-in-out 1 forwards;
+}
+
+@keyframes traverser {
+  0%   { translate: -280px var(--descente); opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { translate: 30px var(--descente); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frise_traverse :is(img, .dessin) {
+    opacity: 1;
+  }
+  .frise_traverse.visible :is(img, .dessin) {
+    animation: none;
+  }
+}
+
+
+.frise_scene figcaption {
+  max-width: 420px;
+  margin-top: 70px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.frise_barre {
+  position: relative;
+  height: 64px;
+}
+
+.frise_segments {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--etapes), 1fr);
+}
+
+.frise_segment {
+  position: relative;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.frise_segment::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44px;
+  height: 1px;
+  background: var(--trait);
+  transition: height .2s ease, top .2s ease;
+}
+
+.frise_segment.choisi::before {
+  top: 43px;
+  height: 3px;
+}
+
+.frise_segment::after,
+.frise_segments::after {
+  content: "";
+  position: absolute;
+  top: 38px;
+  width: 1px;
+  height: 13px;
+  background: var(--trait);
+}
+
+.frise_segment::after {
+  left: 0;
+}
+
+.frise_segments::after {
+  right: 0;
+}
+
+.frise_segment span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 2px 10px 3px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+.frise_segment:is(:hover, :focus-visible) span,
+.frise_segment.choisi span {
+  opacity: 1;
+}
+
+.frise_segment.choisi span {
+  font-family: var(--titre);
+}
+
+.frise_curseur {
+  position: absolute;
+  top: 35px;
+  left: calc(100% / (var(--etapes) * 2) - 9px);
+  width: calc(100% - 100% / var(--etapes) + 18px);
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  pointer-events: none;
+}
+
+.frise_curseur::-webkit-slider-runnable-track { height: 18px; background: transparent; }
+.frise_curseur::-moz-range-track              { height: 18px; background: transparent; }
+
+.frise_curseur::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  background: var(--trait);
+  border: 0;
+  border-radius: 50%;
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.frise_curseur::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: var(--trait);
+  border: 0;
+  border-radius: 50%;
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.frise_curseur:active::-webkit-slider-thumb { cursor: grabbing; }
+.frise_curseur:active::-moz-range-thumb     { cursor: grabbing; }
+
+.frise_curseur:focus-visible {
+  outline: none;
+}
+
+.frise_curseur:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--focus); }
+.frise_curseur:focus-visible::-moz-range-thumb     { box-shadow: 0 0 0 3px var(--focus); }
+
+
+
+
+
+/* ---------- Discussion avec Berny (intro du chapitre) ---------- */
+
+.discussion_berny {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 860px;
+  margin: 30px 0;
+}
+
+.discussion_berny[hidden] {
+  display: none;
+}
+
+.discussion_berny > .mascotte_riv {
+  --taille_berny: 150px;
+}
+
+.discussion_fil {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  padding-top: 20px;
+}
+
+.etape_discussion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: apparition_douce .5s ease;
+}
+
+.bulle_berny {
+  position: relative;
+  width: fit-content;
+  max-width: 560px;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--vert_bleu);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_boite);
+  border-top-left-radius: 4px;
+}
+
+.bulle_berny p {
+  margin: 0 0 8px;
+}
+
+.bulle_berny p:last-child {
+  margin-bottom: 0;
+}
+
+.reponse_berny {
+  animation: apparition_douce .5s ease;
+}
+
+.choix_discussion_liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.choix_discussion {
+  padding: 5px 14px 6px;
+  font: inherit;
+  color: var(--couleur_texte);
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.choix_discussion:not(:disabled):is(:hover, :focus-visible) {
+  transform: translate(-3px, -3px);
+  box-shadow: 3px 3px 0 var(--trait);
+}
+
+.choix_discussion:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+.choix_discussion.choisi {
+  opacity: 1;
+  background: var(--bleu_clair);
+}
+
+.discussion_fil > [hidden] {
+  display: none;
+}
+
+.sortie_discussion {
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+
+/* Questions dans la pop d'intro : Berny à gauche, le texte à droite */
+.pop_discussion {
+  max-width: min(680px, 92vw);
+}
+
+.pop_discussion[open] {
+  align-items: flex-start;
+}
+
+.pop_discussion .discussion_fil {
+  align-items: flex-start;
+  gap: 16px;
+  padding-top: 0;
+}
+
+.pop_discussion .etape_discussion {
+  align-items: flex-start;
+}
+
+.pop_discussion .bulle_berny,
+.pop_discussion .pop_mascotte_texte {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.pop_discussion .reponse_berny {
+  font-weight: bold;
+}
+
+.pop_discussion .etape_discussion,
+.pop_discussion .reponse_berny {
+  animation: fondu_discussion .5s ease;
+}
+
+@keyframes fondu_discussion {
+  from { opacity: 0; }
+}
+
+/* pendant l'anim d'entrée de Berny : rien n'est visible, comme le texte des autres intros */
+dialog.berny_intro .discussion_fil {
+  display: none;
+  flex: 1 1 0;
+  min-width: 0;
+  padding-right: 1.5rem;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+dialog.berny_intro_large .discussion_fil {
+  display: flex;
+}
+
+dialog.berny_intro_fini .discussion_fil {
+  opacity: 1;
+}
+
+dialog.berny_intro .discussion_fil .pop_mascotte_texte {
+  display: block;
+  flex: none;
+  padding-right: 0;
+  opacity: 1;
+  transform: none;
+}
+
+/* pop de Berny au milieu de la page (ex. après les 6 fiches) */
+.pop_berny::backdrop {
+  background: color-mix(in srgb, var(--fond) 50%, transparent);
+}
+
+.pop_berny > .mascotte_riv {
+  --taille_berny: 150px;
+  flex: none;
+}
+
+.pop_berny ol {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.pop_berny .pop_mascotte_contenu p {
+  margin: 0;
+}
 /* ---------- Graphique en barres ---------- */
 
 .graphique {
@@ -2740,6 +3207,192 @@ fieldset.qcm_bloc {
 
 .roue_brezet.corrige .carte_texte.juste::after {
   display: none;
+}
+
+/* ---------- Choix en capsules (un seul choix par groupe, boutons radio cachés) ---------- */
+
+.choix_capsules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.capsule_choix {
+  padding: 6px 16px 7px;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  cursor: pointer;
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+
+.capsule_choix input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.capsule_choix:hover:not(:has(:disabled)) {
+  box-shadow: 3px 3px 0 var(--trait);
+}
+
+.capsule_choix:has(:checked) {
+  background: var(--bleu_clair);
+}
+
+.capsule_choix:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.choix_capsules.bon  .capsule_choix:has(:checked) { background: var(--vert); }
+.choix_capsules.faux .capsule_choix:has(:checked) { background: var(--orange); }
+
+.capsule_choix:has(:disabled) {
+  cursor: default;
+}
+
+/* partie 2 : tous les dessins à droite */
+.association.dessin_a_droite .association_ligne {
+  flex-direction: row-reverse;
+}
+/* ---------- Activité à relier ---------- */
+
+.relier {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  column-gap: 110px;
+  max-width: 860px;
+  margin: 40px 0 60px;
+  padding-bottom: 160px;   /* on peut toujours faire remonter la dernière notion au-dessus de Berny */
+}
+
+.relier_traits {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.relier_traits path {
+  fill: none;
+  stroke: var(--trait);
+  stroke-width: 1;
+}
+
+.relier_traits path.faux        { stroke: var(--orange); stroke-width: 1.5; }
+.relier_traits path.faux_final  { stroke: var(--orange); stroke-dasharray: 3 4; }
+.relier_traits path.correction  { stroke: var(--rouge); stroke-width: 1.5; }
+
+.relier_gauche {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.relier_droite {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 18px;
+}
+
+.relier_item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* situation : dessin + texte, avec un point d'accroche à droite */
+.relier_situation,
+.relier_cible {
+  position: relative;
+  font: inherit;
+  color: var(--couleur_texte);
+  text-align: left;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  cursor: pointer;
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+
+.relier_situation {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: var(--arrondi_boite);
+}
+
+.relier_situation img {
+  flex: none;
+  width: 70px;
+  height: auto;
+}
+
+.relier_cible {
+  padding: 6px 16px 7px;
+  font-family: var(--titre);
+  border-radius: var(--arrondi_pilule);
+}
+
+/* points d'accroche des traits */
+.relier_situation::after,
+.relier_cible::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  background: var(--fond);
+  border: 1px solid var(--trait);
+  border-radius: 50%;
+  translate: 0 -50%;
+}
+
+.relier_situation::after { right: -6px; }
+.relier_cible::before    { left: -6px; }
+
+.relier_situation:not(:disabled):hover,
+.relier_cible:not(:disabled):hover {
+  box-shadow: 3px 3px 0 var(--trait);
+}
+
+.relier_situation.choisi,
+.relier_cible.choisi {
+  background: var(--bleu_clair);
+  box-shadow: 3px 3px 0 var(--trait);
+}
+
+/* point plein quand l'élément est relié */
+.relier_item.reliee .relier_situation::after,
+.relier_cible.reliee::before {
+  background: var(--trait);
+}
+
+.relier_item[data-etat="bon"] .relier_situation         { background: var(--vert); }
+.relier_item[data-etat="faux"] .relier_situation        { background: var(--orange); }
+
+.relier_situation:disabled,
+.relier_cible:disabled {
+  cursor: default;
+}
+
+@media (max-width: 700px) {
+  .relier {
+    grid-template-columns: minmax(0, 1fr) 130px;
+    column-gap: 40px;
+  }
+
+  .relier_situation img {
+    display: none;
+  }
 }
 
 /* =====================================================================

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activité : repérer les influences</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style/chap5.css">
+  <link rel="stylesheet" href="../mobile.css">
+
+  <script src="../rive/rive.js" defer></script>
+  <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../memoire.js" defer></script>
+  <script src="../dessins.js" defer></script>
+</head>
+
+<body data-racine="../" data-suite="non">
+
+
+<div id="droite_contenu">
+<div id="contenu_chapitre">
+
+<main id="contenu_gauche">
+
+  <div class="petit_titre">Activité&#8239;: repérer les influences</div>
+
+  <div class="txt_labeur">
+    <p>Un choix s’explique souvent par plusieurs influences à la fois. Dans chaque situation, l’une d’elles domine.</p>
+  </div>
+
+  <p class="consigne">Pour chaque situation, choisis le type d’influence dominante.</p>
+
+  <div class="conteneur_depart" id="depart">
+    <button type="button" class="bouton_suite" data-afficher="#partie_1">c’est parti&#8239;!</button>
+  </div>
+
+
+  <!-- ================= ASSOCIATION PAR MENUS DÉROULANTS ================= -->
+  <div class="partie_activite cache" id="partie_1">
+
+    <div class="association" data-haut data-suite-cible="#a_retenir" data-texte-second="vérifier à nouveau">
+
+      <!-- Lucas -->
+      <div class="association_ligne" data-juste="sociale">
+        <img src="../dessin/chap_5/I/0/lucas.svg" alt="">
+        <div class="association_corps">
+          <p class="association_enonce" id="enonce_lucas">Lucas achète un sweat d’occasion juste après avoir vu un influenceur le porter dans une vidéo.</p>
+          <div class="association_reponse">
+            <span class="menu_choix">
+              <select required aria-labelledby="enonce_lucas">
+                <option value="">choisis l’influence</option>
+                <option value="individuelle">individuelle</option>
+                <option value="sociale">sociale</option>
+                <option value="situationnelle">situationnelle</option>
+              </select>
+            </span>
+          </div>
+          <p class="association_aide" hidden>L’envie vient d’une autre personne, même inconnue.</p>
+        </div>
+      </div>
+
+      <!-- Odette -->
+      <div class="association_ligne" data-juste="individuelle">
+        <img src="../dessin/chap_5/I/0/odette.svg" alt="">
+        <div class="association_corps">
+          <p class="association_enonce" id="enonce_odette">Odette se méfie des achats en ligne&#8239;: elle a déjà reçu un colis qui ne correspondait pas à la photo.</p>
+          <div class="association_reponse">
+            <span class="menu_choix">
+              <select required aria-labelledby="enonce_odette">
+                <option value="">choisis l’influence</option>
+                <option value="individuelle">individuelle</option>
+                <option value="sociale">sociale</option>
+                <option value="situationnelle">situationnelle</option>
+              </select>
+            </span>
+          </div>
+          <p class="association_aide" hidden>C’est ce qu’Odette a appris d’une mauvaise expérience passée&#8239;: un risque perçu.</p>
+        </div>
+      </div>
+
+      <!-- Malik -->
+      <div class="association_ligne" data-juste="situationnelle">
+        <img src="../dessin/chap_5/I/0/malik.svg" alt="">
+        <div class="association_corps">
+          <p class="association_enonce" id="enonce_malik">La boutique de seconde main près de chez Malik ferme pendant ses horaires de travail.</p>
+          <div class="association_reponse">
+            <span class="menu_choix">
+              <select required aria-labelledby="enonce_malik">
+                <option value="">choisis l’influence</option>
+                <option value="individuelle">individuelle</option>
+                <option value="sociale">sociale</option>
+                <option value="situationnelle">situationnelle</option>
+              </select>
+            </span>
+          </div>
+          <p class="association_aide" hidden>Les horaires limitent son choix. Astuce&#8239;: une autre personne avec les mêmes horaires aurait le même problème.</p>
+        </div>
+      </div>
+
+      <!-- Inès -->
+      <div class="association_ligne" data-juste="individuelle">
+        <img src="../dessin/chap_5/I/0/ines.svg" alt="">
+        <div class="association_corps">
+          <p class="association_enonce" id="enonce_ines">Inès choisit un téléphone reconditionné parce qu’elle trouve absurde de payer 900&nbsp;€ pour un appareil.</p>
+          <div class="association_reponse">
+            <span class="menu_choix">
+              <select required aria-labelledby="enonce_ines">
+                <option value="">choisis l’influence</option>
+                <option value="individuelle">individuelle</option>
+                <option value="sociale">sociale</option>
+                <option value="situationnelle">situationnelle</option>
+              </select>
+            </span>
+          </div>
+          <p class="association_aide" hidden>C’est son attitude et sa motivation&#8239;: ce qu’elle juge raisonnable de payer.</p>
+        </div>
+      </div>
+
+      <!-- Bastien -->
+      <div class="association_ligne" data-juste="situationnelle">
+        <img src="../dessin/chap_5/I/0/bastien.svg" alt="">
+        <div class="association_corps">
+          <p class="association_enonce" id="enonce_bastien">Il pleut à verse et le magasin de bricolage est à 30&nbsp;km&#8239;: Bastien commande la pièce en ligne.</p>
+          <div class="association_reponse">
+            <span class="menu_choix">
+              <select required aria-labelledby="enonce_bastien">
+                <option value="">choisis l’influence</option>
+                <option value="individuelle">individuelle</option>
+                <option value="sociale">sociale</option>
+                <option value="situationnelle">situationnelle</option>
+              </select>
+            </span>
+          </div>
+          <p class="association_aide" hidden>La météo et la distance tiennent aux circonstances du choix, pas à Bastien.</p>
+        </div>
+      </div>
+
+      <p class="association_message visuellement_cache" role="status"></p>
+    </div>
+  </div>
+
+
+  <aside class="rappel_fin" id="berny_definitions" data-des-partie="#partie_1" data-jusqua-partie="#a_retenir" hidden>
+    <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+    <div>
+      <p>Si tu as un petit doute sur les définitions, je peux te les rappeler&#8239;!</p>
+      <button type="button" class="bouton_deplier" data-ouvrir-fiche="#fiche_definitions">voir les définitions</button>
+    </div>
+  </aside>
+
+
+  <!-- ================= CONCLUSION ================= -->
+  <div class="partie_activite cache" id="a_retenir">
+    <div class="conclusion conclusion_activite">
+      <span class="pastille_conclusion">conclusion</span>
+      <p>La consommation est un processus dont le découpage varie selon les modèles. Ici&#8239;: avant l’acquisition, acquisition, usage et entretien, devenir de l’objet.</p>
+      <p>Plusieurs rôles interviennent dans la décision d’achat et l’usage&#8239;: initiateur, influenceur, décideur, acheteur, utilisateur. Une même personne peut en cumuler plusieurs.</p>
+      <p>Un choix s’explique souvent par plusieurs influences à la fois&#8239;: individuelles, sociales, situationnelles.</p>
+
+      <div class="a_retenir_mascotte">
+        <canvas class="mascotte_riv" data-moment="bravo" width="500" height="500" aria-hidden="true"></canvas>
+        <p class="pop_mascotte_texte">Une fois l’objet entre nos mains, que se passe-t-il vraiment&#8239;? C’est ce qu’on va découvrir avec l’usage&#8239;!</p>
+      </div>
+    </div>
+
+    <div class="conteneur_suite">
+      <button type="button" class="bouton_suite" data-fin-activite>passer à la suite</button>
+    </div>
+  </div>
+
+</main>
+
+<div id="notion_droite">
+  <!-- fiche des définitions : s'ouvre avec le bouton de Berny (en bas à droite), reste visible au défilement -->
+  <aside class="fiche_definitions" id="fiche_definitions" aria-label="Rappel des définitions">
+    <button type="button" class="qcm_fermer" aria-label="fermer les définitions"></button>
+    <p class="fiche_definitions_titre">les 3 influences</p>
+    <p><strong>Les influences individuelles</strong> viennent de la personne elle-même&nbsp;: ses motivations, ses attitudes, sa perception du risque, ce qu’elle a appris de ses expériences passées.</p>
+    <p><strong>Les influences sociales</strong> viennent des autres&nbsp;: la famille, les amis, les collègues, les groupes auxquels on veut ressembler. Une influence sociale n’est pas forcément une pression&nbsp;: un simple conseil suffit.</p>
+    <p><strong>Les influences situationnelles</strong> tiennent aux circonstances précises du choix&nbsp;: le temps disponible, le lieu, les horaires, la météo, l’urgence.</p>
+  </aside>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

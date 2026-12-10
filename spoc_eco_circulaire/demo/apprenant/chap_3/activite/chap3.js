@@ -3,7 +3,6 @@
 // =====================================================================
 
 initMiniEtapes();
-initFrises();
 initCentrageSchemas();
 
 
@@ -64,34 +63,6 @@ function initMiniEtapes() {
   verifier();
 }
 
-
-// ---------- Frise à étapes (ex. analyse d'usage) ----------
-function initFrises() {
-  document.querySelectorAll('.frise_usage').forEach(frise => {
-    const curseur  = frise.querySelector('.frise_curseur');
-    const scenes   = [...frise.querySelectorAll('.frise_scene')];
-    const segments = [...frise.querySelectorAll('.frise_segment')];
-    if (!curseur || !segments.length) return;
-
-    curseur.min = 1;
-    curseur.max = segments.length;
-
-    function afficher(n) {
-      curseur.value = n;
-      scenes.forEach((s, i) => s.classList.toggle('visible', i === n - 1));
-      segments.forEach((s, i) => {
-        s.classList.toggle('choisi', i === n - 1);
-        s.setAttribute('aria-pressed', String(i === n - 1));
-      });
-      curseur.setAttribute('aria-valuetext', segments[n - 1].textContent.trim());
-    }
-
-    curseur.addEventListener('input', () => afficher(parseInt(curseur.value, 10)));
-    segments.forEach((s, i) => s.addEventListener('click', () => afficher(i + 1)));
-
-    afficher(parseInt(curseur.value, 10) || 1);
-  });
-}
 
 
 // ---------- Centrage à l'écran, une seule fois ----------

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluation : vérifie tes acquis</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style/chap5.css">
+  <link rel="stylesheet" href="../mobile.css">
+
+  <script src="../rive/rive.js" defer></script>
+  <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../memoire.js" defer></script>
+  <script src="../dessins.js" defer></script>
+</head>
+
+<body data-racine="../" data-suite="non">
+
+<!-- ================= Pop-up d'accueil ================= -->
+<dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
+  <p class="pop_mascotte_texte" id="pop_mascotte_texte">Pour finir avec l’usage, quatre petites questions pour vérifier ce que tu as retenu&#8239;!</p>
+</dialog>
+
+<div id="droite_contenu">
+<div id="contenu_chapitre">
+
+<main id="contenu_gauche">
+
+  <div class="petit_titre">Evaluation&#8239;: vérifie tes acquis</div>
+
+  <div class="txt_labeur">
+    <p>Quatre questions sur la manière de décrire un usage. Pour chacune, une seule réponse est juste.</p>
+  </div>
+
+  <div class="conteneur_depart" id="depart">
+    <button type="button" class="bouton_suite" data-afficher="#partie_1">c’est parti&#8239;!</button>
+  </div>
+
+
+  <!-- ================= QCM ================= -->
+  <div class="partie_activite cache" id="partie_1">
+
+    <div class="consigne" id="consigne_partie_1">Coche la bonne réponse pour chaque question.</div>
+
+    <div class="qcm"
+         data-recentrer
+         data-premiere-etape="#consigne_partie_1"
+         data-texte-correction="correction"
+         data-texte-suite="passer à la suite"
+         data-rappel="#rappel_corrections"
+         data-aide="#aide_correction"
+         data-aide-delai="5000">
+
+      <!-- Question 1 : la fréquence d’usage -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <!-- DESSIN À CRÉER : un calendrier avec des utilisations cochées -->
+          <img src="../dessin/chap_5/I/7/frequence.svg" alt="">
+          <p>Le nombre d’utilisations d’un objet sur une période donnée correspond&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox"> <span>à la charge par utilisation</span></label>
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>à la fréquence d’usage</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>à la durée de vie technique</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>à la durée de détention</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>La fréquence compte les utilisations sur une période. La charge décrit ce que l’objet supporte à chaque utilisation.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 2 : la durée de détention -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <!-- DESSIN À CRÉER : un objet rangé dans un placard -->
+          <img src="../dessin/chap_5/I/7/placard.svg" alt="">
+          <p>La durée de détention d’un objet inclut&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox"> <span>seulement les périodes où il est utilisé</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>son temps de fabrication</span></label>
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>aussi le temps où il est gardé sans être utilisé</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>sa durée de vie technique</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>La durée de détention couvre toute la période où le foyer possède l’objet, y compris quand il dort dans un placard.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 3 : le sous-usage -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <!-- DESSIN À CRÉER : une perceuse comparée à une perceuse partagée -->
+          <img src="../dessin/chap_5/I/7/sous_usage.svg" alt="">
+          <p>Pour parler de sous-usage, il faut&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>un point de comparaison explicite</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>que l’objet soit en panne</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>que l’objet ait été acheté d’occasion</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>que l’objet ne soit plus détenu</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>Le sous-usage se juge par rapport à une référence, par exemple le nombre d’utilisations que permettrait un objet mutualisé.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 4 : l’appropriation -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <img src="../dessin/chap_5/I/0/ines.svg" alt="">
+          <p>Inès configure son smartphone reconditionné et organise ses applications. Il s’agit&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox"> <span>d’entretien</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>de réparation</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>de non-usage</span></label>
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>d’appropriation</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>L’appropriation décrit la manière dont une personne intègre l’objet à ses pratiques et l’adapte à ses habitudes.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <aside class="rappel_fin rappel_corrections" id="rappel_corrections" data-deplacable hidden>
+    <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+    <p>Clique sur «&#8239;voir la correction&#8239;» sous les questions à revoir pour comprendre tes erreurs&#8239;!</p>
+  </aside>
+
+  <div class="bulle_aide" id="aide_correction" role="status" data-deplacable hidden>
+    <button type="button" class="qcm_fermer" aria-label="fermer la bulle"></button>
+    <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+    <p>Clique sur «&#8239;voir la correction&#8239;» sous chaque question pour découvrir les réponses&#8239;!</p>
+  </div>
+
+</main>
+
+<div id="notion_droite"></div>
+
+</div>
+</div>
+
+</body>
+</html>

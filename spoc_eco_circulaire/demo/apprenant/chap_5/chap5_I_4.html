@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L’usage, au cœur des pratiques de consommation</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style/chap5.css">
+  <link rel="stylesheet" href="../mobile.css">
+
+  <script src="../rive/rive.js" defer></script>
+  <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../memoire.js" defer></script>
+  <script src="../dessins.js" defer></script>
+</head>
+
+<body data-racine="../">
+
+<!-- ================= Pop-up d'arrivée ================= -->
+<dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
+  <p class="pop_mascotte_texte" id="pop_mascotte_texte">Que se passe-t-il une fois qu’un objet est à notre disposition&#8239;? Pour comprendre sa place dans la vie quotidienne, on observe ce que les personnes en font, dans quelles situations et avec quelles habitudes.</p>
+</dialog>
+
+<div id="droite_contenu">
+<div id="contenu_chapitre">
+
+<main id="contenu_gauche" class="espace_definitions">
+
+
+  <!-- ================= INTRODUCTION ================= -->
+  <div class="petit_titre">1. L’usage au cœur des pratiques de consommation</div>
+
+  <div class="txt_labeur">
+    <p>Pour évaluer le bénéfice environnemental d’une solution circulaire, on se demande aussi ce qu’elle remplace. Un manteau d’occasion peut éviter la fabrication d’un manteau neuf s’il se substitue à un achat neuf. S’il vient s’ajouter aux manteaux que la personne aurait de toute façon achetés, le bilan peut être différent.</p>
+    <span class="span_source"><span class="souligne_fin">source&nbsp;:</span> <a class="source" href="https://doi.org/10.1111/jiec.12545">Zink, T. et Geyer, R. (2017). Circular Economy Rebound. Journal of Industrial Ecology, 21(3)</a></span>
+  </div>
+
+  <div class="contenu_gras definition"><strong>L’usage effectif</strong> est la manière dont une personne se sert concrètement d’un objet, pour une activité donnée, dans une situation donnée.</div>
+
+  <div class="bloc_exemple">
+    <span class="intro_exemple">exemple</span>
+    <div class="ligne_exemple">
+      <div class="exemple">
+        <p>Odette lave son linge à 30&nbsp;°C en programme court, quatre fois par semaine.</p>
+      </div>
+      <div class="media_exemple">
+        <!-- DESSIN À CRÉER : Odette qui règle son lave-linge sur 30 °C, programme court -->
+        <img src="../dessin/chap_5/I/4/odette_programme.svg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div class="contenu_gras definition"><strong>Le service rendu</strong> est le résultat que l’usage de l’objet permet d’obtenir. C’est le service rendu, et non l’objet lui-même, qui répond au besoin.</div>
+
+  <div class="bloc_exemple">
+    <span class="intro_exemple">exemple</span>
+    <div class="ligne_exemple ligne_inverse">
+      <div class="exemple">
+        <p>Le manteau <strong>protège</strong> Camille du froid pendant ses trajets.</p>
+        <p>La perceuse de Bastien lui permet de <strong>faire les trous</strong> nécessaires pour poser une étagère.</p>
+      </div>
+      <div class="media_exemple">
+        <!-- DESSIN À CRÉER : Camille au chaud dans son manteau / Bastien qui perce pour poser une étagère -->
+        <img src="../dessin/chap_5/I/4/services_rendus.svg" alt="">
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= 1. DÉCRIRE ET MESURER L'USAGE ================= -->
+<div class="txt_labeur">
+  <p><span class="pastille_titre">Décrire et mesurer l'usage</span></p>
+    <p>Pour décrire l’usage d’un objet, on peut mesurer le nombre d’utilisations sur une période donnée, la durée de chaque utilisation et, lorsque c’est pertinent, la charge par utilisation, par exemple la quantité de linge par cycle. On peut aussi distinguer la période pendant laquelle le foyer utilise l’objet de celle pendant laquelle il le conserve.</p>
+  </div>
+
+  <div class="contenu_gras definition"><strong>La fréquence d’usage</strong> est le nombre d’utilisations sur une période donnée.</div>
+
+  <div class="txt_labeur">
+    <p>L’usage d’un objet varie beaucoup selon la personne et selon l’objet&nbsp;: de l’usage fréquent jusqu’à l’absence d’usage.</p>
+  </div>
+
+  <!-- groupe de définitions : usage occasionnel, sous-usage, non-usage -->
+  <div class="txt_labeur">
+    <ul class="liste_etoiles">
+      <li><span class="etoile"></span> <strong>Usage occasionnel&nbsp;:</strong> usage peu fréquent, lié à un besoin ponctuel.</li>
+      <li><span class="etoile"></span> <strong>Sous-usage&nbsp;:</strong> usage inférieur à un niveau de référence qu’il faut préciser.</li>
+      <li><span class="etoile"></span> <strong>Non-usage&nbsp;:</strong> absence d’utilisation pendant la période observée. Lorsque l’objet est toujours détenu, on parle d’objet inutilisé conservé au foyer, ou plus couramment d’<strong>objet dormant</strong>.</li>
+    </ul>
+  </div>
+
+  <!-- échelle de fréquence d'usage : au survol (ou au clavier), la phrase d'exemple apparaît -->
+  <div class="bloc_exemple" id="echelle_usage">
+    <span class="intro_exemple">exemple</span>
+    <p class="italic consigne_survol">Survole chaque personne, puis clique dessus pour découvrir son usage.</p>
+
+    <div class="echelle_usage">
+      <button type="button" class="point_usage" style="--position: 4%" data-capture="#usage_ines">
+        <!-- DESSIN À CRÉER : Inès et le tiroir d'où dépasse son ancien smartphone -->
+        <img src="../dessin/chap_5/I/4/echelle_ines.svg" alt="">
+        <span class="titre_usage">objet dormant</span>
+        <span class="nom_usage">Inès</span>
+        <span class="survol_usage bulle_a_droite">Inès garde son ancien smartphone, encore fonctionnel, dans un tiroir depuis dix-huit mois, «&nbsp;au cas où&nbsp;».</span>
+      </button>
+
+      <button type="button" class="point_usage" style="--position: 30%" data-capture="#usage_bastien" id="point_bastien">
+        <!-- DESSIN À CRÉER : Bastien et sa perceuse -->
+        <img src="../dessin/chap_5/I/4/echelle_bastien.svg" alt="">
+        <span class="titre_usage">usage occasionnel</span>
+        <span class="nom_usage">Bastien</span>
+        <span class="survol_usage">Bastien utilise sa perceuse trois fois en deux ans, chaque fois pour installer un meuble.</span>
+      </button>
+
+      <button type="button" class="point_usage" style="--position: 70%" data-capture="#usage_malik">
+        <!-- DESSIN À CRÉER : Malik et une pile de petits vêtements -->
+        <img src="../dessin/chap_5/I/4/echelle_malik.svg" alt="">
+        <span class="titre_usage">fréquent, durée courte</span>
+        <span class="nom_usage">Malik</span>
+        <span class="survol_usage">Les enfants de Malik portent régulièrement les mêmes vêtements pendant quelques mois, puis Malik les revend.</span>
+      </button>
+
+      <button type="button" class="point_usage" style="--position: 92%" data-capture="#usage_camille">
+        <!-- DESSIN À CRÉER : Camille dans son manteau, sous la neige -->
+        <img src="../dessin/chap_5/I/4/echelle_camille.svg" alt="">
+        <span class="titre_usage">fréquent, durée longue</span>
+        <span class="nom_usage">Camille</span>
+        <span class="survol_usage bulle_a_gauche">Camille porte son manteau régulièrement pendant plusieurs hivers.</span>
+      </button>
+
+      <div class="axe_usage" aria-hidden="true"></div>
+      <div class="graduations_usage" aria-hidden="true">
+        <span>aucun usage</span>
+        <span>usage occasionnel</span>
+        <span>usage fréquent</span>
+      </div>
+
+      <!-- perceuse partagée : hors de l'échelle, Berny explique pourquoi -->
+      <button type="button" class="encadre_partage" data-capture="#usage_perceuse" id="point_perceuse">
+        <!-- DESSIN À CRÉER : une perceuse qui passe de main en main entre plusieurs foyers -->
+        <img src="../dessin/chap_5/I/4/perceuse_partagee.svg" alt="">
+        <span class="nom_usage">perceuse partagée</span>
+        <span class="survol_usage bulle_a_gauche">Partagée entre plusieurs foyers, la même perceuse servirait beaucoup plus souvent.</span>
+      </button>
+    </div>
+
+    <span class="span_source legende_echelle">Échelle de fréquence d’usage. </span>
+  </div>
+
+  <aside class="rappel_fin" id="berny_sous_usage" role="status" data-montrer-au-clic="#point_bastien" data-montrer-jusqua="#def_charge" data-ligne="70" hidden>
+    <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+    <p>L’usage occasionnel de Bastien n’est pas forcément un sous-usage. <br>Pour parler de sous-usage, il faut une référence, comme une perceuse partagée entre plusieurs foyers.</p>
+  </aside>
+
+  <aside class="rappel_fin" id="berny_perceuse" role="status" data-montrer-au-clic="#point_perceuse" data-montrer-jusqua="#def_charge" data-ligne="70" hidden>
+    <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+    <p>Sans fréquence observée, la position de la perceuse sur la frise reste indéterminée.</p>
+  </aside>
+
+  <div class="contenu_gras definition ecart_avant_grand" id="def_charge"><strong>La charge par utilisation</strong> est la quantité traitée ou le poids supporté lors d’une utilisation, selon l’objet étudié. On évite ici le terme «&nbsp;intensité d’usage&nbsp;», qui peut aussi renvoyer à la fréquence ou à la durée des utilisations.</div>
+
+  <div class="bloc_exemple">
+    <span class="intro_exemple">exemple</span>
+    <div class="ligne_exemple">
+      <div class="exemple">
+        <p>Malik utilise sa poussette avec sa fille et un sac de courses. Le poids transporté décrit la <strong>charge</strong>. Le nombre de trajets par semaine décrit la <strong>fréquence</strong>.</p>
+      </div>
+      <div class="media_exemple">
+        <!-- DESSIN À CRÉER : Malik, la poussette, sa fille et un sac de courses -->
+        <img src="../dessin/chap_5/I/4/malik_poussette.svg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div class="txt_labeur ecart_avant_grand" id="def_durees">
+    <ul class="liste_etoiles">
+      <li><span class="etoile"></span> <strong>Durée d’usage&nbsp;:</strong> période pendant laquelle l’objet est en usage chez une personne ou dans un foyer, de la première à la dernière utilisation.</li>
+      <li><span class="etoile"></span> <strong>Durée d’usage cumulée&nbsp;:</strong> elle additionne les périodes d’usage successives, par exemple dans plusieurs foyers, hors périodes de stockage.</li>
+      <li><span class="etoile"></span> <strong>Durée de détention&nbsp;:</strong> elle inclut aussi le temps où l’objet est gardé sans être utilisé.</li>
+      <li><span class="etoile"></span> <strong>Durée de vie technique&nbsp;:</strong> période pendant laquelle l’objet peut rester apte à fonctionner, dans des conditions d’usage et d’entretien données.</li>
+    </ul>
+    <span class="span_source"><span class="souligne_fin">source&nbsp;:</span> <a class="source" href="https://www.ecologie.gouv.fr/duree-vie-des-produits">ADEME (2012). Étude sur la durée de vie des équipements électriques et électroniques</a></span>
+  </div>
+
+  <!-- vie de la poussette : le graphique se construit au fil des boutons -->
+  <div class="bloc_exemple" id="frise_poussette">
+    <span class="intro_exemple">exemple</span>
+    <div class="graphe_etapes graphe_vie">
+
+      <div class="graphe_vie_zone" style="--annees: 10">
+        <div class="ligne_vie">
+          <span class="nom_ligne_vie">famille de Malik</span>
+          <div class="piste_vie">
+            <span class="barre_vie usage" data-etape="1" style="--debut: 0; --duree: 3">3 ans d’usage</span>
+            <span class="barre_vie stockage" data-etape="2" style="--debut: 3; --duree: .5" title="stockage"></span>
+          </div>
+        </div>
+        <div class="ligne_vie">
+          <span class="nom_ligne_vie">détention chez Malik</span>
+          <div class="piste_vie">
+            <span class="barre_vie detention" data-etape="2" style="--debut: 0; --duree: 3.5">3 ans et demi</span>
+          </div>
+        </div>
+        <div class="ligne_vie">
+          <span class="nom_ligne_vie">autre famille</span>
+          <div class="piste_vie">
+            <span class="barre_vie usage autre" data-etape="3" style="--debut: 3.5; --duree: 3">3 ans d’usage</span>
+          </div>
+        </div>
+        <div class="ligne_vie">
+          <span class="nom_ligne_vie">usage cumulé</span>
+          <div class="piste_vie">
+            <span class="barre_vie usage" data-etape="4" style="--debut: 0; --duree: 3">3 ans</span>
+            <span class="barre_vie usage autre suite_cumul" data-etape="4" style="--debut: 3; --duree: 3">+ 3 ans</span>
+            <span class="total_vie" data-etape="4" style="--debut: 6">= 6 ans</span>
+          </div>
+        </div>
+        <div class="ligne_vie">
+          <span class="nom_ligne_vie">vie technique</span>
+          <div class="piste_vie">
+            <span class="barre_vie technique" data-etape="5" style="--debut: 0; --duree: 10">peut-être plus longue encore</span>
+          </div>
+        </div>
+        <div class="axe_vie" aria-hidden="true">
+          <span style="--n: 0">0</span><span style="--n: 1">1</span><span style="--n: 2">2</span><span style="--n: 3">3</span><span style="--n: 4">4</span><span style="--n: 5">5</span><span style="--n: 6">6</span><span style="--n: 7">7</span><span style="--n: 8">8</span><span style="--n: 9">9</span><span style="--n: 10">10&nbsp;ans</span>
+        </div>
+        <p class="legende_vie" data-etape="2"><span class="echantillon_stockage"></span> stockage&nbsp;: la poussette est gardée sans être utilisée</p>
+      </div>
+
+      <button type="button" class="bouton_deplier graphe_suivant" data-textes="Malik la range, puis la revend|une autre famille l’utilise|on additionne les usages|et après&#8239;?">Malik la range, puis la revend</button>
+
+      <div class="graphe_textes" aria-live="polite">
+        <p class="graphe_texte" data-etape="1">La famille de Malik utilise la poussette pendant trois ans&nbsp;: c’est sa <strong>durée d’usage</strong> dans ce foyer.</p>
+        <p class="graphe_texte" data-etape="2">Malik la garde encore six mois sans s’en servir, puis la revend. Sa <strong>durée de détention</strong> (3 ans et demi) est plus longue que sa durée d’usage (3 ans).</p>
+        <p class="graphe_texte" data-etape="3">Une autre famille l’utilise ensuite pendant trois ans.</p>
+        <p class="graphe_texte" data-etape="4">La poussette totalise <strong>six ans d’usage cumulé</strong> (3&nbsp;+&nbsp;3), sans compter le temps de stockage entre les deux.</p>
+        <p class="graphe_texte" data-etape="5">Sa <strong>durée de vie technique</strong> peut être plus longue encore.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="rappel_fin" id="berny_ecrans" role="status" data-montrer-en-bas hidden>
+      <canvas class="mascotte_riv" data-moment="plus_loin" width="500" height="500" aria-hidden="true"></canvas>
+    <div class="texte_berny">
+      <p>En France, en 2024, on compte en moyenne 1,8&nbsp;équipement numérique avec écran inutilisé par foyer. Ces objets ne sont ni utilisés ni recyclés&nbsp;: leurs matériaux restent bloqués.</p>
+      <span class="span_source"><span class="souligne_fin">source&nbsp;:</span> <a class="source" href="https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/barometre-du-numerique/le-barometre-du-numerique-edition-2025.html">Arcep (2025), Baromètre du numérique</a></span>
+    </div>
+  </aside>
+
+
+</main>
+
+<div id="notion_droite"></div>
+
+</div>
+</div>
+
+<!-- ================= Pop-up de l'échelle de fréquence d'usage ================= -->
+<dialog class="fenetre_capture fiche_persona" id="usage_ines" aria-labelledby="titre_usage_ines">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <div class="fiche_persona_contenu">
+    <img src="../dessin/chap_5/I/4/echelle_ines.svg" alt="">
+    <div>
+      <h3 id="titre_usage_ines">Inès&nbsp;: un objet dormant</h3>
+      <p>Inès garde son ancien smartphone, encore fonctionnel, dans un tiroir depuis dix-huit mois, «&nbsp;au cas où&nbsp;». C’est un objet dormant&nbsp;: il pourrait servir à quelqu’un d’autre.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="fenetre_capture fiche_persona" id="usage_bastien" aria-labelledby="titre_usage_bastien">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <div class="fiche_persona_contenu">
+    <img src="../dessin/chap_5/I/4/echelle_bastien.svg" alt="">
+    <div>
+      <h3 id="titre_usage_bastien">Bastien&nbsp;: un usage occasionnel</h3>
+      <p>Bastien utilise sa perceuse trois fois en deux ans, chaque fois pour installer un meuble. C’est un usage occasionnel, qui peut tout à fait correspondre à ses besoins.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="fenetre_capture fiche_persona" id="usage_malik" aria-labelledby="titre_usage_malik">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <div class="fiche_persona_contenu">
+    <img src="../dessin/chap_5/I/4/echelle_malik.svg" alt="">
+    <div>
+      <h3 id="titre_usage_malik">Malik&nbsp;: fréquent, mais court</h3>
+      <p>Les enfants de Malik portent régulièrement les mêmes vêtements pendant quelques mois, puis Malik les revend. Fréquence élevée, mais durée d’usage courte dans ce foyer.</p>
+      <p>La revente clôt l’usage chez Malik&nbsp;; le vêtement peut continuer à circuler.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="fenetre_capture fiche_persona" id="usage_camille" aria-labelledby="titre_usage_camille">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <div class="fiche_persona_contenu">
+    <img src="../dessin/chap_5/I/4/echelle_camille.svg" alt="">
+    <div>
+      <h3 id="titre_usage_camille">Camille&nbsp;: fréquent et long</h3>
+      <p>Camille porte son manteau régulièrement pendant plusieurs hivers. Fréquence élevée et longue durée d’usage dans son foyer.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="fenetre_capture fiche_persona" id="usage_perceuse" aria-labelledby="titre_usage_perceuse">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <div class="fiche_persona_contenu">
+    <img src="../dessin/chap_5/I/4/perceuse_partagee.svg" alt="">
+    <div>
+      <h3 id="titre_usage_perceuse">La perceuse partagée</h3>
+      <p>Partagée entre plusieurs foyers, la même perceuse servirait beaucoup plus souvent. Par rapport à cette référence, celle de Bastien est sous-utilisée.</p>
+      <p>Le bénéfice environnemental dépend du nombre d’achats de perceuses individuelles que le partage évite réellement.</p>
+    </div>
+  </div>
+</dialog>
+
+
+</body>
+</html>

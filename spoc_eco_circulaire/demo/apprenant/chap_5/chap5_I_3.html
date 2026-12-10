@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini-QCM : vérifie tes acquis</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style/chap5.css">
+  <link rel="stylesheet" href="../mobile.css">
+
+  <script src="../rive/rive.js" defer></script>
+  <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../memoire.js" defer></script>
+  <script src="../dessins.js" defer></script>
+</head>
+
+<body data-racine="../" data-suite="non">
+
+<!-- ================= Pop-up d'accueil ================= -->
+<dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
+  <p class="pop_mascotte_texte" id="pop_mascotte_texte">Avant de passer à l’usage, quatre petites questions pour vérifier ce que tu as retenu&#8239;!</p>
+</dialog>
+
+<div id="droite_contenu">
+<div id="contenu_chapitre">
+
+<main id="contenu_gauche">
+
+  <div class="petit_titre">Evaluation&#8239;: vérifie tes acquis</div>
+
+  <div class="txt_labeur">
+    <p>Quatre questions sur le parcours de consommation, les rôles et les influences. Pour chacune, une seule réponse est juste.</p>
+  </div>
+
+  <div class="conteneur_depart" id="depart">
+    <button type="button" class="bouton_suite" data-afficher="#partie_1">c’est parti&#8239;!</button>
+  </div>
+
+
+  <!-- ================= QCM ================= -->
+  <div class="partie_activite cache" id="partie_1">
+
+    <div class="consigne" id="consigne_partie_1">Coche la bonne réponse pour chaque question.</div>
+
+    <div class="qcm"
+         data-recentrer
+         data-premiere-etape="#consigne_partie_1"
+         data-texte-correction="correction"
+         data-texte-suite="passer à la suite"
+         data-rappel="#rappel_corrections"
+         data-aide="#aide_correction"
+         data-aide-delai="5000">
+
+      <!-- Question 1 : le découpage en étapes -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <!-- DESSIN À CRÉER : les étapes du parcours (comme le schéma de chap5_I_1) -->
+          <img src="../dessin/chap_5/I/3/etapes.svg" alt="">
+          <p>Selon le cours, le découpage de la consommation en étapes&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox"> <span>comprend toujours quatre étapes</span></label>
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>varie selon les modèles</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>commence au moment de l’achat</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>se termine au paiement</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>Il n’existe pas un découpage unique. Ce bloc retient quatre grandes étapes, mais d’autres modèles en distinguent davantage ou autrement.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 2 : un besoin -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <img src="../dessin/chap_5/I/0/camille.svg" alt="">
+          <p>«&nbsp;Avoir chaud pendant mes trajets&nbsp;» est&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>un besoin</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>un produit</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>un rôle dans la décision d’achat</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>une influence situationnelle</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>Un besoin est un état ou un résultat recherché. Plusieurs solutions (neuf, occasion, emprunt, réparation) peuvent y répondre.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 3 : la peur de se tromper de taille -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <img src="../dessin/chap_5/I/0/camille.svg" alt="">
+          <p>La peur de Camille de se tromper de taille est une influence&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox"> <span>sociale</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>situationnelle</span></label>
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>individuelle</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>structurelle</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>Elle vient de Camille elle-même&#8239;: c’est un risque perçu, donc une influence individuelle.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 4 : le devenir de l'objet -->
+      <div class="qcm_bloc">
+        <div class="qcm_scenario">
+          <img src="../dessin/chap_5/I/0/camille.svg" alt="">
+          <p>Quand Camille cesse de porter son manteau et le donne à une amie, on parle&#8239;:</p>
+        </div>
+        <div class="qcm_options">
+          <label class="qcm_option"><input type="checkbox"> <span>d’acquisition</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>d’usage</span></label>
+          <label class="qcm_option"><input type="checkbox"> <span>d’entretien</span></label>
+          <label class="qcm_option"><input type="checkbox" data-juste> <span>du devenir de l’objet</span></label>
+        </div>
+        <div class="qcm_correction">
+          <div class="plus_loin">
+            <p>Le devenir de l’objet désigne ce qui lui arrive quand son usage change ou cesse&#8239;: le garder, le donner, le revendre ou l’orienter vers une collecte.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <aside class="rappel_fin rappel_corrections" id="rappel_corrections" data-deplacable hidden>
+    <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+    <p>Clique sur «&#8239;voir la correction&#8239;» sous les questions à revoir pour comprendre tes erreurs&#8239;!</p>
+  </aside>
+
+  <div class="bulle_aide" id="aide_correction" role="status" data-deplacable hidden>
+    <button type="button" class="qcm_fermer" aria-label="fermer la bulle"></button>
+    <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+    <p>Clique sur «&#8239;voir la correction&#8239;» sous chaque question pour découvrir les réponses&#8239;!</p>
+  </div>
+
+</main>
+
+<div id="notion_droite"></div>
+
+</div>
+</div>
+
+</body>
+</html>

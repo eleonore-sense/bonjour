@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activité : analyser un usage</title>
+
+  <link rel="stylesheet" href="../couleurs.css">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="style/chap5.css">
+  <link rel="stylesheet" href="../mobile.css">
+
+  <script src="../rive/rive.js" defer></script>
+  <script src="../cours.js" defer></script>
+  <script src="../berny.js" defer></script>
+  <script src="../script.js" defer></script>
+  <script src="../memoire.js" defer></script>
+  <script src="../dessins.js" defer></script>
+</head>
+
+<body data-racine="../" data-suite="non">
+
+<!-- ================= Pop-up d'accueil ================= -->
+<dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
+  <button type="button" class="fermer_modal" aria-label="fermer"></button>
+  <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
+  <p class="pop_mascotte_texte" id="pop_mascotte_texte">Camille, Odette, Lucas et Malik utilisent leurs objets chacun à leur manière. À toi d’analyser leurs usages&#8239;!</p>
+</dialog>
+
+<div id="droite_contenu">
+<div id="contenu_chapitre">
+
+<main id="contenu_gauche">
+
+  <div class="petit_titre">Activité&#8239;: analyser un usage</div>
+
+  <p class="consigne"><span class="souligne_fin">Partie 1&nbsp;:</span> relie chaque situation à la notion qui correspond&#8239;: clique sur une situation, puis sur une notion.</p>
+
+  <div class="conteneur_depart" id="depart">
+    <button type="button" class="bouton_suite" data-afficher="#partie_1">c’est parti&#8239;!</button>
+  </div>
+
+
+  <!-- ================= PARTIE 1 : ASSOCIER UNE NOTION ================= -->
+  <div class="partie_activite cache" id="partie_1">
+
+    <div class="relier" data-suite-cible="#partie_remettre" data-delai="4000" data-texte-second="vérifier à nouveau">
+      <svg class="relier_traits" aria-hidden="true"></svg>
+
+      <div class="relier_gauche">
+
+        <!-- A. Camille -->
+        <div class="relier_item" data-juste="occasionnel">
+          <button type="button" class="relier_situation">
+            <img src="../dessin/chap_5/I/0/camille.svg" alt="">
+            <span>Camille a acheté un appareil à raclette pour une soirée en colocation. Elle le sort deux fois par hiver.</span>
+          </button>
+          <p class="association_aide" hidden>Regarde combien de fois par an Camille sort l’appareil.</p>
+          <p class="association_corrige" hidden>L’appareil sert à des besoins ponctuels, quelques fois par an.</p>
+        </div>
+
+        <!-- B. Odette -->
+        <div class="relier_item" data-juste="non_usage">
+          <button type="button" class="relier_situation">
+            <img src="../dessin/chap_5/I/0/odette.svg" alt="">
+            <span>Odette a reçu une machine à pain il y a cinq ans. Elle fonctionne, mais Odette ne s’en est pas servie depuis trois ans et la garde dans un placard.</span>
+          </button>
+          <p class="association_aide" hidden>Depuis combien de temps Odette ne s’en sert-elle plus&#8239;?</p>
+          <span class="aide_si" data-si="occasionnel" hidden>Odette ne l’utilise plus du tout depuis trois ans&#8239;: il ne s’agit plus d’un usage peu fréquent.</span>
+          <p class="association_corrige" hidden>La machine est toujours détenue et fonctionne, mais elle ne sert plus&#8239;: c’est un objet dormant.</p>
+        </div>
+
+        <!-- C. Lucas -->
+        <div class="relier_item" data-juste="cumulee">
+          <button type="button" class="relier_situation">
+            <img src="../dessin/chap_5/I/0/lucas.svg" alt="">
+            <span>Le vélo de Lucas a d’abord servi quatre ans à son grand frère. Lucas l’utilise à son tour depuis deux ans.</span>
+          </button>
+          <p class="association_aide" hidden>Le vélo a servi chez deux personnes, l’une après l’autre&#8239;: que fait-on de ces deux périodes&#8239;?</p>
+          <span class="aide_si" data-si="detention" hidden>La détention se compte chez un seul détenteur et inclut les périodes où l’objet est rangé sans servir.</span>
+          <p class="association_corrige" hidden>Quatre ans chez le frère, puis deux ans chez Lucas&#8239;: six ans d’usage cumulé.</p>
+        </div>
+
+        <!-- D. Malik -->
+        <div class="relier_item" data-juste="entretien">
+          <button type="button" class="relier_situation">
+            <img src="../dessin/chap_5/I/0/malik.svg" alt="">
+            <span>Tous les mois, Malik regonfle les pneus de la poussette et nettoie les roues.</span>
+          </button>
+          <p class="association_aide" hidden>Ces gestes reviennent tous les mois&#8239;: à quoi servent-ils&#8239;?</p>
+          <span class="aide_si" data-si="reparation" hidden>Rien n’est en panne&#8239;: il s’agit d’éviter qu’elle le devienne.</span>
+          <p class="association_corrige" hidden>Ce sont des gestes préventifs qui maintiennent la poussette en état de fonctionner.</p>
+        </div>
+
+      </div>
+
+      <div class="relier_droite">
+        <button type="button" class="relier_cible" data-valeur="entretien">entretien</button>
+        <button type="button" class="relier_cible" data-valeur="detention">durée de détention</button>
+        <button type="button" class="relier_cible" data-valeur="occasionnel">usage occasionnel</button>
+        <button type="button" class="relier_cible" data-valeur="reparation">réparation</button>
+        <button type="button" class="relier_cible" data-valeur="cumulee">durée d’usage cumulée</button>
+        <button type="button" class="relier_cible" data-valeur="non_usage">non-usage</button>
+      </div>
+
+      <p class="association_message visuellement_cache" role="status"></p>
+    </div>
+  </div>
+
+
+  <aside class="rappel_fin" id="berny_definitions" data-des-partie="#partie_1" data-jusqua-partie="#partie_remettre" hidden>
+    <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
+    <div>
+      <p>Si tu as un petit doute sur les définitions, je peux te les rappeler&#8239;!</p>
+      <button type="button" class="bouton_deplier" data-ouvrir-fiche="#fiche_definitions">voir les définitions</button>
+    </div>
+  </aside>
+
+
+  <!-- ================= PARTIE 2 : REMETTRE L'OBJET EN USAGE ================= -->
+  <div class="partie_activite cache" id="partie_remettre" data-centrer>
+
+    <p class="consigne" data-centrer><span class="souligne_fin">Partie 2&nbsp;:</span> pour chaque situation, choisis l’action la plus adaptée. Tiens compte de l’usage de l’objet et de la personne concernée.</p>
+
+    <div class="association" data-suite-cible="#a_retenir" data-delai="4000" data-texte-second="vérifier à nouveau">
+
+      <!-- 1. Camille -->
+      <div class="association_ligne" data-juste="preter">
+        <!-- DESSIN À CRÉER : l’appareil à raclette de Camille -->
+        <img src="../dessin/chap_5/I/6/raclette.svg" alt="">
+        <div class="association_corps">
+          <p class="association_titre">Camille et son appareil à raclette</p>
+          <div class="association_reponse">
+            <p class="phrase_trous" id="question_camille">Camille pourrait
+              <span class="menu_choix">
+                <select required aria-labelledby="question_camille">
+                  <option value="">choisis l’action</option>
+                  <option value="garder" data-aide="C’est ce qu’elle fait déjà&#8239;: l’appareil continue de servir seulement deux fois par an.">le garder dans son placard</option>
+                  <option value="preter">le prêter à des voisins qui organisent une soirée</option>
+                  <option value="revendre" data-aide="Camille l’utilise encore. Si elle s’en sépare, elle devra en racheter un pour ses propres soirées.">le revendre sur une plateforme de revente</option>
+                  <option value="donner" data-aide="Camille l’utilise encore. Si elle s’en sépare, elle devra en racheter un pour ses propres soirées.">le donner à une ressourcerie</option>
+                </select>
+              </span>.
+            </p>
+          </div>
+          <p class="association_aide" hidden>Camille se sert encore de l’appareil&#8239;: quelle action lui permet de servir davantage sans qu’elle s’en prive&#8239;?</p>
+          <p class="association_corrige" hidden>Camille s’en sert encore deux fois par hiver. Le prêt permet à l’appareil de servir davantage sans qu’elle s’en prive.</p>
+        </div>
+      </div>
+
+      <!-- 2. Odette -->
+      <div class="association_ligne" data-juste="donner">
+        <!-- DESSIN À CRÉER : la machine à pain d’Odette -->
+        <img src="../dessin/chap_5/I/6/machine_a_pain.svg" alt="">
+        <div class="association_corps">
+          <p class="association_titre">Odette et sa machine à pain</p>
+          <div class="association_reponse">
+            <p class="phrase_trous" id="question_odette">Odette pourrait
+              <span class="menu_choix">
+                <select required aria-labelledby="question_odette">
+                  <option value="">choisis l’action</option>
+                  <option value="preter" data-aide="Odette ne l’utilise plus&#8239;: la récupérer après un prêt ne changerait rien, la machine retournerait au placard.">la prêter à une voisine pour un week-end</option>
+                  <option value="revendre" data-aide="C’est possible en théorie, mais Odette est peu à l’aise avec le numérique. Une bonne solution doit aussi correspondre à la personne.">la revendre sur une plateforme en ligne</option>
+                  <option value="donner">la donner à une ressourcerie ou à un proche</option>
+                  <option value="garder" data-aide="La machine resterait un objet dormant, alors qu’elle pourrait servir à quelqu’un d’autre.">la garder au cas où</option>
+                </select>
+              </span>.
+            </p>
+          </div>
+          <p class="association_aide" hidden>Odette ne se sert plus de sa machine&#8239;: quelle action la remet en usage, et lui convient&#8239;?</p>
+          <p class="association_corrige" hidden>Odette ne s’en sert plus depuis trois ans. La donner près de chez elle remet la machine en usage, sans démarche en ligne.</p>
+        </div>
+      </div>
+
+      <!-- 3. Malik -->
+      <div class="association_ligne" data-juste="revendre">
+        <!-- DESSIN À CRÉER : la poussette de Malik -->
+        <img src="../dessin/chap_5/I/6/poussette.svg" alt="">
+        <div class="association_corps">
+          <p class="association_titre">Malik et la poussette</p>
+          <p class="association_enonce">Sa fille a maintenant 3 ans et marche partout. La poussette, bien entretenue, ne servira plus. Malik n’a pas prévu d’autre enfant.</p>
+          <div class="association_reponse">
+            <p class="phrase_trous" id="question_malik">Malik pourrait
+              <span class="menu_choix">
+                <select required aria-labelledby="question_malik">
+                  <option value="">choisis l’action</option>
+                  <option value="preter" data-aide="Malik n’en aura plus besoin&#8239;: se la faire rendre n’a pas d’intérêt pour lui.">la prêter à un ami qui la lui rendra</option>
+                  <option value="deposer" data-aide="La poussette fonctionne encore. La collecte sert surtout à récupérer des matériaux, pas à prolonger l’usage d’un objet en bon état.">la déposer dans un point de collecte</option>
+                  <option value="garder" data-aide="Elle deviendrait un objet dormant, alors qu’elle peut encore servir plusieurs années.">la garder dans son garage</option>
+                  <option value="revendre">la revendre sur une plateforme de revente entre particuliers</option>
+                </select>
+              </span>.
+            </p>
+          </div>
+          <p class="association_aide" hidden>La poussette ne servira plus chez Malik&#8239;: quelle action la remet en usage, et lui correspond&#8239;?</p>
+          <p class="association_corrige" hidden>La poussette est en bon état et ne servira plus chez Malik. Il a l’habitude de revendre en ligne&#8239;: cette solution lui correspond et remet la poussette en usage dans une autre famille.</p>
+        </div>
+      </div>
+
+      <p class="association_message visuellement_cache" role="status"></p>
+    </div>
+  </div>
+
+
+  <!-- ================= CONCLUSION ================= -->
+  <div class="partie_activite cache" id="a_retenir" data-centrer>
+    <div class="conclusion conclusion_activite" data-centrer>
+      <span class="pastille_conclusion">conclusion</span>
+      <p>Pour décrire un usage, on précise à quelle fréquence, pendant combien de temps et, selon l’objet, avec quelle charge il est utilisé.</p>
+      <p>Un objet peut être détenu sans être utilisé et connaître plusieurs périodes d’usage dans des foyers différents.</p>
+      <p>Le prêt, le don et la revente peuvent remettre un objet en usage. L’entretien contribue à le maintenir en état de fonctionner.</p>
+      <p>Une pratique tient quand le matériel, les compétences et les significations sont réunis.</p>
+
+      <div class="a_retenir_mascotte">
+        <canvas class="mascotte_riv" data-moment="bravo" width="500" height="500" aria-hidden="true"></canvas>
+        <p class="pop_mascotte_texte">La bonne action dépend à la fois de l’usage de l’objet et de la personne&#8239;!</p>
+      </div>
+    </div>
+
+    <div class="conteneur_suite">
+      <button type="button" class="bouton_suite" data-fin-activite>passer à l'évaluation</button>
+    </div>
+  </div>
+
+</main>
+
+<div id="notion_droite">
+  <!-- fiche des définitions : s'ouvre avec le bouton de Berny (en bas à droite), reste visible au défilement -->
+  <aside class="fiche_definitions" id="fiche_definitions" aria-label="Rappel des définitions">
+    <button type="button" class="qcm_fermer" aria-label="fermer les définitions"></button>
+    <p class="fiche_definitions_titre">les notions de l’usage</p>
+    <p><strong>Usage occasionnel&nbsp;:</strong> usage peu fréquent, lié à un besoin ponctuel.</p>
+    <p><strong>Non-usage&nbsp;:</strong> absence d’utilisation pendant la période observée. Lorsque l’objet est toujours détenu, on parle d’objet dormant.</p>
+    <p><strong>Durée d’usage cumulée&nbsp;:</strong> elle additionne les périodes d’usage successives, par exemple dans plusieurs foyers, hors périodes de stockage.</p>
+    <p><strong>Durée de détention&nbsp;:</strong> elle inclut aussi le temps où l’objet est gardé sans être utilisé.</p>
+    <p><strong>L’entretien</strong> vise à maintenir l’objet en état de fonctionner.</p>
+    <p><strong>La réparation</strong> vise à rétablir son fonctionnement après une panne ou une détérioration.</p>
+  </aside>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

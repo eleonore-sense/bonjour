@@ -58,7 +58,51 @@ const COURS = {
       ],
     },
     { titre: 'titre du chapitre', fiches: '#', parties: [] },
-    { titre: 'titre du chapitre', fiches: '#', parties: [] },
+    {
+  
+      titre: 'usages, résistances<br>et paradoxes de la transition',
+      fiches: '#',
+            jusqua: 'chap_5/chap5_I_7.html',   
+      parties: [
+        // I.
+        { section: "Du besoin à l'usage", nom: "Le parcours de consommation", duree: '15 min',
+          pages: ['chap_5/chap5_I_0.html', 'chap_5/chap5_I_1.html'] },
+        { section: "Du besoin à l'usage", nom: "Activité : repérer les influences", duree: '10 min', etoile: true,
+          pages: ['chap_5/chap5_I_2.html', 'chap_5/chap5_I_3.html'] },
+        { section: "Du besoin à l'usage", nom: "L'usage, au cœur des pratiques de consommation", duree: '15 min',
+          pages: ['chap_5/chap5_I_4.html', 'chap_5/chap5_I_5.html'] },
+        { section: "Du besoin à l'usage", nom: "Activité : analyser un usage", duree: '10 min', etoile: true,
+          pages: ['chap_5/chap5_I_6.html', 'chap_5/chap5_I_7.html'] },
+
+        // II.
+        { section: "Responsabilité, circularité et sobriété", nom: "Quatre notions pour analyser une pratique", duree: '20 min', lien: 'chap_5/chap5_II_1.html' },
+        { section: "Responsabilité, circularité et sobriété", nom: "Pourquoi et comment acheter d'occasion ?", duree: '', lien: 'chap_5/chap5_II_2.html' },
+        { section: "Responsabilité, circularité et sobriété", nom: "Activité : classer des pratiques", duree: '10 min', etoile: true,
+          pages: ['chap_5/chap5_II_3.html', 'chap_5/chap5_II_4.html'] },
+
+        // III.
+        { section: "Intentions, résistances et travail du consommateur", nom: "De l'intention à la pratique", duree: '10 min', lien: 'chap_5/chap5_III_1.html' },
+        { section: "Intentions, résistances et travail du consommateur", nom: "Activité : diagnostiquer un écart", duree: '10 min', etoile: true,
+          pages: ['chap_5/chap5_III_2.html', 'chap_5/chap5_III_3.html'] },
+        { section: "Intentions, résistances et travail du consommateur", nom: "Résistances et adoption", duree: '', lien: 'chap_5/chap5_III_4.html' },
+        { section: "Intentions, résistances et travail du consommateur", nom: "Activité : associer un frein à un levier", duree: '10 min', etoile: true, lien: 'chap_5/chap5_III_5.html' },
+        { section: "Intentions, résistances et travail du consommateur", nom: "Évaluation intermédiaire", duree: '8 min', etoile: true, lien: 'chap_5/chap5_evaluation_intermediaire.html' },
+        { section: "Intentions, résistances et travail du consommateur", nom: "Le travail du consommateur", duree: '', lien: 'chap_5/chap5_III_6.html' },
+        { section: "Intentions, résistances et travail du consommateur", nom: "Activité : redistribuer une tâche", duree: '10 min', etoile: true,
+          pages: ['chap_5/chap5_III_7.html', 'chap_5/chap5_III_8.html'] },
+
+        // IV.
+        { section: "Paradoxes de la transition et leviers d'action", nom: "Les paradoxes de la transition", duree: '10 min', lien: 'chap_5/chap5_IV_1.html' },
+        { section: "Paradoxes de la transition et leviers d'action", nom: "Activité : calculer et interpréter un effet rebond", duree: '10 min', etoile: true,
+          pages: ['chap_5/chap5_IV_2.html', 'chap_5/chap5_IV_3.html'] },
+        { section: "Paradoxes de la transition et leviers d'action", nom: "Agir à plusieurs échelles", duree: '', lien: 'chap_5/chap5_IV_4.html' },
+        { section: "Paradoxes de la transition et leviers d'action", nom: "Activité : rédiger un diagnostic", duree: '10 min', etoile: true, lien: 'chap_5/chap5_IV_5.html' },
+
+        // V.
+        { section: "Conclusion", nom: "Conclusion", duree: '', lien: 'chap_5/chap5_V.html' },
+        { section: "Conclusion", nom: "Évaluation finale", duree: '12 min', etoile: true, lien: 'chap_5/chap5_evaluation_finale.html' },
+      ],
+    },
     { titre: 'titre du chapitre', fiches: '#', parties: [] },
     { titre: 'titre du chapitre', fiches: '#', parties: [] },
     { titre: 'titre du chapitre', fiches: '#', parties: [] },
