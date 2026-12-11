@@ -763,6 +763,18 @@ strong {
   margin: 0 0 8px;
 }
 
+/* ---------- Liste à étoiles ---------- */
+
+.liste_etoiles {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.liste_etoiles li {
+  margin: 10px 0;
+}
+
 /* ---------- Encadrés ---------- */
 
 .contenu_gras {
@@ -798,6 +810,20 @@ strong {
   margin-bottom: 55px;
 }
 
+/* plusieurs définitions dans un même encadré rose */
+.groupe_definitions p {
+  margin: 0 0 10px;
+}
+
+.groupe_definitions p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* plus d'air au-dessus des encadrés roses : <main class="espace_definitions"> */
+.espace_definitions .contenu_gras.definition {
+  margin-top: 50px;
+}
+
 .chapeau {
   max-width: 860px;
   margin: 0 0 30px 12px;
@@ -827,6 +853,10 @@ strong {
   padding: 10px 18px;
 }
 
+/* consigne placée juste après la pastille : elle passe en dessous */
+.petit_titre + .consigne {
+  display: table;
+}
 /* ---------- Conclusion : pastille rose « conclusion » + texte en gras ---------- */
 
 .conclusion {
@@ -1563,6 +1593,10 @@ dialog:focus,
   flex-shrink: 0;
 }
 
+/* dessin plus petit dans un exemple : <div class="media_exemple media_petit"> */
+.media_exemple.media_petit > :is(img, .dessin) {
+  height: 150px;
+}
 
 .media_exemple > :is(img, .dessin) {
   height: 225px;
@@ -1746,6 +1780,53 @@ dialog:focus,
 }
 
 
+/* ---------- Bouton qui déplie un bloc (data-deplier) ---------- */
+
+.conteneur_bouton_deplier {
+  max-width: 860px;
+  margin: 0 0 40px;
+  text-align: center;
+}
+
+.bouton_deplier {
+  padding: 6px 18px 7px;
+  font: inherit;
+  color: var(--couleur_texte);
+  background: var(--bleu);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+  box-shadow: 0 0 0 var(--trait);
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.bouton_deplier:hover,
+.bouton_deplier:focus-visible {
+  transform: translate(-4px, -4px);
+  box-shadow: 4px 4px 0 var(--trait);
+}
+
+/* ---------- Graphique qui se construit étape par étape (.graphe_etapes) : textes ---------- */
+
+.graphe_textes {
+  min-height: 3.2em;
+  margin: 18px 0 14px;
+}
+
+.graphe_texte {
+  display: none;
+  margin: 0;
+}
+
+.graphe_texte.visible {
+  display: block;
+  animation: apparition_douce .5s ease;
+}
+
+.graphe_suivant[hidden] {
+  display: none;
+}
+
 /* ---------- Capture d'écran = lien vers la source ---------- */
 .capture_lien {
   display: block;
@@ -1836,7 +1917,26 @@ fieldset.qcm_bloc {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  margin-top: 25px;
+  margin-top: 14px;
+}
+
+/* QCM avec de plus grands dessins : <div class="qcm qcm_grandes_illus" …> */
+.qcm_grandes_illus .qcm_scenario {
+  align-items: center;   /* la question se pose juste au-dessus des réponses, même sans dessin */
+  min-height: 170px;
+}
+
+.qcm_grandes_illus .qcm_scenario :is(img, .dessin) {
+  width: 140px;
+  max-height: 170px;
+}
+/* QCM sans dessins, plus resserré : <div class="qcm qcm_sans_illus" …> */
+.qcm_sans_illus {
+  row-gap: 60px;
+}
+
+.qcm_sans_illus .qcm_scenario {
+  min-height: 0;
 }
 
 .qcm_option {
@@ -2752,7 +2852,8 @@ dialog.berny_intro .discussion_fil .pop_mascotte_texte {
 
 /* ---------- Classement par glisser-déposer ---------- */
 
-#partie_2 {
+/* place sous le classement (chap 3) : seulement si la partie contient un classement */
+#partie_2:has(.classement) {
   padding-bottom: 40vw;
 }
 
@@ -3209,6 +3310,220 @@ dialog.berny_intro .discussion_fil .pop_mascotte_texte {
   display: none;
 }
 
+/* ---------- Activité « associer » : menus déroulants ou capsules dans chaque situation (initAssociations) ---------- */
+
+.association {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  max-width: 820px;
+  margin: 40px 0 60px;
+}
+
+/* dessin à gauche, puis à droite, en alternance */
+.association_ligne {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.association_ligne:nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+
+/* le dessin de chaque situation : même boîte pour tous (img, ou svg inséré par dessins.js) */
+.association_ligne > :is(img, .dessin) {
+  flex: none;
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+
+/* dessin plus petit dans une activité : <img class="dessin_petit" …> */
+.association_ligne > :is(img, .dessin).dessin_petit {
+  height: 150px;
+}
+
+.association_corps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.association_enonce {
+  margin: 0;
+}
+
+/* chaque menu se colore selon sa réponse */
+.association_ligne .menu_choix select.bon {
+  background: var(--vert);
+}
+
+.association_ligne .menu_choix select.faux {
+  background: var(--orange);
+}
+
+.association_aide,
+.association_corrige,
+.association_bonne {
+  margin: 0;
+  font-style: italic;
+  animation: apparition_douce .5s ease;
+}
+
+.association_aide[hidden],
+.association_corrige[hidden] {
+  display: none;
+}
+
+/* le corrigé, une fois la ligne terminée */
+.association_corrige {
+  padding-left: 12px;
+  border-left: 2px solid var(--vert);
+}
+
+/* phrase à trous : les menus sont dans la phrase */
+.phrase_trous {
+  margin: 0;
+  line-height: 2.4;
+}
+
+.phrase_trous .menu_choix select {
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.association_titre {
+  margin: 0;
+  font-family: var(--titre);
+}
+
+.association_titre + .association_enonce {
+  margin-top: -6px;
+}
+
+.association_bonne {
+  padding: 5px 16px 6px;
+  color: var(--texte_inverse);
+  background: var(--rouge);
+  border: 1px solid var(--trait);
+  border-radius: var(--arrondi_pilule);
+}
+
+/* ---------- Fiche de rappel ouverte par Berny (initFichesRappel) ---------- */
+
+/* feuille au coin plié, à droite, qui suit le défilement */
+#notion_droite:has(.fiche_definitions) {
+  align-self: stretch;
+}
+
+.fiche_definitions {
+  --taille_coin: 26px;
+  position: sticky;
+  top: 120px;
+  display: none;
+  margin: 40px 40px 0 0;
+  padding: 20px 20px 10px;
+  font-size: .85rem;
+  line-height: 1.35;
+  background: #fff;
+  border: 1px solid var(--trait);
+  clip-path: polygon(0 0, calc(100% - var(--taille_coin)) 0, 100% var(--taille_coin), 100% 100%, 0 100%);
+}
+
+.fiche_definitions::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--taille_coin);
+  height: var(--taille_coin);
+  border-left: 1px solid var(--trait);
+  border-bottom: 1px solid var(--trait);
+  background: linear-gradient(to top right, #fff calc(50% - 1px), var(--trait) calc(50% - 1px), var(--trait) 50%, transparent 50%);
+}
+
+.fiche_definitions.ouverte {
+  display: block;
+  animation: apparition_douce .5s ease;
+}
+
+.fiche_definitions .qcm_fermer {
+  left: 8px;
+  right: auto;
+}
+
+.fiche_definitions_titre {
+  margin: 0 0 12px;
+  padding: 0 var(--taille_coin) 0 14px;
+  font-family: var(--titre);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.fiche_definitions p {
+  margin: 0 0 10px;
+}
+
+/* Berny qui propose les définitions : boîte plus étroite, Berny plus petit */
+.rappel_fin:not([hidden]):has(> canvas.mascotte_riv):has([data-ouvrir-fiche]) {
+  gap: .6rem;
+  max-width: 300px;
+  padding: .5rem 14px .6rem 8px;
+}
+
+.rappel_fin:has([data-ouvrir-fiche]) > canvas.mascotte_riv {
+  --taille_berny: 105px;
+  width: var(--taille_berny);
+  height: var(--taille_berny);
+}
+
+.rappel_fin:has([data-ouvrir-fiche]) p {
+  margin: 0;
+  font-size: .85rem;
+}
+
+
+.rappel_fin .bouton_deplier {
+  margin-top: 10px;
+}
+
+.rappel_fin .texte_berny {
+  font-family: var(--labeur);
+  font-weight: normal;
+}
+
+.rappel_fin .texte_berny p {
+  margin: 0 0 8px;
+}
+
+/* Berny remonte quand le bouton « vérifier » est là */
+body:has(.qcm_pied:not([hidden])) #berny_definitions {
+  bottom: calc(var(--hauteur_bandeau_bas) + 85px);
+}
+
+@media (max-width: 700px) {
+  .association_ligne,
+  .association_ligne:nth-of-type(even) {
+    flex-direction: column;
+  }
+
+  .fiche_definitions {
+    position: fixed;
+    top: auto;
+    left: 16px;
+    right: 16px;
+    bottom: calc(var(--hauteur_bandeau_bas) + 80px);
+    z-index: 85;
+    max-height: 45vh;
+    overflow-y: auto;
+  }
+}
+
 /* ---------- Choix en capsules (un seul choix par groupe, boutons radio cachés) ---------- */
 
 .choix_capsules {
@@ -3253,10 +3568,6 @@ dialog.berny_intro .discussion_fil .pop_mascotte_texte {
   cursor: default;
 }
 
-/* partie 2 : tous les dessins à droite */
-.association.dessin_a_droite .association_ligne {
-  flex-direction: row-reverse;
-}
 /* ---------- Activité à relier ---------- */
 
 .relier {
@@ -3330,12 +3641,12 @@ dialog.berny_intro .discussion_fil .pop_mascotte_texte {
   border-radius: var(--arrondi_boite);
 }
 
-.relier_situation img {
+.relier_situation :is(img, .dessin) {
   flex: none;
-  width: 70px;
-  height: auto;
+  width: 80px;
+  height: 70px;
+  object-fit: contain;
 }
-
 .relier_cible {
   padding: 6px 16px 7px;
   font-family: var(--titre);
@@ -3390,7 +3701,7 @@ dialog.berny_intro .discussion_fil .pop_mascotte_texte {
     column-gap: 40px;
   }
 
-  .relier_situation img {
+  .relier_situation :is(img, .dessin) {
     display: none;
   }
 }

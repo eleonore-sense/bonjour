@@ -24,7 +24,7 @@
 <dialog class="pop_mascotte" id="pop_mascotte" aria-labelledby="pop_mascotte_texte">
   <button type="button" class="fermer_modal" aria-label="fermer"></button>
   <canvas class="mascotte_riv" data-moment="attente" width="500" height="500" aria-hidden="true"></canvas>
-  <p class="pop_mascotte_texte" id="pop_mascotte_texte">Que se passe-t-il une fois qu’un objet est à notre disposition&#8239;? Pour comprendre sa place dans la vie quotidienne, on observe ce que les personnes en font, dans quelles situations et avec quelles habitudes.</p>
+  <p class="pop_mascotte_texte" id="pop_mascotte_texte">Que se passe-t-il une fois qu’un objet est à notre disposition&#8239;? <br>Pour comprendre sa place dans la vie quotidienne, on observe ce que les personnes en font, dans quelles situations et avec quelles habitudes.</p>
 </dialog>
 
 <div id="droite_contenu">
@@ -49,9 +49,8 @@
       <div class="exemple">
         <p>Odette lave son linge à 30&nbsp;°C en programme court, quatre fois par semaine.</p>
       </div>
-      <div class="media_exemple">
-        <!-- DESSIN À CRÉER : Odette qui règle son lave-linge sur 30 °C, programme court -->
-        <img src="../dessin/chap_5/I/4/odette_programme.svg" alt="">
+      <div class="media_exemple media_petit">
+        <img src="../dessin/chap_3/I/4/lessive.svg" alt="">
       </div>
     </div>
   </div>
@@ -66,8 +65,7 @@
         <p>La perceuse de Bastien lui permet de <strong>faire les trous</strong> nécessaires pour poser une étagère.</p>
       </div>
       <div class="media_exemple">
-        <!-- DESSIN À CRÉER : Camille au chaud dans son manteau / Bastien qui perce pour poser une étagère -->
-        <img src="../dessin/chap_5/I/4/services_rendus.svg" alt="">
+        <img src="../dessin/chap_5/camille/camille_porte.svg" alt="">
       </div>
     </div>
   </div>
@@ -101,32 +99,28 @@
 
     <div class="echelle_usage">
       <button type="button" class="point_usage" style="--position: 4%" data-capture="#usage_ines">
-        <!-- DESSIN À CRÉER : Inès et le tiroir d'où dépasse son ancien smartphone -->
-        <img src="../dessin/chap_5/I/4/echelle_ines.svg" alt="">
+        <img src="../dessin/chap_5/ines/telephone_tiroir.svg" alt="">
         <span class="titre_usage">objet dormant</span>
         <span class="nom_usage">Inès</span>
         <span class="survol_usage bulle_a_droite">Inès garde son ancien smartphone, encore fonctionnel, dans un tiroir depuis dix-huit mois, «&nbsp;au cas où&nbsp;».</span>
       </button>
 
       <button type="button" class="point_usage" style="--position: 30%" data-capture="#usage_bastien" id="point_bastien">
-        <!-- DESSIN À CRÉER : Bastien et sa perceuse -->
-        <img src="../dessin/chap_5/I/4/echelle_bastien.svg" alt="">
+        <img src="../dessin/chap_5/bastien/perceuse.svg" alt="">
         <span class="titre_usage">usage occasionnel</span>
         <span class="nom_usage">Bastien</span>
         <span class="survol_usage">Bastien utilise sa perceuse trois fois en deux ans, chaque fois pour installer un meuble.</span>
       </button>
 
       <button type="button" class="point_usage" style="--position: 70%" data-capture="#usage_malik">
-        <!-- DESSIN À CRÉER : Malik et une pile de petits vêtements -->
-        <img src="../dessin/chap_5/I/4/echelle_malik.svg" alt="">
+        <img src="../dessin/chap_5/malik/vetement_bebe.svg" alt="">
         <span class="titre_usage">fréquent, durée courte</span>
         <span class="nom_usage">Malik</span>
         <span class="survol_usage">Les enfants de Malik portent régulièrement les mêmes vêtements pendant quelques mois, puis Malik les revend.</span>
       </button>
 
       <button type="button" class="point_usage" style="--position: 92%" data-capture="#usage_camille">
-        <!-- DESSIN À CRÉER : Camille dans son manteau, sous la neige -->
-        <img src="../dessin/chap_5/I/4/echelle_camille.svg" alt="">
+        <img src="../dessin/chap_5/camille/camille_porte.svg" alt="">
         <span class="titre_usage">fréquent, durée longue</span>
         <span class="nom_usage">Camille</span>
         <span class="survol_usage bulle_a_gauche">Camille porte son manteau régulièrement pendant plusieurs hivers.</span>
@@ -141,8 +135,7 @@
 
       <!-- perceuse partagée : hors de l'échelle, Berny explique pourquoi -->
       <button type="button" class="encadre_partage" data-capture="#usage_perceuse" id="point_perceuse">
-        <!-- DESSIN À CRÉER : une perceuse qui passe de main en main entre plusieurs foyers -->
-        <img src="../dessin/chap_5/I/4/perceuse_partagee.svg" alt="">
+        <img src="../dessin/chap_5/bastien/perceuse_partagee.svg" alt="">
         <span class="nom_usage">perceuse partagée</span>
         <span class="survol_usage bulle_a_gauche">Partagée entre plusieurs foyers, la même perceuse servirait beaucoup plus souvent.</span>
       </button>
@@ -167,11 +160,10 @@
     <span class="intro_exemple">exemple</span>
     <div class="ligne_exemple">
       <div class="exemple">
-        <p>Malik utilise sa poussette avec sa fille et un sac de courses. Le poids transporté décrit la <strong>charge</strong>. Le nombre de trajets par semaine décrit la <strong>fréquence</strong>.</p>
+           <p>Malik utilise sa poussette avec son enfant et un sac de courses. Le poids transporté décrit la <strong>charge</strong>. Le nombre de trajets par semaine décrit la <strong>fréquence</strong>.</p>
       </div>
       <div class="media_exemple">
-        <!-- DESSIN À CRÉER : Malik, la poussette, sa fille et un sac de courses -->
-        <img src="../dessin/chap_5/I/4/malik_poussette.svg" alt="">
+        <img src="../dessin/chap_5/malik/poussette.svg" alt="">
       </div>
     </div>
   </div>
@@ -263,10 +255,10 @@
 <dialog class="fenetre_capture fiche_persona" id="usage_ines" aria-labelledby="titre_usage_ines">
   <button type="button" class="fermer_modal" aria-label="fermer"></button>
   <div class="fiche_persona_contenu">
-    <img src="../dessin/chap_5/I/4/echelle_ines.svg" alt="">
+    <img src="../dessin/chap_5/ines/telephone_tiroir.svg" alt="">
     <div>
       <h3 id="titre_usage_ines">Inès&nbsp;: un objet dormant</h3>
-      <p>Inès garde son ancien smartphone, encore fonctionnel, dans un tiroir depuis dix-huit mois, «&nbsp;au cas où&nbsp;». C’est un objet dormant&nbsp;: il pourrait servir à quelqu’un d’autre.</p>
+      <p>Inès garde son ancien smartphone, encore fonctionnel, dans un tiroir depuis dix-huit mois, «&nbsp;au cas où&nbsp;». <br>C’est un objet dormant&nbsp;: il pourrait servir à quelqu’un d’autre.</p>
     </div>
   </div>
 </dialog>
@@ -274,10 +266,10 @@
 <dialog class="fenetre_capture fiche_persona" id="usage_bastien" aria-labelledby="titre_usage_bastien">
   <button type="button" class="fermer_modal" aria-label="fermer"></button>
   <div class="fiche_persona_contenu">
-    <img src="../dessin/chap_5/I/4/echelle_bastien.svg" alt="">
+    <img src="../dessin/chap_5/bastien/perceuse.svg" alt="">
     <div>
       <h3 id="titre_usage_bastien">Bastien&nbsp;: un usage occasionnel</h3>
-      <p>Bastien utilise sa perceuse trois fois en deux ans, chaque fois pour installer un meuble. C’est un usage occasionnel, qui peut tout à fait correspondre à ses besoins.</p>
+      <p>Bastien utilise sa perceuse trois fois en deux ans, chaque fois pour installer un meuble. <br>C’est un usage occasionnel, qui peut tout à fait correspondre à ses besoins.</p>
     </div>
   </div>
 </dialog>
@@ -285,10 +277,10 @@
 <dialog class="fenetre_capture fiche_persona" id="usage_malik" aria-labelledby="titre_usage_malik">
   <button type="button" class="fermer_modal" aria-label="fermer"></button>
   <div class="fiche_persona_contenu">
-    <img src="../dessin/chap_5/I/4/echelle_malik.svg" alt="">
+    <img src="../dessin/chap_5/malik/vetement_bebe.svg" alt="">
     <div>
       <h3 id="titre_usage_malik">Malik&nbsp;: fréquent, mais court</h3>
-      <p>Les enfants de Malik portent régulièrement les mêmes vêtements pendant quelques mois, puis Malik les revend. Fréquence élevée, mais durée d’usage courte dans ce foyer.</p>
+      <p>Les enfants de Malik portent régulièrement les mêmes vêtements pendant quelques mois, puis Malik les revend. <br>Fréquence élevée, mais durée d’usage courte dans ce foyer.</p>
       <p>La revente clôt l’usage chez Malik&nbsp;; le vêtement peut continuer à circuler.</p>
     </div>
   </div>
@@ -297,10 +289,10 @@
 <dialog class="fenetre_capture fiche_persona" id="usage_camille" aria-labelledby="titre_usage_camille">
   <button type="button" class="fermer_modal" aria-label="fermer"></button>
   <div class="fiche_persona_contenu">
-    <img src="../dessin/chap_5/I/4/echelle_camille.svg" alt="">
+    <img src="../dessin/chap_5/camille/camille_porte.svg" alt="">
     <div>
       <h3 id="titre_usage_camille">Camille&nbsp;: fréquent et long</h3>
-      <p>Camille porte son manteau régulièrement pendant plusieurs hivers. Fréquence élevée et longue durée d’usage dans son foyer.</p>
+      <p>Camille porte son manteau régulièrement pendant plusieurs hivers. <br>Fréquence élevée et longue durée d’usage dans son foyer.</p>
     </div>
   </div>
 </dialog>
@@ -308,10 +300,10 @@
 <dialog class="fenetre_capture fiche_persona" id="usage_perceuse" aria-labelledby="titre_usage_perceuse">
   <button type="button" class="fermer_modal" aria-label="fermer"></button>
   <div class="fiche_persona_contenu">
-    <img src="../dessin/chap_5/I/4/perceuse_partagee.svg" alt="">
+    <img src="../dessin/chap_5/bastien/perceuse_partagee.svg" alt="">
     <div>
       <h3 id="titre_usage_perceuse">La perceuse partagée</h3>
-      <p>Partagée entre plusieurs foyers, la même perceuse servirait beaucoup plus souvent. Par rapport à cette référence, celle de Bastien est sous-utilisée.</p>
+      <p>Partagée entre plusieurs foyers, la même perceuse servirait beaucoup plus souvent. <br>Par rapport à cette référence, celle de Bastien est sous-utilisée.</p>
       <p>Le bénéfice environnemental dépend du nombre d’achats de perceuses individuelles que le partage évite réellement.</p>
     </div>
   </div>

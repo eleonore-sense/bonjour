@@ -255,7 +255,13 @@
   display: none;
 }
 
-
+.photo_fenetre .dessin_notice {
+  display: block;
+  width: 100%;
+  max-width: 600px;   /* ajuste à ton goût */
+  height: auto;
+  margin: 0 auto;
+}
 /* =====================================================================
    ===================================================================== */
 

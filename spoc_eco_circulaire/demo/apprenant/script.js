@@ -1330,8 +1330,12 @@ function initQCM() {
     const cacherAide = () => { if (aide) aide.hidden = true; };
     aide?.querySelector('.qcm_fermer')?.addEventListener('click', cacherAide);
 
-    qcm.addEventListener('change', () => {
+    qcm.addEventListener('change', e => {
       if (etape !== 'reponse') return;
+      // data-une-reponse : une seule case par question, cocher une case décoche les autres
+      if ('uneReponse' in qcm.dataset && e.target.checked) {
+        e.target.closest('.qcm_bloc')?.querySelectorAll('.qcm_option input').forEach(c => { if (c !== e.target) c.checked = false; });
+      }
       const repondus = blocs.filter(b => b.querySelector('.qcm_option input:checked')).length;
       reglerProgression(progressionDebut + (repondus / blocs.length) * (progressionReponses - progressionDebut), 100);
     });
@@ -1906,9 +1910,10 @@ function initPopFin() {
 if (window.Berny) Berny.dansDialog(pop);
       voile.classList.add('visible');
     }
-    pop.addEventListener('close', () => voile.classList.remove('visible'));
+     pop.addEventListener('close', () => voile.classList.remove('visible'));
     pop.querySelector('.fermer_modal')?.addEventListener('click', () => pop.close());
-
+    // data-sans-fermer : la touche Échap ne ferme pas la pop-up (seul son bouton permet de continuer)
+    pop.addEventListener('cancel', e => { if (pop.hasAttribute('data-sans-fermer')) e.preventDefault(); });
     const delai = parseInt(pop.dataset.delai, 10) || 5000;
     if (pop.dataset.apres === 'fin') {
       const bas = document.querySelector('.conteneur_suite');
@@ -2329,15 +2334,14 @@ function initReveler() {
   let ouvertPar = null;
   let cibleEnCours = null;
   let cadrePop = null;
-  let pause = 0;
-  let parClavier = false;
-  pop?.querySelector('.fermer_modal')?.addEventListener('click', () => { pause = Date.now() + 800; pop.close(); });
-  pop?.addEventListener('cancel', () => { pause = Date.now() + 800; });
-  pop?.addEventListener('close', () => {
+  let bloque = null;   // bulle qu'on vient de quitter : ne se rouvre pas tant que la souris est dessus
+    let parClavier = false;
+    pop?.querySelector('.fermer_modal')?.addEventListener('click', () => pop.close());
+    pop?.addEventListener('close', () => {
     const cible = cibleEnCours;
     cibleEnCours = null;
-    pause = Date.now() + 800;
-    if (!cible) return;
+    bloque = ouvertPar;
+        if (!cible) return;
     cible.hidden = false;
     voler(cible, cadrePop);
     montrerLies();
@@ -2372,8 +2376,19 @@ function initReveler() {
         ], { duration: 500, easing: 'cubic-bezier(.2, .8, .2, 1)' });
       }
     };
-    el.addEventListener('mouseenter', () => { if (Date.now() > pause) reveler(); });
-    el.addEventListener('click', () => reveler());
+    // survol : la bulle s'ouvre si la souris reste un court instant dessus (pas au simple passage)
+    const delaiSurvol = Number(el.dataset.reveleDelai ?? 350);
+    let attente = null;
+    el.addEventListener('mouseenter', () => {
+      if (el === bloque) return;
+      clearTimeout(attente);
+      attente = setTimeout(() => reveler(), delaiSurvol);
+    });
+    el.addEventListener('mouseleave', () => {
+      clearTimeout(attente);
+      if (el === bloque) bloque = null;
+    });
+        el.addEventListener('click', () => reveler());
     el.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveler(true); }
     });

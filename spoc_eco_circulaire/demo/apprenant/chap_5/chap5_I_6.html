@@ -52,39 +52,35 @@
         <!-- A. Camille -->
         <div class="relier_item" data-juste="occasionnel">
           <button type="button" class="relier_situation">
-            <img src="../dessin/chap_5/I/0/camille.svg" alt="">
-            <span>Camille a acheté un appareil à raclette pour une soirée en colocation. Elle le sort deux fois par hiver.</span>
+            <span>Camille a acheté un gaufrier pour une soirée en colocation. Depuis, il sort deux fois par hiver.</span>
           </button>
-          <p class="association_aide" hidden>Regarde combien de fois par an Camille sort l’appareil.</p>
-          <p class="association_corrige" hidden>L’appareil sert à des besoins ponctuels, quelques fois par an.</p>
+          <p class="association_aide" hidden>Regarde combien de fois par an le gaufrier sort du placard.</p>
+          <p class="association_corrige" hidden>Le gaufrier sert à des besoins ponctuels, quelques fois par an.</p>
         </div>
 
         <!-- B. Odette -->
         <div class="relier_item" data-juste="non_usage">
           <button type="button" class="relier_situation">
-            <img src="../dessin/chap_5/I/0/odette.svg" alt="">
-            <span>Odette a reçu une machine à pain il y a cinq ans. Elle fonctionne, mais Odette ne s’en est pas servie depuis trois ans et la garde dans un placard.</span>
+            <span>Odette a reçu un appareil photo numérique il y a cinq ans. Il fonctionne, mais il n’a pas servi depuis trois ans et reste rangé dans un placard.</span>
           </button>
-          <p class="association_aide" hidden>Depuis combien de temps Odette ne s’en sert-elle plus&#8239;?</p>
+          <p class="association_aide" hidden>Depuis combien de temps l’appareil photo ne sert-il plus&#8239;?</p>
           <span class="aide_si" data-si="occasionnel" hidden>Odette ne l’utilise plus du tout depuis trois ans&#8239;: il ne s’agit plus d’un usage peu fréquent.</span>
-          <p class="association_corrige" hidden>La machine est toujours détenue et fonctionne, mais elle ne sert plus&#8239;: c’est un objet dormant.</p>
+          <p class="association_corrige" hidden>L’appareil est toujours détenu et fonctionne, mais il ne sert plus&#8239;: c’est un objet dormant.</p>
         </div>
 
         <!-- C. Lucas -->
         <div class="relier_item" data-juste="cumulee">
           <button type="button" class="relier_situation">
-            <img src="../dessin/chap_5/I/0/lucas.svg" alt="">
-            <span>Le vélo de Lucas a d’abord servi quatre ans à son grand frère. Lucas l’utilise à son tour depuis deux ans.</span>
+            <span>Le vélo de Lucas a d’abord servi quatre ans à une autre personne de sa famille. Lucas l’utilise à son tour depuis deux ans.</span>
           </button>
           <p class="association_aide" hidden>Le vélo a servi chez deux personnes, l’une après l’autre&#8239;: que fait-on de ces deux périodes&#8239;?</p>
           <span class="aide_si" data-si="detention" hidden>La détention se compte chez un seul détenteur et inclut les périodes où l’objet est rangé sans servir.</span>
-          <p class="association_corrige" hidden>Quatre ans chez le frère, puis deux ans chez Lucas&#8239;: six ans d’usage cumulé.</p>
+          <p class="association_corrige" hidden>Quatre ans chez cette personne, puis deux ans chez Lucas&#8239;: six ans d’usage cumulé.</p>
         </div>
 
         <!-- D. Malik -->
         <div class="relier_item" data-juste="entretien">
           <button type="button" class="relier_situation">
-            <img src="../dessin/chap_5/I/0/malik.svg" alt="">
             <span>Tous les mois, Malik regonfle les pneus de la poussette et nettoie les roues.</span>
           </button>
           <p class="association_aide" hidden>Ces gestes reviennent tous les mois&#8239;: à quoi servent-ils&#8239;?</p>
@@ -120,71 +116,68 @@
   <!-- ================= PARTIE 2 : REMETTRE L'OBJET EN USAGE ================= -->
   <div class="partie_activite cache" id="partie_remettre" data-centrer>
 
-    <p class="consigne" data-centrer><span class="souligne_fin">Partie 2&nbsp;:</span> pour chaque situation, choisis l’action la plus adaptée. Tiens compte de l’usage de l’objet et de la personne concernée.</p>
+    <p class="consigne"><span class="souligne_fin">Partie 2&nbsp;:</span> pour chaque situation, choisis l’action la plus adaptée. Tiens compte de l’usage de l’objet et de la personne concernée.</p>
 
     <div class="association" data-suite-cible="#a_retenir" data-delai="4000" data-texte-second="vérifier à nouveau">
 
       <!-- 1. Camille -->
       <div class="association_ligne" data-juste="preter">
-        <!-- DESSIN À CRÉER : l’appareil à raclette de Camille -->
-        <img src="../dessin/chap_5/I/6/raclette.svg" alt="">
+        <img class="dessin_petit" src="../dessin/chap_5/camille/gauffrier.svg" alt="">
         <div class="association_corps">
-          <p class="association_titre">Camille et son appareil à raclette</p>
+          <p class="association_titre">Camille et son gaufrier</p>
           <div class="association_reponse">
             <p class="phrase_trous" id="question_camille">Camille pourrait
               <span class="menu_choix">
                 <select required aria-labelledby="question_camille">
                   <option value="">choisis l’action</option>
-                  <option value="garder" data-aide="C’est ce qu’elle fait déjà&#8239;: l’appareil continue de servir seulement deux fois par an.">le garder dans son placard</option>
-                  <option value="preter">le prêter à des voisins qui organisent une soirée</option>
-                  <option value="revendre" data-aide="Camille l’utilise encore. Si elle s’en sépare, elle devra en racheter un pour ses propres soirées.">le revendre sur une plateforme de revente</option>
-                  <option value="donner" data-aide="Camille l’utilise encore. Si elle s’en sépare, elle devra en racheter un pour ses propres soirées.">le donner à une ressourcerie</option>
+                  <option value="garder" data-aide="C’est déjà le cas&#8239;: le gaufrier continue de servir seulement deux fois par an.">le garder dans son placard</option>
+                  <option value="preter">le prêter à l’appartement d’à côté pour une soirée</option>
+                  <option value="revendre" data-aide="Le gaufrier sert encore&#8239;: il faudrait en racheter un pour les prochaines soirées.">le revendre sur une plateforme de revente</option>
+                  <option value="donner" data-aide="Le gaufrier sert encore&#8239;: il faudrait en racheter un pour les prochaines soirées.">le donner à une ressourcerie</option>
                 </select>
               </span>.
             </p>
           </div>
-          <p class="association_aide" hidden>Camille se sert encore de l’appareil&#8239;: quelle action lui permet de servir davantage sans qu’elle s’en prive&#8239;?</p>
-          <p class="association_corrige" hidden>Camille s’en sert encore deux fois par hiver. Le prêt permet à l’appareil de servir davantage sans qu’elle s’en prive.</p>
+          <p class="association_aide" hidden>Le gaufrier sert encore&#8239;: quelle action lui permet de servir davantage, sans que Camille s’en sépare&#8239;?</p>
+          <p class="association_corrige" hidden>Le gaufrier sert encore deux fois par hiver. Le prêter lui permet de servir davantage, sans que la colocation en soit privée.</p>
         </div>
       </div>
 
       <!-- 2. Odette -->
       <div class="association_ligne" data-juste="donner">
-        <!-- DESSIN À CRÉER : la machine à pain d’Odette -->
-        <img src="../dessin/chap_5/I/6/machine_a_pain.svg" alt="">
+        <img class="dessin_petit" src="../dessin/chap_5/odette/odette_appareil_photo.svg" alt="">
         <div class="association_corps">
-          <p class="association_titre">Odette et sa machine à pain</p>
+          <p class="association_titre">Odette et son appareil photo</p>
           <div class="association_reponse">
             <p class="phrase_trous" id="question_odette">Odette pourrait
               <span class="menu_choix">
                 <select required aria-labelledby="question_odette">
                   <option value="">choisis l’action</option>
-                  <option value="preter" data-aide="Odette ne l’utilise plus&#8239;: la récupérer après un prêt ne changerait rien, la machine retournerait au placard.">la prêter à une voisine pour un week-end</option>
-                  <option value="revendre" data-aide="C’est possible en théorie, mais Odette est peu à l’aise avec le numérique. Une bonne solution doit aussi correspondre à la personne.">la revendre sur une plateforme en ligne</option>
-                  <option value="donner">la donner à une ressourcerie ou à un proche</option>
-                  <option value="garder" data-aide="La machine resterait un objet dormant, alors qu’elle pourrait servir à quelqu’un d’autre.">la garder au cas où</option>
+                  <option value="preter" data-aide="Odette ne l’utilise plus&#8239;: le récupérer après un prêt ne changerait rien, l’appareil retournerait au placard.">le prêter à quelqu’un du voisinage pour un week-end</option>
+                  <option value="revendre" data-aide="C’est possible en théorie, mais Odette est peu à l’aise avec le numérique. Une bonne solution doit aussi correspondre à la personne.">le revendre sur une plateforme en ligne</option>
+                  <option value="donner">le donner à une ressourcerie ou à un proche</option>
+                  <option value="garder" data-aide="L’appareil resterait un objet dormant, alors qu’il pourrait servir à quelqu’un d’autre.">le garder au cas où</option>
                 </select>
               </span>.
             </p>
           </div>
-          <p class="association_aide" hidden>Odette ne se sert plus de sa machine&#8239;: quelle action la remet en usage, et lui convient&#8239;?</p>
-          <p class="association_corrige" hidden>Odette ne s’en sert plus depuis trois ans. La donner près de chez elle remet la machine en usage, sans démarche en ligne.</p>
+          <p class="association_aide" hidden>Odette ne se sert plus de son appareil photo&#8239;: quelle action le remet en usage, et lui convient&#8239;?</p>
+          <p class="association_corrige" hidden>Odette ne s’en sert plus depuis trois ans. Le donner dans son quartier remet l’appareil en usage, sans démarche en ligne.</p>
         </div>
       </div>
 
       <!-- 3. Malik -->
       <div class="association_ligne" data-juste="revendre">
-        <!-- DESSIN À CRÉER : la poussette de Malik -->
-        <img src="../dessin/chap_5/I/6/poussette.svg" alt="">
+        <img class="dessin_petit" src="../dessin/chap_5/malik/poussette_fixe.svg" alt="">
         <div class="association_corps">
           <p class="association_titre">Malik et la poussette</p>
-          <p class="association_enonce">Sa fille a maintenant 3 ans et marche partout. La poussette, bien entretenue, ne servira plus. Malik n’a pas prévu d’autre enfant.</p>
+          <p class="association_enonce">Son enfant de 3 ans marche maintenant partout. La poussette, bien entretenue, ne servira plus. Malik n’a pas prévu d’autre enfant.</p>
           <div class="association_reponse">
             <p class="phrase_trous" id="question_malik">Malik pourrait
               <span class="menu_choix">
                 <select required aria-labelledby="question_malik">
                   <option value="">choisis l’action</option>
-                  <option value="preter" data-aide="Malik n’en aura plus besoin&#8239;: se la faire rendre n’a pas d’intérêt pour lui.">la prêter à un ami qui la lui rendra</option>
+                  <option value="preter" data-aide="Malik n’en aura plus besoin&#8239;: se la faire rendre n’a pas d’intérêt pour lui.">la prêter à quelqu’un de son entourage qui la lui rendra</option>
                   <option value="deposer" data-aide="La poussette fonctionne encore. La collecte sert surtout à récupérer des matériaux, pas à prolonger l’usage d’un objet en bon état.">la déposer dans un point de collecte</option>
                   <option value="garder" data-aide="Elle deviendrait un objet dormant, alors qu’elle peut encore servir plusieurs années.">la garder dans son garage</option>
                   <option value="revendre">la revendre sur une plateforme de revente entre particuliers</option>
@@ -193,7 +186,7 @@
             </p>
           </div>
           <p class="association_aide" hidden>La poussette ne servira plus chez Malik&#8239;: quelle action la remet en usage, et lui correspond&#8239;?</p>
-          <p class="association_corrige" hidden>La poussette est en bon état et ne servira plus chez Malik. Il a l’habitude de revendre en ligne&#8239;: cette solution lui correspond et remet la poussette en usage dans une autre famille.</p>
+          <p class="association_corrige" hidden>La poussette est en bon état et ne servira plus chez Malik, qui a l’habitude de revendre en ligne&#8239;: cette solution lui correspond et remet la poussette en usage dans une autre famille.</p>
         </div>
       </div>
 
@@ -204,7 +197,7 @@
 
   <!-- ================= CONCLUSION ================= -->
   <div class="partie_activite cache" id="a_retenir" data-centrer>
-    <div class="conclusion conclusion_activite" data-centrer>
+    <div class="conclusion conclusion_activite">
       <span class="pastille_conclusion">conclusion</span>
       <p>Pour décrire un usage, on précise à quelle fréquence, pendant combien de temps et, selon l’objet, avec quelle charge il est utilisé.</p>
       <p>Un objet peut être détenu sans être utilisé et connaître plusieurs périodes d’usage dans des foyers différents.</p>

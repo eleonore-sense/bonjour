@@ -121,30 +121,6 @@
   transition: max-height .7s ease-in-out, margin .7s ease-in-out, padding .7s ease-in-out, border-width .7s ease-in-out, visibility 0s;
 }
 
-.conteneur_bouton_deplier {
-  max-width: 860px;
-  margin: 0 0 40px;
-  text-align: center;
-}
-
-.bouton_deplier {
-  padding: 6px 18px 7px;
-  font: inherit;
-  color: var(--couleur_texte);
-  background: var(--bleu);
-  border: 1px solid var(--trait);
-  border-radius: var(--arrondi_pilule);
-  box-shadow: 0 0 0 var(--trait);
-  cursor: pointer;
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-
-.bouton_deplier:hover,
-.bouton_deplier:focus-visible {
-  transform: translate(-4px, -4px);
-  box-shadow: 4px 4px 0 var(--trait);
-}
-
 /* phrase au-dessus de l'étape, au survol ou au clavier */
 .survol_etape {
   position: absolute;
@@ -184,18 +160,6 @@
   margin-bottom: 24px;
 }
 
-
-/* ---------- Liste à étoiles ---------- */
-
-.liste_etoiles {
-  margin: 0 0 10px;
-  padding: 0;
-  list-style: none;
-}
-
-.liste_etoiles li {
-  margin: 10px 0;
-}
 
 /* frise des rôles : plus d'air entre la phrase et la barre */
 .frise_roles .frise_scene figcaption {
@@ -389,63 +353,73 @@
   right: 10px;
 }
 
-
 /* ---------- Immeuble et six personnes ---------- */
-
+/* le dessin est animé (immeuble.svg) ; les boutons .persona sont placés par script/immeuble.js */
 .immeuble {
   position: relative;
-  max-width: 760px;
-  aspect-ratio: 4 / 3;
+  width: fit-content;
   margin: 30px 0 40px;
-  border: 1px dashed var(--trait_doux);
-  border-radius: var(--arrondi_boite);
 }
 
-.immeuble_dessin {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+/* place sous l'immeuble : la page peut défiler assez pour centrer le dessin (sans la consigne) */
+#scene_immeuble {
+  padding-bottom: 30vh;
 }
 
+/* Berny qui rappelle de rencontrer tout le monde : boîte étroite */
+.rappel_fin.rappel_rencontrer:not([hidden]):has(> canvas.mascotte_riv) {
+  gap: .6rem;
+  max-width: 300px;
+  padding: .5rem 14px .6rem 8px;
+}
+
+.rappel_rencontrer > canvas.mascotte_riv {
+  --taille_berny: 105px;
+  width: var(--taille_berny);
+  height: var(--taille_berny);
+}
+
+.rappel_rencontrer p {
+  margin: 0;
+  font-size: .85rem;
+}
+
+/* plus grand : presque toute la hauteur de l'écran (il peut déborder sur la droite, vide sur cette page) */
+.immeuble > .immeuble_dessin {   /* « > » : plus fort que la règle générale svg.dessin { height: auto } */
+  display: block;
+  width: auto;
+  max-width: 1000px;
+  height: min(calc(100vh - 150px), 660px);
+}
+
+/* bouton = le nom, sous la personne ; la bulle apparaît au-dessus de la personne */
 .persona {
   position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  z-index: 1;
   padding: 0;
   font: inherit;
   color: var(--couleur_texte);
   background: none;
   border: 0;
   cursor: pointer;
-  translate: -50% -50%;
+  translate: -40% 20%;
 }
 
-.persona img {
-  width: 110px;
-  height: auto;
-}
-
+/* le prénom, dans une petite capsule blanche posée au pied de la personne */
 .nom_persona {
-  padding: 2px 12px 3px;
+  display: block;
+  padding: 1px 9px 2px;
   font-family: var(--titre);
+  font-size: .78rem;
   background: var(--blanc);
   border: 1px solid var(--trait);
   border-radius: var(--arrondi_pilule);
-  transition: background .2s ease;
-}
-
-.persona.vu .nom_persona {
-  background: var(--vert_citron);
 }
 
 .survol_persona {
   position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
+  bottom: calc(50% + var(--hauteur_zone, 0px) + 8px);
+    left: 50%;
   z-index: 2;
   width: max-content;
   max-width: 220px;
@@ -461,11 +435,33 @@
   transition: opacity .25s ease, translate .25s ease;
 }
 
-.persona:is(:hover, :focus-visible) .survol_persona {
+
+/* prénom de Bastien : caché tant que la voiture n'est pas arrivée */
+.persona.en_attente {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.persona {
+  transition: opacity .4s ease;
+}
+/* la personne survolée passe devant les autres noms */
+.persona:is(:hover, :focus-visible, .survol) {
+  z-index: 3;
+}
+
+.persona:is(:hover, :focus-visible, .survol) .survol_persona {
   opacity: 1;
   translate: -50% 0;
 }
 
+/* dessin des pop-ups (fiches des personnes, échelle d'usage…) : img ou svg inséré par dessins.js */
+.fiche_persona_contenu > :is(img, .dessin) {
+  flex: none;
+  width: 170px;
+  height: auto;
+  max-height: 220px;
+}
 .fiche_persona {
   max-width: min(680px, 92vw);
 }
@@ -474,12 +470,6 @@
   display: flex;
   align-items: flex-start;
   gap: 24px;
-}
-
-.fiche_persona_contenu img {
-  flex: none;
-  width: 150px;
-  height: auto;
 }
 
 .fiche_persona h3 {
@@ -497,224 +487,9 @@
 }
 
 
-/* ---------- Activité A : repérer les influences ---------- */
-
-.association {
-  display: flex;
-  flex-direction: column;
-  gap: 50px;
-  max-width: 820px;
-  margin: 40px 0 60px;
-}
-
-/* dessin à gauche, puis à droite, en alternance */
-.association_ligne {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-.association_ligne:nth-of-type(even) {
-  flex-direction: row-reverse;
-}
-
-.association_ligne > img {
-  flex: none;
-  width: 110px;
-  height: auto;
-}
-
-.association_corps {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  flex: 1;
-  min-width: 0;
-}
-
-.association_enonce {
-  margin: 0;
-}
-
-/* chaque menu se colore selon sa réponse */
-.association_ligne .menu_choix select.bon {
-  background: var(--vert);
-}
-
-.association_ligne .menu_choix select.faux {
-  background: var(--orange);
-}
-
-.association_aide,
-.association_corrige,
-.association_bonne {
-  margin: 0;
-  font-style: italic;
-  animation: apparition_douce .5s ease;
-}
-
-.association_aide[hidden],
-.association_corrige[hidden] {
-  display: none;
-}
-
-/* le corrigé, une fois la ligne terminée */
-.association_corrige {
-  padding-left: 12px;
-  border-left: 2px solid var(--vert);
-}
-
-/* Activité B : phrase à trous, les menus sont dans la phrase */
-.phrase_trous {
-  margin: 0;
-  line-height: 2.4;
-}
-
-.phrase_trous .menu_choix select {
-  min-width: 0;
-  line-height: 1.2;
-}
-
-.association_titre {
-  margin: 0;
-  font-family: var(--titre);
-}
-
-.association_titre + .association_enonce {
-  margin-top: -6px;
-}
-
-.association_bonne {
-  padding: 5px 16px 6px;
-  color: var(--texte_inverse);
-  background: var(--rouge);
-  border: 1px solid var(--trait);
-  border-radius: var(--arrondi_pilule);
-}
-
-/* fiche des définitions : feuille au coin plié, à droite, qui suit le défilement */
-#notion_droite:has(.fiche_definitions) {
-  align-self: stretch;
-}
-
-.fiche_definitions {
-  --taille_coin: 26px;
-  position: sticky;
-  top: 120px;
-  display: none;
-  margin: 40px 40px 0 0;
-  padding: 20px 20px 10px;
-  font-size: .85rem;
-  line-height: 1.35;
-  background: #fff;
-  border: 1px solid var(--trait);
-  clip-path: polygon(0 0, calc(100% - var(--taille_coin)) 0, 100% var(--taille_coin), 100% 100%, 0 100%);
-}
-
-.fiche_definitions::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: var(--taille_coin);
-  height: var(--taille_coin);
-  border-left: 1px solid var(--trait);
-  border-bottom: 1px solid var(--trait);
-  background: linear-gradient(to top right, #fff calc(50% - 1px), var(--trait) calc(50% - 1px), var(--trait) 50%, transparent 50%);
-}
-
-.fiche_definitions.ouverte {
-  display: block;
-  animation: apparition_douce .5s ease;
-}
-
-.fiche_definitions .qcm_fermer {
-  left: 8px;
-  right: auto;
-}
-
-.fiche_definitions_titre {
-  margin: 0 0 12px;
-  padding: 0 var(--taille_coin) 0 14px;
-  font-family: var(--titre);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
-}
-
-.fiche_definitions p {
-  margin: 0 0 10px;
-}
-
-/* Berny qui propose les définitions : boîte plus étroite, Berny plus petit */
-.rappel_fin:not([hidden]):has(> canvas.mascotte_riv):has([data-ouvrir-fiche]) {
-  gap: .6rem;
-  max-width: 300px;
-  padding: .5rem 14px .6rem 8px;
-}
-
-.rappel_fin:has([data-ouvrir-fiche]) > canvas.mascotte_riv {
-  --taille_berny: 105px;
-  width: var(--taille_berny);
-  height: var(--taille_berny);
-}
-
-.rappel_fin:has([data-ouvrir-fiche]) p {
-  margin: 0;
-  font-size: .85rem;
-}
-
-
-.rappel_fin .bouton_deplier {
-  margin-top: 10px;
-}
-
-.rappel_fin .texte_berny {
-  font-family: var(--labeur);
-  font-weight: normal;
-}
-
-.rappel_fin .texte_berny p {
-  margin: 0 0 8px;
-}
-
-/* Berny remonte quand le bouton « vérifier » est là */
-body:has(.qcm_pied:not([hidden])) #berny_definitions {
-  bottom: calc(var(--hauteur_bandeau_bas) + 85px);
-}
-
-@media (max-width: 700px) {
-  .association_ligne,
-  .association_ligne:nth-of-type(even) {
-    flex-direction: column;
-  }
-
-  .fiche_definitions {
-    position: fixed;
-    top: auto;
-    left: 16px;
-    right: 16px;
-    bottom: calc(var(--hauteur_bandeau_bas) + 80px);
-    z-index: 85;
-    max-height: 45vh;
-    overflow-y: auto;
-  }
-}
-
-
 /* =====================================================================
    I_4 : L'USAGE, AU CŒUR DES PRATIQUES
    ===================================================================== */
-
-/* plusieurs définitions dans un même encadré rose */
-.groupe_definitions p {
-  margin: 0 0 10px;
-}
-
-.groupe_definitions p:last-of-type {
-  margin-bottom: 0;
-}
 
 .consigne_survol {
   margin: 0 0 10px;
@@ -748,7 +523,7 @@ body:has(.qcm_pied:not([hidden])) #berny_definitions {
   cursor: pointer;
 }
 
-.point_usage img {
+.point_usage :is(img, .dessin) {
   width: 80px;
   height: 80px;
   object-fit: contain;
@@ -882,7 +657,7 @@ body:has(.qcm_pied:not([hidden])) #berny_definitions {
   cursor: pointer;
 }
 
-.encadre_partage img {
+.encadre_partage :is(img, .dessin) {
   width: 70px;
   height: 70px;
   object-fit: contain;
@@ -1048,41 +823,6 @@ body:has(.qcm_pied:not([hidden])) #berny_definitions {
   border-radius: 4px;
 }
 
-.graphe_textes {
-  min-height: 3.2em;
-  margin: 18px 0 14px;
-}
-
-.graphe_texte {
-  display: none;
-  margin: 0;
-}
-
-.graphe_texte.visible {
-  display: block;
-  animation: apparition_douce .5s ease;
-}
-
-.graphe_suivant[hidden] {
-  display: none;
-}
-
-/* ---------- Mot qui ouvre une pop-up (ex. Elizabeth Shove) ---------- */
-
-.lien_pop {
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-.lien_pop:is(:hover, :focus-visible) {
-  background: var(--bleu_clair);
-}
 /* ---------- Schéma des trois éléments d'une pratique : 3 capsules sur un cercle de flèches ---------- */
 
 .schema_pratique {
@@ -1248,12 +988,6 @@ body:has(.qcm_pied:not([hidden])) #berny_definitions {
   margin: 6px 0;
 }
 
-/* plus d'air au-dessus des encadrés roses (page I_4) */
-.espace_definitions .contenu_gras.definition {
-  margin-top: 50px;
-}
-
-
 /* ---------- Téléphone ---------- */
 
 @media (max-width: 700px) {
@@ -1275,11 +1009,19 @@ body:has(.qcm_pied:not([hidden])) #berny_definitions {
     align-self: center;
     margin-top: 0;
   }
-
-
-  .persona img {
-    width: 60px;
+  .nom_persona {
+    font-size: .75rem;
   }
+
+  .immeuble,
+  .immeuble > .immeuble_dessin {
+    width: 100%;
+    height: auto;
+  }
+  .fiche_persona_contenu > :is(img, .dessin) {
+    width: 120px;
+  }
+
 
   .fiche_persona_contenu {
     flex-direction: column;

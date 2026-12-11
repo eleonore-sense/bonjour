@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mini-QCM : vérifie tes acquis</title>
+  <title>Evaluation: vérifie tes acquis</title>
 
   <link rel="stylesheet" href="../couleurs.css">
   <link rel="stylesheet" href="../style.css">
@@ -48,11 +48,13 @@
 
     <div class="consigne" id="consigne_partie_1">Coche la bonne réponse pour chaque question.</div>
 
-    <div class="qcm"
+    <div class="qcm qcm_grandes_illus"
+         data-une-reponse
          data-recentrer
          data-premiere-etape="#consigne_partie_1"
          data-texte-correction="correction"
          data-texte-suite="passer à la suite"
+         data-suite-cible="#fin_qcm"
          data-rappel="#rappel_corrections"
          data-aide="#aide_correction"
          data-aide-delai="5000">
@@ -60,8 +62,6 @@
       <!-- Question 1 : le découpage en étapes -->
       <div class="qcm_bloc">
         <div class="qcm_scenario">
-          <!-- DESSIN À CRÉER : les étapes du parcours (comme le schéma de chap5_I_1) -->
-          <img src="../dessin/chap_5/I/3/etapes.svg" alt="">
           <p>Selon le cours, le découpage de la consommation en étapes&#8239;:</p>
         </div>
         <div class="qcm_options">
@@ -80,7 +80,7 @@
       <!-- Question 2 : un besoin -->
       <div class="qcm_bloc">
         <div class="qcm_scenario">
-          <img src="../dessin/chap_5/I/0/camille.svg" alt="">
+          <img src="../dessin/chap_5/camille/camille_avant_aquisition.svg" alt="">
           <p>«&nbsp;Avoir chaud pendant mes trajets&nbsp;» est&#8239;:</p>
         </div>
         <div class="qcm_options">
@@ -99,7 +99,7 @@
       <!-- Question 3 : la peur de se tromper de taille -->
       <div class="qcm_bloc">
         <div class="qcm_scenario">
-          <img src="../dessin/chap_5/I/0/camille.svg" alt="">
+          <img src="../dessin/chap_5/camille/camille_manteau.svg" alt="">
           <p>La peur de Camille de se tromper de taille est une influence&#8239;:</p>
         </div>
         <div class="qcm_options">
@@ -118,7 +118,7 @@
       <!-- Question 4 : le devenir de l'objet -->
       <div class="qcm_bloc">
         <div class="qcm_scenario">
-          <img src="../dessin/chap_5/I/0/camille.svg" alt="">
+          <img src="../dessin/chap_5/camille/camille_donne.svg" alt="">
           <p>Quand Camille cesse de porter son manteau et le donne à une amie, on parle&#8239;:</p>
         </div>
         <div class="qcm_options">
@@ -136,6 +136,18 @@
 
     </div>
   </div>
+  <!-- ================= FIN DU QCM : Berny annonce l'usage ================= -->
+  <!-- partie vide : quand elle s'affiche (fin du QCM), Berny apparaît -->
+  <div class="partie_activite cache" id="fin_qcm"></div>
+
+  <dialog class="pop_mascotte pop_fin" id="pop_fin" aria-labelledby="pop_fin_texte" data-apres="#fin_qcm" data-delai="600" data-sans-fermer>
+    <canvas class="mascotte_riv" data-moment="bravo" width="500" height="500" aria-hidden="true"></canvas>
+    <div class="pop_mascotte_contenu">
+      <p class="pop_mascotte_texte" id="pop_fin_texte">Bravo, première partie terminée&#8239;! Un achat prend quelques minutes, mais la vie d’un objet peut durer des années. Allons découvrir l’usage maintenant&#8239;!</p>
+      <button type="button" class="bouton_suite" data-fin-activite>c’est parti&#8239;!</button>
+    </div>
+  </dialog>
+
 
   <aside class="rappel_fin rappel_corrections" id="rappel_corrections" data-deplacable hidden>
     <canvas class="mascotte_riv" data-moment="aide" width="500" height="500" aria-hidden="true"></canvas>
